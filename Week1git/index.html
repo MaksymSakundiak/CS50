@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 1 · C · CS50 Notes</title>
+  <meta name="description" content="Interactive notes for CS50x Week 1 (C): compiling, the command line, types, conditionals, loops, functions, Mario, integer overflow and floating-point imprecision.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="week1.js"></script>
+</head>
+<body data-week="1">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Week 1</a>
+      <a href="exercises.html">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/MaksymSakundiak/CS50" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week 1 · C</p>
+    <ol></ol>
+    <div class="toc-extra">
+      <a href="exercises.html">→ Exercises for this week</a>
+      <a href="https://cs50.harvard.edu/x/notes/1/">↗ Official CS50 notes</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week 1 · Lecture notes</div>
+      <h1>C</h1>
+      <p class="lead">From Scratch blocks to real code. How a program gets compiled, how to talk to the terminal, and C's building blocks: types, conditionals, loops and functions. It ends with what happens when numbers run out of bits.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="exercises.html">Practice problems <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://youtu.be/SlqjA04_dpk">Lecture video <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/1/lecture1.pdf">Slides <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/1/src1/">David's source code <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/psets/1/">Problem Set 1 <span class="arrow">↗</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>17</b><span>sections</span></div>
+        <div class="stat"><b>12</b><span>interactive demos</span></div>
+        <div class="stat"><b>25</b><span>runnable examples</span></div>
+        <div class="stat"><b>15</b><span>practice problems</span></div>
+      </div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <div class="callout tip">
+      <div class="callout-title">How to use this page</div>
+      <p>Every grey code box with a <b>Run</b> button really compiles and runs C (with <code>cs50.h</code>) through the free <a href="https://godbolt.org/">Compiler Explorer</a>. Press <b>Edit</b> to change the code and break things on purpose. Programs that ask for input read it from the <b>Input</b> box, one value per line. The ⊕ <b>Practice</b> links at the end of each section go to exercises for exactly that concept.</p>
+    </div>
+
+    <!-- ═════════════════════════════════════════ 01 ═════════════════════════════════════════ -->
+    <section class="lesson" id="compiling" data-toc-title="Source code → machine code">
+      <h2><span class="num">01</span>Source code → machine code</h2>
+      <p>Last week in Scratch you met the ideas every language shares: <b>functions</b>, <b>conditionals</b>, <b>loops</b> and <b>variables</b>. This week the same ideas appear as text, in <b>C</b>, a language from 1972 that still runs operating systems, game engines and embedded devices.</p>
+      <p>Computers only understand <b>machine code</b>: patterns of 0s and 1s that the CPU executes directly. Humans write <b>source code</b>. A <b>compiler</b> is the program that translates one into the other:</p>
+      <p class="mono" style="text-align:center;font-size:15px"><b>source code</b> → <b>compiler</b> → <b>machine code</b></p>
+
+      <div data-widget="pipeline"></div>
+
+      <div class="callout note">
+        <div class="callout-title">Peek behind make</div>
+        <p><code>make</code> isn't the compiler itself. It's a <b>build tool</b> that runs the compiler <code>clang</code> for you with the right options, roughly <code>clang -o hello hello.c -lcs50</code>: <code>-o hello</code> names the output file and <code>-lcs50</code> links in CS50's library. In Week 2 you'll see that "compiling" is really four steps: <i>preprocessing, compiling, assembling, linking</i>.</p>
+      </div>
+
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/hello/main.c</span></div>
+        <p><code>make main</code> compiles the file matching the name (<code>main.c</code>) into machine code, and <code>./main</code> runs the compiled program. On Linux and macOS executables don't need <code>.exe</code>: the file is just called <code>main</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/hello/main.c">Open file ↗</a></p>
+      </div>
+
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">You change the text in <code>hello.c</code>, save it, and run <code>./hello</code>, but the old message still appears. Why?</p>
+        <ul class="quiz-options">
+          <li>The terminal caches output</li>
+          <li><code>printf</code> needs a restart</li>
+          <li>You didn't recompile: <code>./hello</code> runs the old machine code</li>
+          <li>You need to type <code>./hello.c</code> instead</li>
+        </ul>
+        <div class="quiz-explain"><p><code>./hello</code> runs the <i>compiled</i> file. Editing the source changes nothing until you run <code>make hello</code> again to rebuild it. Make "edit → make → run" a habit.</p></div>
+      </div>
+
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/1/world/"><span class="src">CS50</span> Hello, World</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/hello-world-c/problem"><span class="src">HackerRank</span> Hello World in C</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 02 ═════════════════════════════════════════ -->
+    <section class="lesson" id="cli" data-toc-title="The terminal & Linux">
+      <h2><span class="num">02</span>VS Code, the terminal &amp; Linux</h2>
+      <p>CS50 uses <a href="https://cs50.dev/">cs50.dev</a>, a version of <b>VS Code</b> in the browser with everything pre-installed. It has three areas: the <b>file explorer</b> (left), the <b>editor</b> (middle) and the <b>terminal</b> (bottom).</p>
+      <div class="two-col">
+        <div class="card"><h4>GUI: Graphical User Interface</h4><p>Windows, icons, buttons, menus. You click on things. Easy to discover, slow to repeat.</p></div>
+        <div class="card"><h4>CLI: Command-Line Interface</h4><p>You type commands into a terminal. Faster and scriptable once you know the words. Programmers live here.</p></div>
+      </div>
+      <p>The terminal runs <b>Linux</b>, a descendant of UNIX, which is the most popular operating system for servers and programming. The commands you need this week:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>command</th><th>meaning</th><th>example</th></tr></thead>
+          <tbody>
+            <tr><td><code>ls</code></td><td>list the files in the current folder</td><td><code>ls</code></td></tr>
+            <tr><td><code>cd</code></td><td>change directory (<code>..</code> = parent, <code>~</code> or nothing = home)</td><td><code>cd pset1</code>, <code>cd ..</code></td></tr>
+            <tr><td><code>pwd</code></td><td>print working directory (where am I?)</td><td><code>pwd</code></td></tr>
+            <tr><td><code>mkdir</code></td><td>make a new directory (folder)</td><td><code>mkdir pset1</code></td></tr>
+            <tr><td><code>rmdir</code></td><td>remove an <i>empty</i> directory</td><td><code>rmdir old</code></td></tr>
+            <tr><td><code>rm</code></td><td>remove a file (<code>rm -r</code> removes a folder and <i>everything</i> in it)</td><td><code>rm hello</code></td></tr>
+            <tr><td><code>mv</code></td><td>move <b>or rename</b> a file</td><td><code>mv hello.c pset1/</code>, <code>mv a.c b.c</code></td></tr>
+            <tr><td><code>cp</code></td><td>copy a file (<code>cp -r</code> for folders)</td><td><code>cp hello.c backup.c</code></td></tr>
+            <tr><td><code>code</code></td><td>create/open a file in the editor (CS50's VS Code)</td><td><code>code hello.c</code></td></tr>
+            <tr><td><code>clear</code></td><td>clear the screen (or <kbd>Ctrl</kbd>+<kbd>L</kbd>)</td><td><code>clear</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Time-savers: <kbd>Tab</kbd> autocompletes file names, <kbd>↑</kbd> recalls previous commands, and <kbd>Ctrl</kbd>+<kbd>C</kbd> stops a running program.</p>
+
+      <div data-widget="terminal"></div>
+
+      <div class="callout pitfall">
+        <div class="callout-title">There is no trash can</div>
+        <p><code>rm</code> deletes immediately and permanently. CS50's environment asks <code>remove regular file 'hello'?</code> first: answer <code>y</code> or <code>n</code>. Be extra careful with <code>rm -r</code>.</p>
+      </div>
+
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/example1/example1.c</span></div>
+        <p>Linux is highly performant and fast, with less graphics. My list had <code>cd cp ls mkdir rmdir rm mv</code>. Remember that <code>mv</code> both <b>moves</b> and <b>renames</b>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/example1/example1.c">Open file ↗</a></p>
+      </div>
+
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">What does <code>mv hello.c goodbye.c</code> do when there is no folder called <code>goodbye.c</code>?</p>
+        <ul class="quiz-options">
+          <li>Copies hello.c to goodbye.c</li>
+          <li>Renames hello.c to goodbye.c</li>
+          <li>Deletes both files</li>
+          <li>Prints an error</li>
+        </ul>
+        <div class="quiz-explain"><p><code>mv</code> renames when the destination isn't an existing folder. Use <code>cp</code> if you want to keep the original.</p></div>
+      </div>
+
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/command_line/"><span class="src">CS50 short</span> Command Line</a>
+        <a class="chip" href="#cli">Finish all 6 terminal tasks above</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 03 ═════════════════════════════════════════ -->
+    <section class="lesson" id="hello" data-toc-title="Hello, world">
+      <h2><span class="num">03</span>Hello, world</h2>
+      <p>The traditional first program. In the terminal: <code>code hello.c</code> to create the file, type the program, then <code>make hello</code> and <code>./hello</code>. Here you can just press <b>Run</b>:</p>
+<script type="text/x-c" data-file="hello.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("hello, world\n");
+}
+</script>
+      <p>Every character matters. C is far less forgiving than Scratch. Explore what each piece does:</p>
+
+      <div data-widget="anatomy"></div>
+
+      <h3>Why <code>\n</code> matters</h3>
+      <p>Delete the <code>\n</code> and the terminal's <code>$</code> prompt ends up glued to your output. Run this and look at the last line:</p>
+<script type="text/x-c" data-file="hello.c" data-run data-badge="no \n" data-hl="5">
+#include <stdio.h>
+
+int main(void)
+{
+    printf("hello, world");
+}
+</script>
+
+      <h3>Escape sequences</h3>
+      <p>Some characters can't be typed directly inside a string, so C uses a backslash <b>escape</b> to mean "the next character is special":</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>sequence</th><th>meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>\n</code></td><td>new line: move the cursor down to the start of the next line</td></tr>
+            <tr><td><code>\r</code></td><td>carriage return: move the cursor back to the <b>start of the current line</b> (what you print next overwrites it)</td></tr>
+            <tr><td><code>\t</code></td><td>tab: jump to the next tab stop (every 8 columns)</td></tr>
+            <tr><td><code>\"</code></td><td>a double quote inside a string (otherwise <code>"</code> would end it)</td></tr>
+            <tr><td><code>\'</code></td><td>a single quote (needed inside a char: <code>'\''</code>)</td></tr>
+            <tr><td><code>\\</code></td><td>a literal backslash</td></tr>
+            <tr><td><code>%%</code></td><td>not an escape, but printf's way to print a literal <code>%</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-widget="printf"></div>
+
+      <div class="callout pitfall">
+        <div class="callout-title">Your first compiler error</div>
+        <p>Forget a semicolon and clang refuses to build. Run it, then read the error: <code>hello.c:5:29</code> means <b>line 5, column 29</b>. Always fix the <i>first</i> error first; the others are often caused by it.</p>
+      </div>
+<script type="text/x-c" data-file="hello.c" data-run data-badge="won't compile" data-hl="5">
+#include <stdio.h>
+
+int main(void)
+{
+    printf("hello, world\n")
+}
+</script>
+
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/hello/main.c</span></div>
+        <p>printf: the <b>f</b> stands for <i>formatted</i>. My escape list was <code>\n \r \" \' \\</code>. I originally described <code>\r</code> as moving the cursor "horizontally". More precisely, it returns the cursor to column 0 of the same line. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/hello/main.c">Open file ↗</a></p>
+      </div>
+
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">What does this print?</p>
+        <pre>printf("hi\rHE\n");</pre>
+        <ul class="quiz-options">
+          <li><code>hiHE</code></li>
+          <li><code>hi</code> and <code>HE</code> on two lines</li>
+          <li><code>hi\rHE</code></li>
+          <li><code>HE</code></li>
+        </ul>
+        <div class="quiz-explain"><p><code>hi</code> is printed, then <code>\r</code> returns to the start of the line, and <code>HE</code> overwrites both letters. Try it in the playground above.</p></div>
+      </div>
+
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e2">E2 · Escape artist</a>
+        <a class="chip ext" href="https://exercism.org/tracks/c/exercises/hello-world"><span class="src">Exercism</span> Hello World</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 04 ═════════════════════════════════════════ -->
+    <section class="lesson" id="libraries" data-toc-title="Header files & cs50.h">
+      <h2><span class="num">04</span>Header files &amp; the CS50 library</h2>
+      <p>A <b>library</b> is code someone else wrote that you can use. A <b>header file</b> (ending in <code>.h</code>) tells the compiler which functions a library has. <code>#include &lt;stdio.h&gt;</code> ("standard input/output") is why <code>printf</code> works. Look up any function in the <a href="https://manual.cs50.io/">CS50 Manual Pages</a>, which are plain-English versions of the official docs.</p>
+      <p>Reading input in raw C is surprisingly fiddly, so for the first weeks CS50 gives you training wheels: <code>#include &lt;cs50.h&gt;</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>function</th><th>returns</th><th>example</th></tr></thead>
+          <tbody>
+            <tr><td><code>get_char</code></td><td>a single <code>char</code></td><td><code>char c = get_char("Agree? ");</code></td></tr>
+            <tr><td><code>get_int</code></td><td>an <code>int</code></td><td><code>int n = get_int("n: ");</code></td></tr>
+            <tr><td><code>get_long</code></td><td>a <code>long</code></td><td><code>long card = get_long("Number: ");</code></td></tr>
+            <tr><td><code>get_float</code></td><td>a <code>float</code></td><td><code>float f = get_float("x: ");</code></td></tr>
+            <tr><td><code>get_double</code></td><td>a <code>double</code></td><td><code>double d = get_double("x: ");</code></td></tr>
+            <tr><td><code>get_string</code></td><td>a <code>string</code></td><td><code>string s = get_string("Name: ");</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each one <b>re-prompts automatically</b> if the input isn't the right type. Type <code>cat</code> into <code>get_int</code> and it just asks again.</p>
+      <div class="callout note">
+        <div class="callout-title">Training wheels come off later</div>
+        <p><code>string</code> isn't a real C type. It's CS50's nickname for <code>char *</code>, which you'll understand in Week 4 (Memory). Until then, enjoy the shortcut.</p>
+      </div>
+      <p>Forget the include and the compiler has never heard of <code>string</code> or <code>get_string</code>:</p>
+<script type="text/x-c" data-file="hello.c" data-run data-badge="won't compile" data-stdin="David">
+#include <stdio.h>
+
+int main(void)
+{
+    string answer = get_string("What's your name? ");
+    printf("hello, %s\n", answer);
+}
+</script>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">Which line makes <code>printf</code> available?</p>
+        <ul class="quiz-options">
+          <li><code>#include &lt;stdio.h&gt;</code></li>
+          <li><code>#include &lt;cs50.h&gt;</code></li>
+          <li><code>int main(void)</code></li>
+          <li>None. printf is built into C</li>
+        </ul>
+        <div class="quiz-explain"><p><code>printf</code> lives in the standard I/O library, declared in <code>stdio.h</code>. <code>cs50.h</code> gives you the <code>get_*</code> functions and <code>string</code>.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 05 ═════════════════════════════════════════ -->
+    <section class="lesson" id="hello-you" data-toc-title="Hello, you: input">
+      <h2><span class="num">05</span>Hello, you: input &amp; variables</h2>
+      <p>A <b>variable</b> is a named box in memory. In C you must say what <b>type</b> of value it holds:</p>
+      <p class="mono" style="font-size:15px;text-align:center"><b>string</b> answer <b>=</b> get_string("What's your name? ");</p>
+      <ul>
+        <li><code>string</code>: the type</li>
+        <li><code>answer</code>: the name you choose</li>
+        <li><code>=</code>: <b>assignment</b>, which copies the value on the <i>right</i> into the variable on the <i>left</i> (it doesn't mean "equals")</li>
+        <li><code>get_string(...)</code>: its <b>return value</b> (whatever the user typed) is what gets stored</li>
+      </ul>
+      <p>To print a variable, put a <b>placeholder</b> (format code) in the string and pass the variable as an extra argument:</p>
+<script type="text/x-c" data-file="hello.c" data-run data-stdin="David" data-hl="6-7">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    string answer = get_string("What's your name? ");
+    printf("hello, %s\n", answer);
+}
+</script>
+      <div class="callout pitfall">
+        <div class="callout-title">Common mix-up</div>
+        <p><code>printf("hello, answer\n");</code> prints the word <i>answer</i>. Text inside quotes is never treated as a variable. With several placeholders, the arguments are used <b>in order</b>: <code>printf("%s is %i\n", name, age);</code></p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/example1/example1.c</span></div>
+        <p><code>string answer = get_string("What is your name? "); printf("Hello %s\n", answer);</code> <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/example1/example1.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">With <code>string name = "Ada"; int age = 36;</code>, which call prints <code>Ada is 36</code>?</p>
+        <ul class="quiz-options">
+          <li><code>printf("name is age\n");</code></li>
+          <li><code>printf("%i is %s\n", name, age);</code></li>
+          <li><code>printf("%s is %i\n", name, age);</code></li>
+          <li><code>printf("%s is %i\n", age, name);</code></li>
+        </ul>
+        <div class="quiz-explain"><p>Placeholders are filled left to right, and each must match its argument's type: <code>%s</code> for the string, <code>%i</code> for the int.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e1">E1 · Hello, me</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/1/me/"><span class="src">CS50</span> Hello, It's Me</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/playing-with-characters/problem"><span class="src">HackerRank</span> Playing With Characters</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 06 ═════════════════════════════════════════ -->
+    <section class="lesson" id="types" data-toc-title="Types & format codes">
+      <h2><span class="num">06</span>Types &amp; format codes</h2>
+      <p>A type tells the computer <b>how many bits</b> to reserve and <b>how to interpret them</b>. The same 32 bits could be an int, a float, or four chars. The type decides. Sizes below are for cs50.dev (64-bit Linux):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>type</th><th>size</th><th>holds</th><th>printf</th></tr></thead>
+          <tbody>
+            <tr><td><code>bool</code></td><td>1 byte</td><td><code>true</code> or <code>false</code></td><td><code>%i</code> (prints 1/0)</td></tr>
+            <tr><td><code>char</code></td><td>1 byte</td><td>one character, like <code>'A'</code> (stored as the number 65)</td><td><code>%c</code></td></tr>
+            <tr><td><code>int</code></td><td>4 bytes</td><td>whole numbers, −2,147,483,648 to 2,147,483,647</td><td><code>%i</code></td></tr>
+            <tr><td><code>long</code></td><td>8 bytes</td><td>whole numbers up to ±9.2 × 10¹⁸</td><td><code>%li</code></td></tr>
+            <tr><td><code>float</code></td><td>4 bytes</td><td>real numbers, about 7 significant digits</td><td><code>%f</code></td></tr>
+            <tr><td><code>double</code></td><td>8 bytes</td><td>real numbers, about 15–16 significant digits</td><td><code>%f</code></td></tr>
+            <tr><td><code>string</code></td><td>varies</td><td>text, like <code>"hello"</code> (CS50 library)</td><td><code>%s</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-widget="bits"></div>
+
+      <h3>Format codes, a little deeper</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>code</th><th>prints</th><th>example → output</th></tr></thead>
+          <tbody>
+            <tr><td><code>%i</code> / <code>%d</code></td><td>int (identical)</td><td><code>printf("%i", 42)</code> → <code>42</code></td></tr>
+            <tr><td><code>%li</code></td><td>long</td><td><code>printf("%li", 5000000000L)</code> → <code>5000000000</code></td></tr>
+            <tr><td><code>%f</code></td><td>float or double, 6 decimals</td><td><code>printf("%f", 3.14)</code> → <code>3.140000</code></td></tr>
+            <tr><td><code>%.2f</code></td><td>exactly 2 decimals (rounded)</td><td><code>printf("%.2f", 3.14159)</code> → <code>3.14</code></td></tr>
+            <tr><td><code>%5i</code></td><td>at least 5 wide (right-aligned)</td><td><code>printf("[%5i]", 42)</code> → <code>[   42]</code></td></tr>
+            <tr><td><code>%c</code></td><td>char</td><td><code>printf("%c", 'A')</code> → <code>A</code></td></tr>
+            <tr><td><code>%s</code></td><td>string</td><td><code>printf("%s", "hi")</code> → <code>hi</code></td></tr>
+            <tr><td><code>%%</code></td><td>a literal percent sign</td><td><code>printf("100%%")</code> → <code>100%</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Want to check sizes yourself? The <code>sizeof</code> operator gives a type's size in bytes (printed with <code>%zu</code>):</p>
+<script type="text/x-c" data-file="sizes.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("bool:   %zu byte\n", sizeof(bool));
+    printf("char:   %zu byte\n", sizeof(char));
+    printf("int:    %zu bytes\n", sizeof(int));
+    printf("long:   %zu bytes\n", sizeof(long));
+    printf("float:  %zu bytes\n", sizeof(float));
+    printf("double: %zu bytes\n", sizeof(double));
+}
+</script>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/example2/example2.c</span></div>
+        <p>int is 32 bits (about 4 billion values: −2 to +2 billion). long is 64 bits. float is 32 bits, double is 64 bits ("but still finite!"). That last point becomes the whole story of <a href="#floats">section 16</a>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/example2/example2.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">Which format code prints a <code>long</code>?</p>
+        <ul class="quiz-options"><li><code>%l</code></li><li><code>%li</code></li><li><code>%lf</code></li><li><code>%i</code></li></ul>
+        <div class="quiz-explain"><p><code>%li</code> = <b>l</b>ong <b>i</b>nteger. Using <code>%i</code> with a long makes clang warn, and big values print wrong.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/sum-numbers-c/problem"><span class="src">HackerRank</span> Sum and Difference of Two Numbers</a>
+        <a class="chip ext" href="https://leetcode.com/problems/add-two-integers/"><span class="src">LeetCode 2235</span> Add Two Integers</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/data_types/"><span class="src">CS50 short</span> Data Types</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 07 ═════════════════════════════════════════ -->
+    <section class="lesson" id="variables" data-toc-title="Variables & operators">
+      <h2><span class="num">07</span>Variables &amp; operators</h2>
+      <p>Declaring, assigning and updating a counter, from longest to shortest form:</p>
+<script type="text/x-c" data-file="counter.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int counter = 0;          // declare + initialize
+    counter = counter + 1;    // take counter, add 1, store it back: 1
+    counter += 1;             // same thing, shorter: 2
+    counter++;                // shortest, for +1 only: 3
+    counter--;                // -1: 2
+    counter *= 10;            // also -=, /=, %=: 20
+    printf("%i\n", counter);
+}
+</script>
+      <h3>The operator families</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>kind</th><th>operators</th><th>result</th></tr></thead>
+          <tbody>
+            <tr><td>arithmetic</td><td><code>+ - * / %</code></td><td>a number (<code>%</code> = remainder)</td></tr>
+            <tr><td>comparison</td><td><code>&lt; &gt; &lt;= &gt;= == !=</code></td><td>true or false</td></tr>
+            <tr><td>logical</td><td><code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not)</td><td>true or false</td></tr>
+            <tr><td>assignment</td><td><code>= += -= *= /= %= ++ --</code></td><td>changes a variable</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout pitfall">
+        <div class="callout-title">= is not ==</div>
+        <p><code>x = 5</code> <b>stores</b> 5 in x. <code>x == 5</code> <b>asks</b> whether x is 5. Writing <code>if (x = 5)</code> by accident assigns 5 and is always true (clang warns you).</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/variables/main.c · example2.c</span></div>
+        <p>My operator list mixed <code>=</code> in with the comparisons. It belongs with assignment. The <code>...</code> I wrote down isn't an operator either: it appears in function declarations like <code>int printf(const char *format, ...);</code> and means "any number of extra arguments" (a <i>variadic</i> function). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/variables/main.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">What's printed?</p>
+        <pre>int x = 5;
+x += 3;
+x--;
+x *= 2;
+printf("%i\n", x);</pre>
+        <ul class="quiz-options"><li>16</li><li>14</li><li>15</li><li>13</li></ul>
+        <div class="quiz-explain"><p>5 → 8 → 7 → 14.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 08 ═════════════════════════════════════════ -->
+    <section class="lesson" id="conditionals" data-toc-title="Conditionals">
+      <h2><span class="num">08</span>Conditionals</h2>
+      <p>A <b>conditional</b> runs code only if a <b>Boolean expression</b> (something true or false) holds. The branches of an <code>if / else if / else</code> chain are <b>mutually exclusive</b>: exactly one runs.</p>
+<script type="text/x-c" data-file="compare.c" data-run data-stdin="1\n2">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int x = get_int("What's x? ");
+    int y = get_int("What's y? ");
+
+    if (x < y)
+    {
+        printf("x is less than y\n");
+    }
+    else if (x > y)
+    {
+        printf("x is greater than y\n");
+    }
+    else
+    {
+        printf("x is equal to y\n");
+    }
+}
+</script>
+      <figure class="figure">
+        <svg class="flow" viewBox="0 0 640 300" role="img" aria-label="Flowchart of compare.c">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+          <rect class="shape" x="20" y="18" width="150" height="40" rx="20"/><text x="95" y="43" text-anchor="middle">get x, y</text>
+          <path class="line" d="M95 58V84" marker-end="url(#ah)"/>
+          <path class="shape" d="M95 86L175 121L95 156L15 121Z"/><text x="95" y="126" text-anchor="middle">x &lt; y ?</text>
+          <path class="line" d="M175 121H318" marker-end="url(#ah)"/><text class="yes" x="240" y="113" text-anchor="middle">true</text>
+          <rect class="shape" x="320" y="101" width="210" height="40" rx="6"/><text x="425" y="126" text-anchor="middle">"x is less than y"</text>
+          <path class="line" d="M95 156V182" marker-end="url(#ah)"/><text class="no" x="108" y="174">false</text>
+          <path class="shape" d="M95 184L175 219L95 254L15 219Z"/><text x="95" y="224" text-anchor="middle">x &gt; y ?</text>
+          <path class="line" d="M175 219H318" marker-end="url(#ah)"/><text class="yes" x="240" y="211" text-anchor="middle">true</text>
+          <rect class="shape" x="320" y="199" width="210" height="40" rx="6"/><text x="425" y="224" text-anchor="middle">"x is greater than y"</text>
+          <path class="line" d="M95 254V272H318" marker-end="url(#ah)"/><text class="no" x="108" y="268">false</text>
+          <rect class="shape" x="320" y="254" width="210" height="36" rx="6"/><text x="425" y="277" text-anchor="middle">"x is equal to y"</text>
+        </svg>
+        <figcaption>Once a condition is true, the rest of the chain is skipped. The final <code>else</code> needs no question at all.</figcaption>
+      </figure>
+
+      <div data-widget="compare"></div>
+
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/variables/compare.c</span></div>
+        <p>Three separate <code>if</code>s are bad design because <b>every</b> condition gets checked, even after the answer is known. And if x isn't less than y and isn't greater, it <i>must</i> be equal, so a plain <code>else</code> beats <code>else if (x == y)</code>. Toggle "three separate ifs" above to see the wasted work. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/variables/compare.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">With <code>x = 10</code>, what does this print?</p>
+        <pre>if (x &gt; 5)
+    printf("A");
+else if (x &gt; 8)
+    printf("B");
+else
+    printf("C");</pre>
+        <ul class="quiz-options"><li>AB</li><li>B</li><li>A</li><li>ABC</li></ul>
+        <div class="quiz-explain"><p>The first true condition wins and the rest are skipped, even though <code>x &gt; 8</code> is also true. Order your conditions from most to least specific when it matters.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e3">E3 · Even or odd</a>
+        <a class="chip" href="exercises.html#e4">E4 · Letter grade</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/conditional-statements-in-c/problem"><span class="src">HackerRank</span> Conditional Statements in C</a>
+        <a class="chip ext" href="https://leetcode.com/problems/smallest-even-multiple/"><span class="src">LeetCode 2413</span> Smallest Even Multiple</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 09 ═════════════════════════════════════════ -->
+    <section class="lesson" id="logic" data-toc-title="agree.c & logical operators">
+      <h2><span class="num">09</span>agree.c &amp; logical operators</h2>
+      <p>A <code>char</code> is a single character in <b>single quotes</b> (<code>'y'</code>). A <code>string</code> is text in <b>double quotes</b> (<code>"y"</code>). They are different types, so compare a char against <code>'y'</code>, not <code>"y"</code>.</p>
+<script type="text/x-c" data-file="agree.c" data-run data-stdin="Y">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    char c = get_char("Do you agree? ");
+
+    if (c == 'y' || c == 'Y')
+    {
+        printf("Agreed.\n");
+    }
+    else if (c == 'n' || c == 'N')
+    {
+        printf("Not agreed.\n");
+    }
+}
+</script>
+      <p><code>||</code> means <b>or</b>: true if at least one side is true. <code>&amp;&amp;</code> means <b>and</b>: true only if both are. <code>!</code> means <b>not</b>. C evaluates left to right and stops as soon as the answer is certain. This is called <b>short-circuit evaluation</b>: if <code>c == 'y'</code> is true, <code>c == 'Y'</code> is never even checked.</p>
+
+      <div data-widget="logic"></div>
+
+      <div class="callout tip">
+        <div class="callout-title">Range checks need &amp;&amp;</div>
+        <p>Math lets you write <code>1 ≤ x ≤ 10</code>, but in C you must write <code>x &gt;= 1 &amp;&amp; x &lt;= 10</code>. (<code>1 &lt;= x &lt;= 10</code> compiles but does something surprising: it compares the <i>result</i> 0 or 1 with 10, so it's always true!)</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/variables/agree.c</span></div>
+        <p>Or = <code>||</code>, And = <code>&amp;&amp;</code>. <code>get_char</code> prompts again if you type more than one character. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/variables/agree.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">For which value of <code>n</code> is <code>(n &gt; 0 &amp;&amp; n % 2 == 0) || n == -1</code> <b>false</b>?</p>
+        <ul class="quiz-options"><li>4</li><li>-1</li><li>10</li><li>3</li></ul>
+        <div class="quiz-explain"><p>3 is positive but odd, so the <code>&amp;&amp;</code> part is false, and 3 isn't −1. The other three each make one side true.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e5">E5 · Leap year</a>
+        <a class="chip ext" href="https://exercism.org/tracks/c/exercises/leap"><span class="src">Exercism</span> Leap</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/conditional_statements/"><span class="src">CS50 short</span> Conditional Statements</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 10 ═════════════════════════════════════════ -->
+    <section class="lesson" id="loops" data-toc-title="Loops">
+      <h2><span class="num">10</span>Loops</h2>
+      <p>Copy-pasting <code>printf("meow\n");</code> three times works, but it's poor design: changing the count means editing code in several places. A <b>loop</b> repeats code for you.</p>
+      <h3>while: check, then run</h3>
+<script type="text/x-c" data-file="meow.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int i = 0;
+    while (i < 3)
+    {
+        printf("meow\n");
+        i++;
+    }
+}
+</script>
+      <p>Programmers usually count <b>from 0 up to, but not including, n</b> (<code>i = 0; i &lt; n</code>). It's the convention, and it matches how arrays are numbered next week.</p>
+      <h3>for: the same loop, all on one line</h3>
+      <div class="loop-anatomy" aria-label="Anatomy of a for loop">
+        <span class="plain">for (</span>
+        <span class="seg a"><b>int i = 0</b><small>① initialize<br>runs once</small></span>
+        <span class="plain">; </span>
+        <span class="seg b"><b>i &lt; 3</b><small>② condition<br>checked before every lap</small></span>
+        <span class="plain">; </span>
+        <span class="seg c"><b>i++</b><small>③ update<br>runs after every lap</small></span>
+        <span class="plain">)</span>
+      </div>
+<script type="text/x-c" data-file="meow.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        printf("meow\n");
+    }
+}
+</script>
+
+      <div data-widget="loop"></div>
+
+      <h3>while (true), break and continue</h3>
+      <p><code>while (true)</code> loops forever, unless you <code>break</code> out of it. <code>continue</code> skips the rest of the current lap and jumps back to the condition. Together they're a classic way to re-prompt until the input is valid:</p>
+<script type="text/x-c" data-file="cat.c" data-run data-stdin="-5\n-1\n3">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    while (true)
+    {
+        n = get_int("What's n? ");
+        if (n >= 0)
+        {
+            break;      // good input: leave the loop
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+</script>
+      <h3>do-while: run first, check after</h3>
+      <p>A <code>do { … } while (…);</code> loop always runs its body <b>at least once</b>, because the condition is checked at the bottom. That's exactly what "ask until the answer is valid" needs, so it's shorter than the version above:</p>
+<script type="text/x-c" data-file="cat.c" data-run data-stdin="-5\n2" data-hl="7-10">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    do
+    {
+        n = get_int("What's n? ");
+    }
+    while (n < 0);
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+</script>
+      <div class="callout pitfall">
+        <div class="callout-title">Infinite loops</div>
+        <p>If the condition can never become false (forgot <code>i++</code>? used <code>while (true)</code> without a <code>break</code>?), the loop never ends. In a real terminal press <kbd>Ctrl</kbd>+<kbd>C</kbd>. Run this to see the sandbox stop it:</p>
+      </div>
+<script type="text/x-c" data-file="forever.c" data-run data-badge="infinite loop">
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    while (true)
+    {
+        printf("meow\n");
+    }
+}
+</script>
+      <h3>Scope: where a variable lives</h3>
+      <p>A variable exists only inside the curly braces <code>{ }</code> where it was declared, which is its <b>scope</b>. The <code>i</code> in <code>for (int i = 0; …)</code> disappears when the loop ends:</p>
+<script type="text/x-c" data-file="scope.c" data-run data-badge="won't compile" data-hl="9">
+#include <stdio.h>
+
+int main(void)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        printf("meow\n");
+    }
+    printf("i is now %i\n", i);
+}
+</script>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/loops/cat.c · loop.c</span></div>
+        <p>"Declare <code>n</code> outside the loop and reassign it inside, so it's still in scope for the for loop." Exactly right. One correction to my wording: that <code>n</code> isn't <i>global</i>, it's <b>local to <code>main</code></b>. A truly global variable is declared outside every function, and is best avoided. Also, prefer starting at 0 and counting up to (but not including) n. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/loops/cat.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">How many times does this print?</p>
+        <pre>for (int i = 1; i &lt; 10; i += 3)
+{
+    printf("#");
+}</pre>
+        <ul class="quiz-options"><li>2</li><li>3</li><li>4</li><li>9</li></ul>
+        <div class="quiz-explain"><p>i takes the values 1, 4 and 7. Next it would be 10, and <code>10 &lt; 10</code> is false.</p></div>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">With <code>n = 0</code>, how many meows do a <code>while (i &lt; n)</code> loop and a <code>do … while (i &lt; n)</code> loop print (both starting at i = 0)?</p>
+        <ul class="quiz-options"><li>while: 0, do-while: 1</li><li>Both 0</li><li>Both 1</li><li>while: 1, do-while: 0</li></ul>
+        <div class="quiz-explain"><p>A do-while runs the body before checking anything. Use the loop tracer above with n = 0 to watch it happen.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e6">E6 · Countdown</a>
+        <a class="chip" href="exercises.html#e7">E7 · Sum 1..n</a>
+        <a class="chip" href="exercises.html#e15">E15 · Collatz</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/for-loop-in-c/problem"><span class="src">HackerRank</span> For Loop in C</a>
+        <a class="chip ext" href="https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/"><span class="src">LeetCode 1342</span> Steps to Reduce to Zero</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/loops/"><span class="src">CS50 short</span> Loops</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 11 ═════════════════════════════════════════ -->
+    <section class="lesson" id="functions" data-toc-title="Functions">
+      <h2><span class="num">11</span>Functions</h2>
+      <p>You've been <i>calling</i> functions like <code>printf</code> and <code>get_int</code>. Now write your own. A function packages code behind a name. That's <b>abstraction</b>: once <code>meow</code> works, you can use it without thinking about how.</p>
+      <p class="mono" style="font-size:15px;text-align:center"><b>return-type</b> name(<b>parameters</b>)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;body<br>}</p>
+      <ul>
+        <li><b>Return type</b>: what the function hands back (<code>int</code>, <code>string</code>…), or <code>void</code> for nothing.</li>
+        <li><b>Parameters</b>: the inputs it expects, each with a type, or <code>void</code> for none.</li>
+        <li>The first line (return type + name + parameters) is the function's <b>signature</b>.</li>
+      </ul>
+<script type="text/x-c" data-file="meow.c" data-run data-stdin="-2\n3" data-hl="4-5">
+#include <cs50.h>
+#include <stdio.h>
+
+int get_positive_int(void);   // prototypes: promises that these
+void meow(int n);             // functions are defined further down
+
+int main(void)
+{
+    int times = get_positive_int();
+    meow(times);
+}
+
+// Ask until the user types a positive number, then RETURN it
+int get_positive_int(void)
+{
+    int n;
+    do
+    {
+        n = get_int("Number: ");
+    }
+    while (n < 1);
+    return n;
+}
+
+// Print "meow" n times. Returns nothing (void)
+void meow(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+</script>
+      <h3>Why prototypes?</h3>
+      <p>The compiler reads your file <b>top to bottom</b>. If <code>main</code> calls <code>meow</code> before the compiler has seen it, it doesn't know what <code>meow</code> is. You could move <code>main</code> to the bottom, but keeping it at the top is clearer. So you copy each signature above <code>main</code>, followed by a semicolon. That's a <b>prototype</b>. Delete it and see:</p>
+<script type="text/x-c" data-file="meow.c" data-run data-badge="won't compile">
+#include <stdio.h>
+
+int main(void)
+{
+    meow(3);
+}
+
+void meow(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+</script>
+      <h3>Arguments are copied</h3>
+      <p>When you call <code>meow(times)</code>, the value of <code>times</code> is <b>copied</b> into the parameter <code>n</code>. Changing <code>n</code> inside the function doesn't touch the caller's variable. (Week 4 shows how to work around this with pointers.)</p>
+<script type="text/x-c" data-file="copy.c" data-run>
+#include <stdio.h>
+
+void add_one(int n)
+{
+    n = n + 1;
+    printf("inside add_one: n = %i\n", n);
+}
+
+int main(void)
+{
+    int x = 5;
+    add_one(x);
+    printf("back in main:   x = %i\n", x);
+}
+</script>
+      <div class="callout note">
+        <div class="callout-title">Return value vs side effect</div>
+        <p><code>get_positive_int</code> <b>returns</b> a value that main can store and reuse. <code>meow</code> has a <b>side effect</b>: it prints, but gives nothing back. <code>printf</code> putting text on the screen is a side effect too.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/functions/func.c</span></div>
+        <p>"Prototype: a promise to the compiler that such a function will exist." The syntax is <code>return_type name(args)</code>, also known as the function's signature. My <code>get_n</code> is the same idea as <code>get_positive_int</code> above. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/functions/func.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">What does the prototype <code>float average(int a, int b);</code> tell the compiler?</p>
+        <ul class="quiz-options">
+          <li>average returns two ints</li>
+          <li>average takes a float and returns an int</li>
+          <li>average takes two ints and returns a float</li>
+          <li>average is defined on this line</li>
+        </ul>
+        <div class="quiz-explain"><p>Return type first, then the name, then the parameter types. The semicolon means this is only a declaration (a promise). The definition with the body comes later.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e8">E8 · get_positive_int</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/functions-in-c/problem"><span class="src">HackerRank</span> Functions in C</a>
+        <a class="chip ext" href="https://leetcode.com/problems/fibonacci-number/"><span class="src">LeetCode 509</span> Fibonacci Number</a>
+        <a class="chip ext" href="https://exercism.org/tracks/c/exercises/difference-of-squares"><span class="src">Exercism</span> Difference of Squares</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 12 ═════════════════════════════════════════ -->
+    <section class="lesson" id="quality" data-toc-title="Correctness, design, style">
+      <h2><span class="num">12</span>Correctness, design &amp; style</h2>
+      <p>CS50 judges code on three axes, each with a tool:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>axis</th><th>question</th><th>tool</th></tr></thead>
+          <tbody>
+            <tr><td><b>Correctness</b></td><td>Does it do what it's supposed to, for every input?</td><td><code>check50</code> runs automated tests</td></tr>
+            <tr><td><b>Design</b></td><td>Is it well-written: no repetition, no wasted work, clear logic?</td><td><code>design50</code> gives AI feedback</td></tr>
+            <tr><td><b>Style</b></td><td>Is it readable: indentation, spacing, names, comments?</td><td><code>style50</code> shows formatting fixes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Comments &amp; pseudocode</h3>
+      <p>Comments are notes for humans, ignored by the compiler: <code>// one line</code> or <code>/* several lines */</code>. A great habit is to write the steps as comment <b>pseudocode</b> first, then fill in the code under each one.</p>
+<script type="text/x-c" data-file="pseudocode.c">
+// Prompt the user for a positive number
+// Print that many meows
+// Say goodbye
+</script>
+      <h3>Constants &amp; magic numbers</h3>
+      <p>A bare <code>3</code> in the middle of code is a <b>magic number</b>: nobody knows what it means. Give it a name with <code>const</code>, and the compiler will refuse any attempt to change it later:</p>
+<script type="text/x-c" data-file="const.c" data-run data-badge="won't compile" data-hl="6">
+#include <stdio.h>
+
+int main(void)
+{
+    const int LIVES = 3;
+    LIVES = 4;
+    printf("%i\n", LIVES);
+}
+</script>
+      <div class="callout tip">
+        <div class="callout-title">Style quick-list</div>
+        <ul>
+          <li>Indent the inside of every <code>{ }</code> by 4 spaces. Braces go on their own lines (CS50 style).</li>
+          <li>Use descriptive names (<code>height</code>, not <code>h</code>), except loop counters like <code>i</code>, <code>j</code>.</li>
+          <li>Comment the <i>why</i>, not the obvious <i>what</i>.</li>
+          <li>Read the <a href="https://cs50.readthedocs.io/style/c/">CS50 style guide</a>.</li>
+        </ul>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/magic_numbers/"><span class="src">CS50 short</span> Magic Numbers</a>
+        <a class="chip ext" href="https://cs50.readthedocs.io/style/c/"><span class="src">CS50</span> Style Guide for C</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 13 ═════════════════════════════════════════ -->
+    <section class="lesson" id="mario" data-toc-title="Mario">
+      <h2><span class="num">13</span>Mario</h2>
+      <p>How do you approach a bigger problem? <b>Start small and build up.</b> CS50 recreates scenes of question blocks and bricks with <code>?</code> and <code>#</code>: first a row, then a column, then a grid. A grid is just "print a row" repeated: a loop <b>inside</b> a loop.</p>
+
+      <div data-widget="mario"></div>
+
+      <p>The inner loop finishes all its laps for <b>each</b> lap of the outer loop, so an n × n grid prints <code>#</code> n² times. Cleaned up with a constant and a helper function:</p>
+<script type="text/x-c" data-file="mario.c" data-run>
+#include <stdio.h>
+
+void print_row(int width);
+
+int main(void)
+{
+    const int n = 3;
+    for (int i = 0; i < n; i++)
+    {
+        print_row(n);
+    }
+}
+
+void print_row(int width)
+{
+    for (int i = 0; i < width; i++)
+    {
+        printf("#");
+    }
+    printf("\n");
+}
+</script>
+      <div class="callout note">
+        <div class="callout-title">Heads-up for Problem Set 1</div>
+        <p>The Mario problem asks for a <i>pyramid</i>. These notes deliberately stop at rows, columns and grids. Use the same tools (nested loops, a helper, a do-while for input) and work out what changes from row to row yourself.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/mario/mario.c</span></div>
+        <p>My <code>col(n)</code> and <code>square(n)</code> functions are this section's column and grid. Constants: <code>const type name = value;</code>, e.g. <code>const int n = 3;</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/mario/mario.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">How many <code>#</code> does this print?</p>
+        <pre>for (int i = 0; i &lt; 3; i++)
+    for (int j = 0; j &lt; 4; j++)
+        printf("#");</pre>
+        <ul class="quiz-options"><li>7</li><li>4</li><li>12</li><li>16</li></ul>
+        <div class="quiz-explain"><p>The outer loop runs 3 times, and each time the inner loop runs 4 times: 3 × 4 = 12.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e9">E9 · Multiplication table</a>
+        <a class="chip" href="exercises.html#e10">E10 · Hollow square</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/printing-pattern-2/problem"><span class="src">HackerRank</span> Printing Pattern Using Loops</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/1/mario/less/"><span class="src">CS50</span> Mario (less)</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/1/mario/more/"><span class="src">CS50</span> Mario (more)</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 14 ═════════════════════════════════════════ -->
+    <section class="lesson" id="arithmetic" data-toc-title="Operators, truncation, casting">
+      <h2><span class="num">14</span>Operators, truncation &amp; casting</h2>
+      <p>C's arithmetic operators are <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and <code>%</code> (remainder, or "modulo"). A first calculator:</p>
+<script type="text/x-c" data-file="calculator.c" data-run data-stdin="1\n2">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int x = get_int("x: ");
+    int y = get_int("y: ");
+    printf("%i\n", x + y);
+}
+</script>
+      <h3>Integer division truncates</h3>
+      <p>When <b>both</b> operands are ints, <code>/</code> produces an int and throws away the fractional part. This is <b>truncation</b>: <code>7 / 2</code> is <code>3</code>, and <code>1 / 3</code> is <code>0</code>. The remainder operator gives you what was thrown away: <code>7 % 2</code> is <code>1</code>.</p>
+      <p>To keep the decimals, <b>cast</b> one operand to a floating-point type <i>before</i> dividing. Casts bind tighter than <code>/</code>, so <code>(float) x / y</code> means <code>((float) x) / y</code>:</p>
+<script type="text/x-c" data-file="calculator.c" data-run data-stdin="7\n2" data-hl="9-11">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int x = get_int("x: ");
+    int y = get_int("y: ");
+
+    printf("x / y          = %i\n", x / y);
+    printf("(float) x / y  = %f\n", (float) x / y);
+    printf("(float)(x / y) = %f   <- too late!\n", (float) (x / y));
+    printf("x %% y          = %i\n", x % y);
+}
+</script>
+
+      <div data-widget="division"></div>
+
+      <div class="callout tip">
+        <div class="callout-title">% is more useful than it looks</div>
+        <ul>
+          <li><b>Even or odd:</b> <code>n % 2 == 0</code></li>
+          <li><b>Last digit:</b> <code>n % 10</code>, and <code>n / 10</code> drops it. Loop that to walk through every digit.</li>
+          <li><b>Wrap around:</b> <code>(i + 1) % 7</code> cycles 0…6 like days of the week.</li>
+        </ul>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">With ints, what is <code>7 / 2 * 2</code>?</p>
+        <ul class="quiz-options"><li>6</li><li>7</li><li>7.0</li><li>8</li></ul>
+        <div class="quiz-explain"><p>Left to right: <code>7 / 2</code> is 3 (truncated), then <code>3 * 2</code> is 6. The lost .5 never comes back.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e11">E11 · Digit sum &amp; reverse</a>
+        <a class="chip" href="exercises.html#e14">E14 · Temperature converter</a>
+        <a class="chip ext" href="https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/"><span class="src">LeetCode 1281</span> Product &amp; Sum of Digits</a>
+        <a class="chip ext" href="https://leetcode.com/problems/palindrome-number/"><span class="src">LeetCode 9</span> Palindrome Number</a>
+        <a class="chip ext" href="https://leetcode.com/problems/count-odd-numbers-in-an-interval-range/"><span class="src">LeetCode 1523</span> Count Odd Numbers</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/1/cash/"><span class="src">CS50</span> Cash</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/operators/"><span class="src">CS50 short</span> Operators</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 15 ═════════════════════════════════════════ -->
+    <section class="lesson" id="overflow" data-toc-title="Integer overflow">
+      <h2><span class="num">15</span>Integer overflow</h2>
+      <p>An <code>int</code> has exactly 32 bits, so it can only count up to <b>2,147,483,647</b> (that's 2³¹ − 1; one bit is used for the sign). Go one past the top and the value <b>overflows</b>: the carry falls off the left end, the sign bit flips, and the number wraps around to <b>−2,147,483,648</b>. Keep doubling and it becomes 0.</p>
+
+      <div data-widget="overflow"></div>
+
+      <p>The same experiment as my calculator notes, fast-forwarded (no input needed):</p>
+<script type="text/x-c" data-file="dollars.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int dollars = 1;
+    for (int i = 0; i < 33; i++)
+    {
+        printf("$%i\n", dollars);
+        dollars *= 2;
+    }
+}
+</script>
+      <p>Switching to <code>long</code> (64 bits, printed with <code>%li</code>) <b>delays</b> the problem enormously, to about 9.2 quintillion, but doesn't eliminate it. Every fixed-size integer type has a ceiling.</p>
+<script type="text/x-c" data-file="dollars.c" data-run data-hl="5,8">
+#include <stdio.h>
+
+int main(void)
+{
+    long dollars = 1;
+    for (int i = 0; i < 65; i++)
+    {
+        printf("$%li\n", dollars);
+        dollars *= 2;
+    }
+}
+</script>
+      <div class="callout note">
+        <div class="callout-title">Technically…</div>
+        <p>For <b>signed</b> types (int, long) the C standard calls overflow <i>undefined behaviour</i>: the compiler is allowed to assume it never happens, and optimized code can do strange things. In practice, unoptimized code on today's hardware wraps around as shown. <b>Unsigned</b> types (<code>unsigned int</code>, 0 to 4,294,967,295) are guaranteed to wrap back to 0.</p>
+      </div>
+
+      <h3>When bits run out in the real world</h3>
+      <div class="callout world">
+        <div class="callout-title">Pac-Man, level 256</div>
+        <p>The 1980 arcade game stored the level in a single byte (0–255). On level 256 the counter overflowed, the fruit-drawing routine went haywire, and the right half of the maze turned into garbage: the famous "kill screen".</p>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">Boeing 787, 248 days</div>
+        <p>In 2015 the FAA ordered 787 operators to reboot the plane's power regularly. A counter in the generator control units, counting hundredths of a second in a signed 32-bit int, would overflow after 2³¹ / 100 seconds ≈ <b>248 days</b> of continuous power and could shut the generators down.</p>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">The year 2038 problem</div>
+        <p>Many systems store time as a signed 32-bit count of seconds since 1 January 1970. That runs out at <b>03:14:07 UTC on 19 January 2038</b>, when the clock wraps to December 1901. Modern systems have moved to 64-bit time (good for 292 billion years). Y2K was a cousin of this problem: years stored as just two digits.</p>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">Ariane 5 &amp; Gangnam Style</div>
+        <p>In 1996 the Ariane 5 rocket self-destructed 37 seconds after launch because a 64-bit floating-point velocity was converted into a 16-bit integer that couldn't hold it. More cheerfully, in 2014 "Gangnam Style" passed 2,147,483,647 views and YouTube had to switch its counter to 64 bits.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/calculator/calc.c</span></div>
+        <p>"Integer overflow: storing a larger number than the type allows." My "double it" loop with <code>get_char</code> reaches $1,073,741,824 after 30 doublings, and the 31st wraps to −$2,147,483,648. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/calculator/calc.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">What does <code>int x = 2147483647; x = x + 1;</code> typically leave in <code>x</code>?</p>
+        <ul class="quiz-options"><li>2147483648</li><li>0</li><li>-2147483648</li><li>The program refuses to compile</li></ul>
+        <div class="quiz-explain"><p>It wraps to the most negative int. Strictly it's undefined behaviour for signed ints, which is a good reason to choose a big enough type (or check before adding).</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e12">E12 · Overflow hunter</a>
+        <a class="chip ext" href="https://leetcode.com/problems/reverse-integer/"><span class="src">LeetCode 7</span> Reverse Integer</a>
+        <a class="chip ext" href="https://exercism.org/tracks/c/exercises/grains"><span class="src">Exercism</span> Grains</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/1/credit/"><span class="src">CS50</span> Credit</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 16 ═════════════════════════════════════════ -->
+    <section class="lesson" id="floats" data-toc-title="Floating-point imprecision">
+      <h2><span class="num">16</span>Floating-point imprecision</h2>
+      <p>There are infinitely many real numbers between 0 and 1, but a <code>float</code> has only 32 bits (about 4 billion patterns). So most numbers can only be stored <b>approximately</b>, as the nearest value the bits can represent. Worse, computers count in binary, and many "simple" decimals have no exact binary form. 0.1 in binary repeats forever, just like 1/3 = 0.3333… does in decimal.</p>
+      <p>Normally <code>%f</code> rounds to 6 decimals and hides this. Ask for more digits and the truth comes out:</p>
+<script type="text/x-c" data-file="floats.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int   i = 4 / 3;              // integer division: truncated
+    float f = (float) 4 / 3;      // about 7 correct digits
+    double d = (double) 4 / 3;    // about 16 correct digits
+
+    printf("int:    %i\n", i);
+    printf("float:  %.20f\n", f);
+    printf("double: %.20f\n", d);
+
+    // cond ? a : b  is a one-line if/else: a if cond is true, otherwise b
+    printf("0.1 + 0.2 == 0.3 ? %s\n", (0.1 + 0.2 == 0.3) ? "true" : "false");
+    printf("0.1 + 0.2 = %.20f\n", 0.1 + 0.2);
+}
+</script>
+
+      <div data-widget="float"></div>
+
+      <div class="callout tip">
+        <div class="callout-title">Living with floats</div>
+        <ul>
+          <li>Prefer <code>double</code> over <code>float</code> unless memory is tight.</li>
+          <li><b>Never</b> compare floating-point numbers with <code>==</code>. Check whether they're <i>close</i>: <code>fabs(a - b) &lt; 1e-9</code> (from <code>math.h</code>).</li>
+          <li>For money, count whole <b>cents</b> in an <code>int</code> (or <code>long</code>) instead of dollars in a float.</li>
+          <li>Round when printing (<code>%.2f</code>), not by hand.</li>
+        </ul>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">The Patriot missile, 1991</div>
+        <p>A Patriot battery's clock counted tenths of a second, and 0.1 can't be stored exactly in binary. The tiny error grew with every tick. After 100 hours of continuous running the clock was off by about 0.34 seconds, enough for the system to miss an incoming Scud missile, which killed 28 soldiers. Small imprecision × many repetitions = big error.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 1/calculator/calc.c</span></div>
+        <p>I'd started writing "That is, 4/3 (using float) =". It's finished now: with ints <code>4 / 3</code> is <b>1</b> (truncated). As a float it's <b>1.33333337306976318359…</b>, so only the first 7 digits are right. As a double it's <b>1.33333333333333325932…</b>, right to about 16 digits. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%201/calculator/calc.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">Why is <code>0.1 + 0.2 == 0.3</code> false in C?</p>
+        <ul class="quiz-options">
+          <li>C adds floats incorrectly</li>
+          <li>None of 0.1, 0.2 or 0.3 can be stored exactly in binary, and the rounding errors don't cancel out</li>
+          <li>You must write 0.1f</li>
+          <li>== doesn't work with doubles</li>
+        </ul>
+        <div class="quiz-explain"><p>Each literal is rounded to the nearest representable double. 0.1 + 0.2 lands on 0.30000000000000004441, while 0.3 itself is 0.29999999999999998890. They're two different numbers.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e13">E13 · Float trap</a>
+        <a class="chip" href="exercises.html#e14">E14 · Temperature converter</a>
+        <a class="chip ext" href="https://leetcode.com/problems/sqrtx/"><span class="src">LeetCode 69</span> Sqrt(x) (no floats allowed!)</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 17 ═════════════════════════════════════════ -->
+    <section class="lesson" id="summary" data-toc-title="Summing up">
+      <h2><span class="num">17</span>Summing up: cheat sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>concept</th><th>syntax</th></tr></thead>
+          <tbody>
+            <tr><td>compile &amp; run</td><td><code>make hello</code> then <code>./hello</code></td></tr>
+            <tr><td>print</td><td><code>printf("x is %i\n", x);</code></td></tr>
+            <tr><td>input (cs50.h)</td><td><code>int n = get_int("n: ");</code></td></tr>
+            <tr><td>variable</td><td><code>type name = value;</code></td></tr>
+            <tr><td>constant</td><td><code>const int MAX = 10;</code></td></tr>
+            <tr><td>conditional</td><td><code>if (…) { } else if (…) { } else { }</code></td></tr>
+            <tr><td>logic</td><td><code>&amp;&amp;</code> and · <code>||</code> or · <code>!</code> not</td></tr>
+            <tr><td>count n times</td><td><code>for (int i = 0; i &lt; n; i++) { }</code></td></tr>
+            <tr><td>repeat while true</td><td><code>while (cond) { }</code></td></tr>
+            <tr><td>ask until valid</td><td><code>do { n = get_int("n: "); } while (n &lt; 1);</code></td></tr>
+            <tr><td>function</td><td><code>int square(int n) { return n * n; }</code> + prototype above main</td></tr>
+            <tr><td>keep decimals</td><td><code>(float) x / y</code></td></tr>
+            <tr><td>remainder</td><td><code>x % y</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You can now write a program, compile it from the command line, take input, make decisions, repeat work, organize code into functions, and you know where the limits of int and float are. Next week: <b>arrays</b>, <b>strings</b> as arrays of chars, command-line arguments, and what <code>make</code> is really doing.</p>
+      <div class="meta-links" style="margin-top:20px">
+        <a class="pill-link solid" href="exercises.html">Go to the Week 1 exercises <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/notes/1/">Official notes <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/sections/1/">Section <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/weeks/1/">All Week 1 shorts <span class="arrow">↗</span></a>
+      </div>
+      <div data-progress-summary data-total="15" class="progress-summary"></div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="../index.html"><small>← Back</small>All weeks</a>
+        <a class="next" href="exercises.html"><small>Next →</small>Week 1 exercises</a>
+      </nav>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a> · <a href="https://github.com/MaksymSakundiak/CS50">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

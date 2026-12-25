@@ -1,0 +1,20 @@
+# ── Compiled C programs ──────────────────────────────────────────────
+# `make hello` produces an extension-less binary next to hello.c.
+# Ignore every extension-less file inside the "Week N" note folders,
+# but keep folders and files that have an extension (.c, .h, .txt, .md …).
+/Week */**/*
+!/Week */**/
+!/Week */**/*.*
+*.o
+*.out
+*.dSYM/
+
+# ── Compiled TypeScript (built by `npm run build` and by GitHub Actions) ──
+/assets/ts/**/*.js
+/Week*git/**/*.js
+/templates/**/*.js
+
+# ── Tooling / OS ─────────────────────────────────────────────────────
+node_modules/
+.DS_Store
+.vscode/

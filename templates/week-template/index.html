@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  WEEK TEMPLATE: lecture page.
+  Copy this folder to the repo root as WeekNgit/ (e.g. Week2git/), then:
+    • replace every "Week N" / "N" below,
+    • rename weekN.ts → week2.ts and update the <script> tag,
+    • set the week to "live" in assets/ts/weeks.ts,
+    • add the week to the <nav> of the other pages if you like.
+
+  Building blocks (all styled by assets/css/style.css):
+    <section class="lesson" id="slug">           one numbered section (auto-added to the table of contents)
+    <script type="text/x-c" data-file="x.c" data-run data-stdin="1\n2">   runnable C code (no HTML escaping needed)
+       optional: data-hl="3-5"  data-badge="won't compile"  data-noln
+    <div data-widget="name"></div>               interactive widget registered in weekN.ts
+    <div class="callout note|pitfall|tip|world|mine">   coloured boxes ("mine" = From my notes)
+    <div class="quiz" data-answer="0">…</div>     multiple-choice quick check (0-based answer index)
+    <div class="practice"> <a class="chip" …>   practice links (class "chip ext" for external sites)
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week N · Topic · CS50 Notes</title>
+  <meta name="description" content="Interactive notes for CS50x Week N.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="weekN.js"></script>
+</head>
+<body data-week="N">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Week N</a>
+      <a href="exercises.html">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week N · Topic</p>
+    <ol></ol>
+    <div class="toc-extra"><a href="exercises.html">→ Exercises for this week</a></div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week N · Lecture notes</div>
+      <h1>Topic</h1>
+      <p class="lead">One or two sentences about what this lecture covers.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="exercises.html">Practice problems <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/notes/N/">Official notes <span class="arrow">↗</span></a>
+      </div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <section class="lesson" id="first-topic">
+      <h2><span class="num">01</span>First topic</h2>
+      <p>Explanation…</p>
+<script type="text/x-c" data-file="example.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("hello, week N\n");
+}
+</script>
+      <div data-widget="counter"></div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week N/folder/file.c</span></div>
+        <p>What I wrote down. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%20N/folder/file.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">A question?</p>
+        <ul class="quiz-options"><li>Wrong</li><li>Right</li><li>Wrong</li></ul>
+        <div class="quiz-explain"><p>Why the right answer is right.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e1">E1 · First exercise</a>
+        <a class="chip ext" href="https://leetcode.com/problems/add-two-integers/"><span class="src">LeetCode</span> Example</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+# CS50 Notes
+
+My notes and code for Harvard's [CS50x](https://cs50.harvard.edu/x/), plus an interactive study site built from them.
+
+**Live site → https://maksymsakundiak.github.io/CS50/**
+
+| Week | Topic | Notes | Exercises | My code |
+|-----:|-------|-------|-----------|---------|
+| 1 | C | [Week1git](https://maksymsakundiak.github.io/CS50/Week1git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week1git/exercises.html) | [`Week 1/`](Week%201/) |
+
+Each lecture page has runnable C examples (compiled with clang and `cs50.h` through the free [Compiler Explorer](https://godbolt.org/) API), interactive demos, quick-check quizzes, and links to a practice page with hints, solutions and curated LeetCode / Exercism / HackerRank problems.
+
+## Repository layout
+
+```
+CS50/
+├── Week 1/              my lecture notes as commented .c files (one folder per example)
+├── Week1git/            the Week 1 web pages
+│   ├── index.html       lecture notes
+│   ├── exercises.html   practice problems
+│   ├── week1.ts         interactive widgets for the notes
+│   └── exercises.ts     filters for the practice page
+├── assets/
+│   ├── css/style.css    the shared design system (black & white, light/dark)
+│   └── ts/              shared TypeScript: runner, highlighter, quizzes, progress, …
+├── templates/week-template/   starting point for a new week
+├── index.html           home page (week cards come from assets/ts/weeks.ts)
+└── .github/workflows/pages.yml   builds the TypeScript and deploys to GitHub Pages
+```
+
+All scripting is TypeScript. `tsc` compiles every `.ts` to a `.js` file next to it. The compiled `.js` files are **not** committed: GitHub Actions builds them on every push to `main` and deploys the site.
+
+## Working on it locally
+
+```bash
+npm install      # once: installs TypeScript
+npm run dev      # compile, watch for changes, and serve at http://localhost:8000
+npm run build    # just compile
+```
+
+Compiled C programs (e.g. `Week 1/hello/main`) are ignored by `.gitignore`, so `make` away.
+
+## Adding a new week
+
+1. Take notes in a new folder, e.g. `Week 2/`.
+2. Copy `templates/week-template/` to `Week2git/` and rename `weekN.ts` to `week2.ts`. Then update the `<script>` tag, the titles and `data-week="2"`.
+3. In `assets/ts/weeks.ts`, set week 2's `status` to `"live"` and `exercises` to the number of practice problems.
+4. `npm run build`, check it at `localhost:8000`, commit, push. The site redeploys automatically.
+
+The comments at the top of the template files list every building block: runnable code, widgets, callouts, quizzes, practice chips and exercises.
+
+## Academic honesty
+
+CS50's [academic honesty policy](https://cs50.harvard.edu/x/honesty/) asks students not to publish solutions to its problem sets. This repository is public, so **pset solutions (Mario, Cash, Credit, …) don't belong here**. Keep them in CS50's own submission system or a private repository. The practice problems on the site are my own and safe to share.
+
+## Credits
+
+Course content © [CS50](https://cs50.harvard.edu/x/) / Harvard University, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). These are personal study notes, not affiliated with CS50 or Harvard. Code execution by [Compiler Explorer](https://godbolt.org/).

@@ -1,0 +1,35 @@
+import type { Week } from "./types.js";
+
+/** GitHub repository that hosts this site (used for "From my notes" links). */
+export const REPO_URL = "https://github.com/MaksymSakundiak/CS50";
+
+/**
+ * The week registry. To publish a new week:
+ *   1. copy templates/week-template → WeekNgit/
+ *   2. set its status here to "live" (and the number of exercises).
+ */
+export const WEEKS: Week[] = [
+  {
+    n: 1, title: "C", status: "live", exercises: 15,
+    topics: ["Compiling", "CLI & Linux", "Types & format codes", "Conditionals", "Loops", "Functions", "Mario", "Overflow & float imprecision"],
+  },
+  { n: 2, title: "Arrays", status: "soon", topics: ["Compiling in depth", "Debugging", "Arrays", "Strings", "Command-line arguments", "Cryptography"] },
+  { n: 3, title: "Algorithms", status: "soon", topics: ["Searching", "Sorting", "Big O", "Recursion", "Merge sort"] },
+  { n: 4, title: "Memory", status: "soon", topics: ["Pointers", "Hexadecimal", "malloc & free", "Valgrind", "File I/O"] },
+  { n: 5, title: "Data Structures", status: "soon", topics: ["Linked lists", "Trees", "Hash tables", "Tries", "Stacks & queues"] },
+  { n: 6, title: "Python", status: "soon", topics: ["Syntax", "Libraries", "Exceptions", "Dictionaries", "Scripts"] },
+  { n: 7, title: "SQL", status: "soon", topics: ["Databases", "Queries", "Joins", "Indexes", "SQL injection"] },
+  { n: 8, title: "HTML, CSS, JavaScript", status: "soon", topics: ["The internet", "HTTP", "HTML", "CSS", "JavaScript & the DOM"] },
+  { n: 9, title: "Flask", status: "soon", topics: ["Web apps", "Routes", "Templates", "Sessions", "Databases"] },
+  { n: 10, title: "Cybersecurity", status: "soon", topics: ["Passwords", "Hashing", "Encryption", "Two-factor auth", "Privacy"] },
+];
+
+/** Folder name of a week's web pages, e.g. "Week1git". */
+export function weekFolder(n: number): string {
+  return `Week${n}git`;
+}
+
+/** Link to a file inside this repository on GitHub, e.g. repoFile("Week 1/hello/main.c"). */
+export function repoFile(path: string): string {
+  return `${REPO_URL}/blob/main/${path.split("/").map(encodeURIComponent).join("/")}`;
+}

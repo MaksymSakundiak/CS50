@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  WEEK TEMPLATE: exercises page. Copy along with index.html (see the notes there).
+  • Each practice problem is an <article class="exercise" id="eN" data-level="easy|medium|hard" data-tags="a, b">.
+    Keep ids as e1, e2, … so progress tracking and the home-page progress bar work,
+    and set "exercises" for the week in assets/ts/weeks.ts to the number of problems.
+  • Wrap quizzes in <div class="quiz-set"> to get a running score.
+  • Never post solutions to CS50's own problem sets here (academic honesty).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week N Exercises · CS50 Notes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="../assets/ts/site.js"></script>
+</head>
+<body data-week="N">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Week N</a>
+      <a href="exercises.html" aria-current="page">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page"><p class="toc-title">Week N · Exercises</p><ol></ol></nav>
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week N · Practice</div>
+      <h1>Exercises</h1>
+      <div data-progress-summary data-total="1" class="progress-summary"></div>
+    </header>
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <section class="lesson" id="check">
+      <h2><span class="num">A</span>Concept check</h2>
+      <div class="quiz-set">
+        <div class="quiz" data-answer="0" data-label="Q1">
+          <p class="quiz-q">A question?</p>
+          <ul class="quiz-options"><li>Right</li><li>Wrong</li></ul>
+          <div class="quiz-explain"><p>Explanation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="problems">
+      <h2><span class="num">B</span>Practice problems</h2>
+      <article class="exercise" id="e1" data-level="easy" data-tags="topic">
+        <div class="exercise-head"><h3><span class="id">E1</span>Problem name</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">concept</span></div>
+        <p>Task description.</p>
+<script type="text/x-c" data-file="e1.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    // TODO
+}
+</script>
+        <details class="reveal"><summary>Hint</summary><div class="reveal-body"><p>…</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body"><p>…</p></div></details>
+      </article>
+    </section>
+
+    <section class="lesson" id="more">
+      <h2><span class="num">C</span>More practice elsewhere</h2>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/add-two-integers/"><span class="site">LeetCode</span><span class="name">Problem<span class="why">Why it's relevant.</span></span><span class="go">↗</span></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University (CC BY-NC-SA 4.0). Not affiliated with CS50 or Harvard.</p>
+  </div>
+</footer>
+</body>
+</html>

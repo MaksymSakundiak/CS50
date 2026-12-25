@@ -1,0 +1,17 @@
+{
+  "name": "cs50-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My CS50x notes and interactive study site (GitHub Pages).",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -p . --watch --preserveWatchOutput",
+    "serve": "python3 -m http.server 8000",
+    "dev": "tsc -p . && (tsc -p . --watch --preserveWatchOutput & python3 -m http.server 8000)",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
