@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 2 · Arrays · CS50 Notes</title>
+  <meta name="description" content="Interactive notes for CS50x Week 2 (Arrays): the four steps of compiling, debugging, arrays, strings, string.h and ctype.h, command-line arguments, exit status and cryptography.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="week2.js"></script>
+</head>
+<body data-week="2">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../Week1git/index.html">Week 1</a>
+      <a href="index.html" aria-current="page">Week 2</a>
+      <a href="exercises.html">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/MaksymSakundiak/CS50" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week 2 · Arrays</p>
+    <ol></ol>
+    <div class="toc-extra">
+      <a href="exercises.html">→ Exercises for this week</a>
+      <a href="https://cs50.harvard.edu/x/notes/2/">↗ Official CS50 notes</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week 2 · Lecture notes</div>
+      <h1>Arrays</h1>
+      <p class="lead">What <code>make</code> really does, how to find bugs without guessing, and how to keep many values in one variable. Then the big reveal: a string is just an array of chars. It ends with programs that take arguments and report whether they succeeded.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="exercises.html">Practice problems <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://youtu.be/h5Gc1n8ZuU8">Lecture video <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/2/lecture2.pdf">Slides <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/2/src2/">David's source code <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/psets/2/">Problem Set 2 <span class="arrow">↗</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>16</b><span>sections</span></div>
+        <div class="stat"><b>10</b><span>interactive demos</span></div>
+        <div class="stat"><b>20</b><span>runnable examples</span></div>
+        <div class="stat"><b>15</b><span>practice problems</span></div>
+      </div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <div class="callout tip">
+      <div class="callout-title">New this week: arguments</div>
+      <p>Some code boxes now have an <b>Arguments</b> field. Whatever you type there goes after the program's name, as in <code>./greet David</code>. Everything else works as in Week 1: <b>Run</b>, <b>Edit</b>, and one input value per line.</p>
+    </div>
+
+    <!-- ═════════════════════════════════════════ 01 ═════════════════════════════════════════ -->
+    <section class="lesson" id="compiling" data-toc-title="Compiling: four steps">
+      <h2><span class="num">01</span>Compiling: what make really does</h2>
+      <p><code>make</code> is not a compiler. It runs one for you, and the compiler CS50 uses is <b>clang</b> (its name comes from "C language"). You can call it yourself:</p>
+      <pre class="terminal">$ clang hello.c
+$ ./a.out
+What's your name?</pre>
+      <p>Without further instructions the program gets the historical name <code>a.out</code> ("assembler output"). To control what clang does, you pass it <b>command-line arguments</b>, the extra words after a command:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>command</th><th>what happens</th></tr></thead>
+          <tbody>
+            <tr><td><code>clang hello.c</code></td><td>builds <code>a.out</code></td></tr>
+            <tr><td><code>clang -o hello hello.c</code></td><td><code>-o hello</code> names the <b>o</b>utput file <code>hello</code></td></tr>
+            <tr><td><code>clang -o hello hello.c -lcs50</code></td><td><code>-lcs50</code> also <b>l</b>inks the CS50 library</td></tr>
+            <tr><td><code>make hello</code></td><td>does the last one for you</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>What we casually call "compiling" is four steps. Click through them:</p>
+      <div data-widget="foursteps"></div>
+
+      <div class="callout pitfall">
+        <div class="callout-title">Include and link are two different things</div>
+        <p><code>#include &lt;cs50.h&gt;</code> only gives the compiler the <b>prototype</b> of <code>get_string</code> (step 1). The function's actual machine code is added by <code>-lcs50</code> (step 4). Leave that out and the first three steps succeed, then the <b>linker</b> complains:</p>
+      </div>
+      <pre class="terminal">$ clang -o hello hello.c
+/usr/bin/ld: /tmp/hello-3f1c.o: in function `main':
+hello.c:(.text+0x1b): undefined reference to `get_string'
+clang: error: linker command failed with exit code 1</pre>
+      <p>Why don't you need a flag for <code>stdio.h</code>, <code>string.h</code> or <code>ctype.h</code>? They belong to the C standard library, which is linked automatically. CS50's library isn't part of the standard.</p>
+
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/hey/hello2.c</span></div>
+        <p><code>make</code> is automated to do the same as <code>clang -o hello2 hello2.c -lcs50</code>. Two details to tighten: clang needs the file name <b>with</b> <code>.c</code>, and the error without <code>-lcs50</code> is an <i>undefined reference</i> from the linker. An <i>undeclared</i> function is a different error, the one you get when the <code>#include</code> is missing. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/hey/hello2.c">Open file ↗</a></p>
+      </div>
+
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">Your code includes <code>cs50.h</code>, but clang says <code>undefined reference to `get_string'</code>. Which step failed?</p>
+        <ul class="quiz-options"><li>Preprocessing</li><li>Compiling</li><li>Assembling</li><li>Linking</li></ul>
+        <div class="quiz-explain"><p>The prototype was found, so the first three steps worked. The linker then looked for the function's machine code and couldn't find it. The fix is <code>-lcs50</code>.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e1">E1 · Bug hunt</a>
+        <a class="chip ext" href="https://godbolt.org/"><span class="src">Compiler Explorer</span> See your C as assembly</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 02 ═════════════════════════════════════════ -->
+    <section class="lesson" id="decompiling" data-toc-title="Reverse engineering">
+      <h2><span class="num">02</span>Can you go backwards?</h2>
+      <p>If source code becomes 0s and 1s, can someone turn the 0s and 1s back into source code? That's <b>decompiling</b>, a form of <b>reverse engineering</b>. It is possible, but the result is hard to read, because compiling throws information away:</p>
+      <ul>
+        <li><b>Names and comments are gone.</b> Local variables become registers and memory addresses.</li>
+        <li><b>Structure is ambiguous.</b> A <code>for</code> and an equivalent <code>while</code> can produce identical machine code, so nobody can tell which one you wrote.</li>
+      </ul>
+      <p>For a big program it's often faster to write your own version than to understand the recovered one. The web is different: browsers receive JavaScript as <b>source code</b>, so you can read it with "View Source" (although companies often shorten it to make that unpleasant).</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/hey/hello2.c</span></div>
+        <p>For and while loops can't really be told apart in binary since they are functionally equivalent. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/hey/hello2.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">Which of these can a decompiler <b>not</b> recover from an ordinary compiled program?</p>
+        <ul class="quiz-options"><li>That the program prints something</li><li>Your comments</li><li>That a loop exists</li><li>The text inside your strings</li></ul>
+        <div class="quiz-explain"><p>Comments never make it into the machine code. String text does, which is one reason never to put passwords in your source code.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 03 ═════════════════════════════════════════ -->
+    <section class="lesson" id="debugging" data-toc-title="Debugging">
+      <h2><span class="num">03</span>Debugging</h2>
+      <p>A <b>bug</b> is a mistake in a program, and <b>debugging</b> is finding and removing it. Compiler errors are the friendly kind, because they name a line. <b>Logic errors</b> are worse: the program runs and does the wrong thing. This one should print 3 bricks:</p>
+<script type="text/x-c" data-file="buggy.c" data-run data-badge="logic error" data-hl="5">
+#include <stdio.h>
+
+int main(void)
+{
+    for (int i = 0; i <= 3; i++)
+    {
+        printf("#\n");
+    }
+}
+</script>
+      <h3>Tool 1: printf</h3>
+      <p>Print the variables you're unsure about. Now the program tells you what it's thinking:</p>
+<script type="text/x-c" data-file="buggy.c" data-run data-hl="7">
+#include <stdio.h>
+
+int main(void)
+{
+    for (int i = 0; i <= 3; i++)
+    {
+        printf("i is %i\n", i);
+        printf("#\n");
+    }
+}
+</script>
+      <p>Four laps: 0, 1, 2 <b>and 3</b>. The condition should be <code>i &lt; 3</code>. Remember to delete the extra <code>printf</code> afterwards.</p>
+
+      <h3>Tool 2: a debugger</h3>
+      <p>A <b>debugger</b> pauses your program and lets you walk through it line by line. In cs50.dev, click left of a line number to set a <b>breakpoint</b> (a red dot), then run <code>debug50 ./buggy</code>. The buttons to know:</p>
+      <ul>
+        <li><b>Step over</b>: run this line, including any function it calls, and stop at the next one.</li>
+        <li><b>Step into</b>: go <i>inside</i> the function called on this line.</li>
+        <li><b>Continue</b>: run on to the next breakpoint.</li>
+      </ul>
+      <div data-widget="debugger"></div>
+
+      <h3>Tool 3: the rubber duck</h3>
+      <p>Explain your code out loud, line by line, to a rubber duck (or a patient friend). Saying what each line <i>should</i> do often exposes the one that doesn't. CS50 also has a digital one at <a href="https://cs50.ai/">cs50.ai</a>.</p>
+
+      <h3>Garbage values</h3>
+      <p>In the debugger, <code>h</code> had a strange value before line 8 ran. A local variable you haven't assigned holds a <b>garbage value</b>: whatever bits were left in that memory. So always initialize variables before you read them. Run this and look at both the warning and the output:</p>
+<script type="text/x-c" data-file="garbage.c" data-run data-badge="don't do this" data-hl="5">
+#include <stdio.h>
+
+int main(void)
+{
+    int x;
+    printf("x is %i\n", x);
+}
+</script>
+      <p>You may well see 0. That's luck, not a rule.</p>
+
+      <div class="callout world">
+        <div class="callout-title">The first "actual" bug</div>
+        <p>In 1947, engineers working on Harvard's Mark II computer found a moth stuck in one of its relays. They taped it into the logbook next to the words "First actual case of bug being found". The word was already engineers' slang, which is why they found it funny.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/buggy/buggy.c</span></div>
+        <p>After moving the loop into <code>print_column</code>, the program looks more complicated to debug than the simple version. That's exactly what <b>step into</b> is for. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/buggy/buggy.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">The debugger is paused on <code>print_column(h);</code> and you suspect the bug is <i>inside</i> that function. What do you press?</p>
+        <ul class="quiz-options"><li>Step over</li><li>Continue</li><li>Step into</li><li>Stop</li></ul>
+        <div class="quiz-explain"><p>Step over would run the whole function in one go and you'd only see the wrong result. Step into takes you to its first line.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e1">E1 · Bug hunt</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/debugging_step_through/"><span class="src">CS50 short</span> Step through</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/debugging_step_into/"><span class="src">CS50 short</span> Step into</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 04 ═════════════════════════════════════════ -->
+    <section class="lesson" id="memory" data-toc-title="Types in memory">
+      <h2><span class="num">04</span>How much space does a type take?</h2>
+      <p>Picture memory (RAM) as a long grid of bytes, each with its own <b>address</b>. Every variable takes up some of them, depending on its type:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>type</th><th>bytes</th><th>note</th></tr></thead>
+          <tbody>
+            <tr><td><code>bool</code></td><td>1</td><td>one bit would do, but a byte is the smallest unit with its own address</td></tr>
+            <tr><td><code>char</code></td><td>1</td><td></td></tr>
+            <tr><td><code>int</code></td><td>4</td><td></td></tr>
+            <tr><td><code>float</code></td><td>4</td><td></td></tr>
+            <tr><td><code>long</code></td><td>8</td><td>only 4 on Windows</td></tr>
+            <tr><td><code>double</code></td><td>8</td><td></td></tr>
+            <tr><td><code>string</code></td><td>?</td><td>depends on its length (see §09)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are typical sizes, not laws of nature. Ask your own system with <code>sizeof</code>:</p>
+<script type="text/x-c" data-file="sizes.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    // %lu prints the unsigned long that sizeof gives you here
+    printf("bool:   %lu\n", sizeof(bool));
+    printf("char:   %lu\n", sizeof(char));
+    printf("int:    %lu\n", sizeof(int));
+    printf("float:  %lu\n", sizeof(float));
+    printf("long:   %lu\n", sizeof(long));
+    printf("double: %lu\n", sizeof(double));
+}
+</script>
+      <div data-widget="ram"></div>
+      <p class="muted" style="font-size:14px">Simplified: a real compiler may leave small gaps so that an int starts at an address divisible by 4.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/hey/hello2.c</span></div>
+        <p>A bool needs 1 bit, but using a whole byte turns out to be more efficient. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/hey/hello2.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">How many bytes do three <code>int</code>s and one <code>char</code> need, ignoring gaps?</p>
+        <ul class="quiz-options"><li>4</li><li>7</li><li>13</li><li>16</li></ul>
+        <div class="quiz-explain"><p>3 × 4 + 1 = 13.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 05 ═════════════════════════════════════════ -->
+    <section class="lesson" id="arrays" data-toc-title="Arrays">
+      <h2><span class="num">05</span>Arrays</h2>
+      <p>Say you want the average of three test scores. With what you know so far:</p>
+<script type="text/x-c" data-file="scores.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int score1 = 72;
+    int score2 = 73;
+    int score3 = 33;
+
+    printf("Average: %f\n", (score1 + score2 + score3) / 3.0);
+}
+</script>
+      <p>It works, but imagine 30 scores: <code>score1</code> to <code>score30</code>, all typed by hand. An <b>array</b> solves this. It's one variable that holds many values <b>of the same type, back to back</b> in memory:</p>
+      <div class="loop-anatomy" aria-label="Anatomy of an array declaration">
+        <span class="seg a"><b>int</b><small>type of<br>every element</small></span>
+        <span class="plain"> </span>
+        <span class="seg b"><b>scores</b><small>name of<br>the whole array</small></span>
+        <span class="plain">[</span>
+        <span class="seg c"><b>3</b><small>how many<br>elements</small></span>
+        <span class="plain">];</span>
+      </div>
+      <p>You reach a single element with its <b>index</b> in square brackets. Counting starts at <b>0</b>, so three elements have the indexes 0, 1 and 2:</p>
+<script type="text/x-c" data-file="scores.c" data-run data-hl="5-8">
+#include <stdio.h>
+
+int main(void)
+{
+    int scores[3];
+    scores[0] = 72;
+    scores[1] = 73;
+    scores[2] = 33;
+
+    printf("Average: %f\n", (scores[0] + scores[1] + scores[2]) / 3.0);
+}
+</script>
+      <p>If you already know the values, write them all at once. The compiler counts them for you: <code>int scores[] = {72, 73, 33};</code></p>
+
+      <div data-widget="array"></div>
+
+      <div class="callout pitfall">
+        <div class="callout-title">C doesn't check your index</div>
+        <p>An array of 3 has no <code>scores[3]</code>. C reads that memory anyway and gives you garbage, overwrites another variable, or crashes with a <b>segmentation fault</b>. The usual cause is <code>&lt;=</code> where you meant <code>&lt;</code>.</p>
+      </div>
+<script type="text/x-c" data-file="outside.c" data-run data-badge="out of bounds" data-hl="6">
+#include <stdio.h>
+
+int main(void)
+{
+    int scores[] = {72, 73, 33};
+    for (int i = 0; i <= 3; i++)
+    {
+        printf("scores[%i] is %i\n", i, scores[i]);
+    }
+}
+</script>
+      <div class="callout world">
+        <div class="callout-title">Heartbleed, 2014</div>
+        <p>OpenSSL, the library that encrypts much of the web, let a visitor send a short message and claim it was much longer. The server replied with up to 64 KB of memory from <i>past the end</i> of the message, which could include passwords and private keys. The cause was one missing length check.</p>
+      </div>
+
+      <h3>Three ways to keep the decimals</h3>
+      <p>All the scores are ints, so <code>/ 3</code> would truncate 59.33 to 59. One floating-point value anywhere in the division is enough: make the sum a <code>float</code>, write <code>3.0</code>, or cast with <code>(float) 3</code>.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/score/scores.c</span></div>
+        <p>An array is a chunk of contiguous memory. If you want to store 3 things, you ask the computer for a chunk with room for 3. For 30, ask for 30. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/score/scores.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">After <code>int a[5];</code>, what is the last valid element?</p>
+        <ul class="quiz-options"><li><code>a[5]</code></li><li><code>a[4]</code></li><li><code>a[-1]</code></li><li><code>a[6]</code></li></ul>
+        <div class="quiz-explain"><p>Five elements starting at 0: a[0], a[1], a[2], a[3], a[4]. (<code>a[-1]</code> means "last" in Python, but in C it's out of bounds.)</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e2">E2 · Backwards</a>
+        <a class="chip" href="exercises.html#e3">E3 · Highest &amp; lowest</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/arrays/"><span class="src">CS50 short</span> Arrays</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 06 ═════════════════════════════════════════ -->
+    <section class="lesson" id="array-loops" data-toc-title="Arrays, loops & constants">
+      <h2><span class="num">06</span>Arrays + loops + constants</h2>
+      <p>The index can be a variable, which makes arrays and <code>for</code> loops a perfect match: <code>i</code> takes the values 0, 1, 2, and so does the index.</p>
+<script type="text/x-c" data-file="scores.c" data-run data-stdin="72\n73\n33" data-hl="6,9-12">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    const int N = 3;
+
+    int scores[N];
+    for (int i = 0; i < N; i++)
+    {
+        scores[i] = get_int("Score %i: ", i + 1);
+    }
+
+    printf("Average: %f\n", (scores[0] + scores[1] + scores[2]) / (float) N);
+}
+</script>
+      <p>Without <code>N</code>, the number 3 would appear in several places and you'd have to change every one of them. Such unexplained repeated numbers are called <b>magic numbers</b>. A <code>const</code> gives the number a name, lets you change it in one place, and stops the program from modifying it by accident. By convention, constants are written in CAPITALS.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">Still not finished</div>
+        <p>Set <code>N</code> to 5 in the box above: the program asks for five scores but only adds up three. The sum needs a loop too. That's the next section.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/score/scoresArr.c</span></div>
+        <p>The same steps: three lines by hand, then a loop, then a constant. One slip in the second loop: it fills <code>scores[i]</code> again instead of the new array <code>scoresalt[i]</code>, so <code>scoresalt</code> only ever holds garbage. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/score/scoresArr.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">Which loop visits every element of <code>int a[N]</code> exactly once?</p>
+        <ul class="quiz-options"><li><code>for (int i = 0; i &lt; N; i++)</code></li><li><code>for (int i = 1; i &lt;= N; i++)</code></li><li><code>for (int i = 0; i &lt;= N; i++)</code></li><li><code>for (int i = 1; i &lt; N; i++)</code></li></ul>
+        <div class="quiz-explain"><p>Start at 0 and use <code>&lt;</code>. The second skips a[0] and reads past the end, the third reads past the end, and the fourth skips a[0].</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e2">E2 · Backwards</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/1d-arrays-in-c/problem"><span class="src">HackerRank</span> 1D Arrays in C</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 07 ═════════════════════════════════════════ -->
+    <section class="lesson" id="array-functions" data-toc-title="Passing arrays to functions">
+      <h2><span class="num">07</span>Passing arrays to functions</h2>
+      <p>A function can take a whole array. Write empty brackets after the parameter's name, and pass the <b>length</b> as a second parameter:</p>
+<script type="text/x-c" data-file="scores.c" data-run data-stdin="72\n73\n33" data-hl="6,20-28">
+#include <cs50.h>
+#include <stdio.h>
+
+const int N = 3;
+
+float average(int length, int array[]);
+
+int main(void)
+{
+    int scores[N];
+    for (int i = 0; i < N; i++)
+    {
+        scores[i] = get_int("Score: ");
+    }
+    printf("Average: %f\n", average(N, scores));
+}
+
+// Works for an array of any length
+
+float average(int length, int array[])
+{
+    int sum = 0;
+    for (int i = 0; i < length; i++)
+    {
+        sum += array[i];
+    }
+    return sum / (float) length;
+}
+</script>
+      <p>Note the call: <code>average(N, scores)</code>, without brackets. <code>N</code> sits outside <code>main</code> here, so every function could use it. But <code>average</code> uses its own <code>length</code>, so it works for any array.</p>
+      <h3>Why can't it work out the length itself?</h3>
+      <p>In C, an array doesn't know its own length. Worse, a function doesn't receive the array at all: it receives the <b>address</b> of the first element. So <code>sizeof</code> gives the right answer in <code>main</code> and a useless one in the function (clang even warns you):</p>
+<script type="text/x-c" data-file="decay.c" data-run data-hl="8,14">
+#include <stdio.h>
+
+void inspect(int array[]);
+
+int main(void)
+{
+    int scores[] = {72, 73, 33};
+    printf("in main:     %lu bytes\n", sizeof(scores));
+    inspect(scores);
+}
+
+void inspect(int array[])
+{
+    printf("in function: %lu bytes\n", sizeof(array));
+}
+</script>
+      <p>12 bytes is 3 ints. The 8 is the size of an address, whatever the array's length.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">Functions can change your array</div>
+        <p>In Week 1 a function got <i>copies</i> of its arguments. With an array it gets the address, so <code>array[0] = 100;</code> inside the function changes the <b>original</b>. Week 4 (Memory) explains why.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/score/scoresim.c</span></div>
+        <p>Inside the function, <code>arr</code> is a <b>pointer</b> to <code>scores</code>, not a copy of it. So <code>sizeof(arr)</code> gives 8 bytes there and <code>sizeof(scores)</code> gives 12 outside. Whenever a function takes an array, pass the length too. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/score/scoresim.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">Which call matches the prototype <code>int max(int length, int array[]);</code> for <code>int temps[7];</code>?</p>
+        <ul class="quiz-options"><li><code>max(7, temps[7])</code></li><li><code>max(temps, 7)</code></li><li><code>max(7, temps)</code></li><li><code>max(7, int temps[])</code></li></ul>
+        <div class="quiz-explain"><p>Just the name, in the order the prototype says. <code>temps[7]</code> would be a single int, and one that's out of bounds.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e3">E3 · Highest &amp; lowest</a>
+        <a class="chip" href="exercises.html#e4">E4 · Above average</a>
+        <a class="chip ext" href="https://leetcode.com/problems/running-sum-of-1d-array/"><span class="src">LeetCode 1480</span> Running Sum</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 08 ═════════════════════════════════════════ -->
+    <section class="lesson" id="chars" data-toc-title="Chars are numbers">
+      <h2><span class="num">08</span>Chars are numbers</h2>
+      <p>In memory a <code>char</code> is just a small number. <b>ASCII</b> says which number means which character. The format code decides what you see:</p>
+<script type="text/x-c" data-file="hi.c" data-run data-hl="9-10">
+#include <stdio.h>
+
+int main(void)
+{
+    char c1 = 'H';
+    char c2 = 'I';
+    char c3 = '!';
+
+    printf("%c%c%c\n", c1, c2, c3);
+    printf("%i %i %i\n", c1, c2, c3);
+}
+</script>
+      <p>No cast is needed: C converts between <code>char</code> and <code>int</code> on its own. That also makes arithmetic on letters legal. Four codes are worth remembering:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>char</th><th>code</th><th>useful fact</th></tr></thead>
+          <tbody>
+            <tr><td><code>'0'</code></td><td>48</td><td>the digit <code>'7'</code> is not the number 7, but <code>'7' - '0'</code> is</td></tr>
+            <tr><td><code>'A'</code></td><td>65</td><td>A–Z are consecutive, so <code>'A' + 1</code> is <code>'B'</code></td></tr>
+            <tr><td><code>'a'</code></td><td>97</td><td>exactly 32 more than <code>'A'</code></td></tr>
+            <tr><td><code>'\0'</code></td><td>0</td><td>marks the end of a string (next section)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/hey/hi.c</span></div>
+        <p>You can print the same chars with <code>%i</code> and don't even need to cast them: <code>72 73 33</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/hey/hi.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">What does <code>printf("%c\n", 'a' + 2);</code> print?</p>
+        <ul class="quiz-options"><li><code>99</code></li><li><code>c</code></li><li><code>a2</code></li><li>A compile error</li></ul>
+        <div class="quiz-explain"><p>97 + 2 = 99, and <code>%c</code> shows number 99 as <code>c</code>. With <code>%i</code> you'd see 99.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e5">E5 · Secret numbers</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 09 ═════════════════════════════════════════ -->
+    <section class="lesson" id="strings" data-toc-title="Strings are arrays">
+      <h2><span class="num">09</span>Strings are arrays of chars</h2>
+      <p>If you store chars back to back, you have an array of chars. That's all a <b>string</b> is, so the square brackets work on strings too:</p>
+<script type="text/x-c" data-file="string.c" data-run data-hl="9,10">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    string s = "HI!";
+
+    printf("%s\n", s);
+    printf("%c%c%c\n", s[0], s[1], s[2]);
+    printf("%i %i %i %i\n", s[0], s[1], s[2], s[3]);
+}
+</script>
+      <p>Look at the last line. The string has three characters, yet <code>s[3]</code> exists and is <b>0</b>. How would <code>printf</code> know where the string stops? An array doesn't know its length. So C ends every string with a special char: <b>NUL</b>, written <code>'\0'</code>, a byte of eight zero bits.</p>
+      <div data-widget="string"></div>
+      <p>So a string takes <b>one byte more</b> than it has characters: <code>"HI!"</code> needs 4 bytes, <code>"BYE!"</code> needs 5, and the empty string <code>""</code> still needs 1.</p>
+      <div class="callout note">
+        <div class="callout-title">NUL is not NULL</div>
+        <p><b>NUL</b> (one L) is the char <code>'\0'</code>. <b>NULL</b> (two L's) is an address that means "nothing here", which you'll meet in Week 4. And <code>'0'</code>, the digit, is something else again: its code is 48.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/stringies/strings.c</span></div>
+        <p>What's after the 3rd element? It should not exist, but we get <code>72 73 33 0</code>. That 0 is the <b>null character</b>, <code>s[3] = '\0'</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/stringies/strings.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">How many bytes does the string <code>"CS50"</code> occupy?</p>
+        <ul class="quiz-options"><li>3</li><li>4</li><li>5</li><li>8</li></ul>
+        <div class="quiz-explain"><p>Four characters plus the NUL at the end.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e6">E6 · First &amp; last</a>
+        <a class="chip" href="exercises.html#e7">E7 · Mirror</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 10 ═════════════════════════════════════════ -->
+    <section class="lesson" id="string-arrays" data-toc-title="Arrays of strings">
+      <h2><span class="num">10</span>Arrays of strings</h2>
+      <p>You can have an array of ints, so why not an array of strings? And because each string is itself an array, you can use <b>two</b> indexes: first which word, then which letter.</p>
+<script type="text/x-c" data-file="words.c" data-run data-hl="6-8,13-14">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    string words[2];
+    words[0] = "HI!";
+    words[1] = "BYE!";
+
+    printf("%s\n", words[0]);
+    printf("%s\n", words[1]);
+
+    printf("%c%c%c\n", words[0][0], words[0][1], words[0][2]);
+    printf("%c%c%c%c\n", words[1][0], words[1][1], words[1][2], words[1][3]);
+}
+</script>
+      <div data-widget="words"></div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/stringies/strings.c</span></div>
+        <p>An array of strings is just an array of arrays: <code>greet[1][0]</code> is the first letter of the second word. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/stringies/strings.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">With <code>string w[] = {"cat", "dog", "emu"};</code>, what is <code>w[2][1]</code>?</p>
+        <ul class="quiz-options"><li><code>'o'</code></li><li><code>'t'</code></li><li><code>'e'</code></li><li><code>'m'</code></li></ul>
+        <div class="quiz-explain"><p><code>w[2]</code> is the third word, <code>"emu"</code>. Index 1 is its second letter.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e8">E8 · Longest word</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 11 ═════════════════════════════════════════ -->
+    <section class="lesson" id="strlen" data-toc-title="String length">
+      <h2><span class="num">11</span>String length</h2>
+      <p>The NUL makes it possible to measure a string: count chars until you reach it.</p>
+<script type="text/x-c" data-file="length.c" data-run data-stdin="David" data-hl="18-23">
+#include <cs50.h>
+#include <stdio.h>
+
+int string_length(string s);
+
+int main(void)
+{
+    string name = get_string("Name: ");
+    printf("%i\n", string_length(name));
+}
+
+int string_length(string s)
+{
+    // Walk along the string until the NUL.
+    // n counts the steps, and it is also
+    // the index of the char we look at.
+
+    int n = 0;
+    while (s[n] != '\0')
+    {
+        n++;
+    }
+    return n;
+}
+</script>
+      <p>This is so common that C ships with it: <code>strlen</code>, from <code>&lt;string.h&gt;</code>. Look up what else is there in the <a href="https://manual.cs50.io/#string.h">manual pages</a> before you write your own.</p>
+      <h3>Looping over a string</h3>
+<script type="text/x-c" data-file="string.c" data-run data-stdin="David" data-hl="9">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    string s = get_string("Input:  ");
+    printf("Output: ");
+    for (int i = 0, n = strlen(s); i < n; i++)
+    {
+        printf("%c", s[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>Why not simply <code>i &lt; strlen(s)</code>? It gives the same output, but the condition is checked before <b>every</b> lap, so the string gets measured again and again. Instead, the first part of the <code>for</code> declares <b>two</b> variables, separated by a comma, and stores the length once.</p>
+      <div data-widget="strlen"></div>
+      <p class="muted" style="font-size:14px">With optimization switched on, a compiler can sometimes fix this for you. Don't count on it.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/stringies/string.c</span></div>
+        <p>Calling <code>strlen(s)</code> in the condition is bad design: it computes the same value over and over. You can initialize more than one variable <b>of the same type</b> using a comma. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/stringies/string.c">Open file ↗</a> See also <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/len/length.c">length.c ↗</a>.</p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">What does <code>strlen("HI!")</code> return?</p>
+        <ul class="quiz-options"><li>3</li><li>4</li><li>2</li><li>8</li></ul>
+        <div class="quiz-explain"><p>strlen does <b>not</b> count the NUL. The string <i>occupies</i> 4 bytes, but its <i>length</i> is 3, and its last character is at index 2.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e7">E7 · Mirror</a>
+        <a class="chip" href="exercises.html#e10">E10 · Palindrome</a>
+        <a class="chip ext" href="https://leetcode.com/problems/length-of-last-word/"><span class="src">LeetCode 58</span> Length of Last Word</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 12 ═════════════════════════════════════════ -->
+    <section class="lesson" id="ctype" data-toc-title="Uppercase & ctype.h">
+      <h2><span class="num">12</span>Uppercase, by hand and with ctype.h</h2>
+      <p>Chars are numbers, the letters are consecutive, and lowercase is 32 above uppercase. That's enough to uppercase a string yourself:</p>
+<script type="text/x-c" data-file="uppercase.c" data-run data-stdin="Hi, max!" data-hl="11-13">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    string s = get_string("Before: ");
+    printf("After:  ");
+    for (int i = 0, n = strlen(s); i < n; i++)
+    {
+        if (s[i] >= 'a' && s[i] <= 'z')
+        {
+            printf("%c", s[i] - 32);
+        }
+        else
+        {
+            printf("%c", s[i]);
+        }
+    }
+    printf("\n");
+}
+</script>
+      <div data-widget="upper"></div>
+      <p>The library <code>&lt;ctype.h&gt;</code> already knows all this. And since <code>toupper</code> leaves everything that isn't a lowercase letter alone, the whole <code>if</code> disappears:</p>
+<script type="text/x-c" data-file="uppercase.c" data-run data-stdin="Hi, max!" data-hl="2,12">
+#include <cs50.h>
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    string s = get_string("Before: ");
+    printf("After:  ");
+    for (int i = 0, n = strlen(s); i < n; i++)
+    {
+        printf("%c", toupper(s[i]));
+    }
+    printf("\n");
+}
+</script>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ctype.h function</th><th>question or job</th></tr></thead>
+          <tbody>
+            <tr><td><code>isalpha(c)</code></td><td>is it a letter?</td></tr>
+            <tr><td><code>isdigit(c)</code></td><td>is it a digit 0–9?</td></tr>
+            <tr><td><code>isalnum(c)</code></td><td>is it a letter or a digit?</td></tr>
+            <tr><td><code>isupper(c)</code>, <code>islower(c)</code></td><td>is it an uppercase / lowercase letter?</td></tr>
+            <tr><td><code>isspace(c)</code></td><td>is it a space, tab or new line?</td></tr>
+            <tr><td><code>ispunct(c)</code></td><td>is it punctuation?</td></tr>
+            <tr><td><code>toupper(c)</code>, <code>tolower(c)</code></td><td>return the converted char</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout pitfall">
+        <div class="callout-title">Two traps</div>
+        <ul>
+          <li>The <code>is…</code> functions return an <code>int</code>: 0 for no, <b>any non-zero number</b> for yes. Write <code>if (islower(c))</code>, never <code>if (islower(c) == true)</code>.</li>
+          <li><code>toupper</code> <b>returns</b> the new char and doesn't change your string. <code>toupper(s[i]);</code> on its own does nothing.</li>
+        </ul>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/cases/uppercase.c</span></div>
+        <p>All versions in one file: the comparison with <code>'a'</code> and <code>'z'</code>, then <code>islower</code>, then only <code>toupper</code>. <code>string.h</code> and <code>ctype.h</code> need no flag when compiling, unlike <code>-lcs50</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/cases/uppercase.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">What does <code>toupper('7')</code> return?</p>
+        <ul class="quiz-options"><li>An error</li><li><code>'7'</code></li><li><code>'7' - 32</code></li><li>0</li></ul>
+        <div class="quiz-explain"><p>Anything that isn't a lowercase letter comes back unchanged. The do-it-yourself <code>- 32</code> without an <code>if</code> would have turned it into a control character.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e9">E9 · Vowel counter</a>
+        <a class="chip" href="exercises.html#e11">E11 · Sponge case</a>
+        <a class="chip" href="exercises.html#e12">E12 · Initials</a>
+        <a class="chip ext" href="https://leetcode.com/problems/to-lower-case/"><span class="src">LeetCode 709</span> To Lower Case</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 13 ═════════════════════════════════════════ -->
+    <section class="lesson" id="arguments" data-toc-title="Command-line arguments">
+      <h2><span class="num">13</span>Command-line arguments</h2>
+      <p><code>clang</code>, <code>make</code>, <code>cd</code> and <code>rm</code> don't stop to ask you questions. They take their input as words after the command. Your programs can do that too, if you replace <code>void</code> in <code>main</code>:</p>
+      <ul>
+        <li><code>int argc</code>: the argument <b>c</b>ount</li>
+        <li><code>string argv[]</code>: the argument <b>v</b>ector, an array of strings holding the words themselves</li>
+      </ul>
+<script type="text/x-c" data-file="greet.c" data-run data-args="David" data-hl="4,6">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(int argc, string argv[])
+{
+    if (argc == 2)
+    {
+        printf("Hello, %s\n", argv[1]);
+    }
+    else
+    {
+        printf("Hello, world\n");
+    }
+}
+</script>
+      <p>Why 2 and <code>argv[1]</code>, not 1 and <code>argv[0]</code>? Because <code>argv[0]</code> is always the <b>name of the program</b> as you typed it. Print them all to see:</p>
+<script type="text/x-c" data-file="args.c" data-run data-args="one two &quot;three four&quot;">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(int argc, string argv[])
+{
+    printf("argc is %i\n", argc);
+    for (int i = 0; i < argc; i++)
+    {
+        printf("argv[%i] is %s\n", i, argv[i]);
+    }
+}
+</script>
+      <div data-widget="argv"></div>
+      <div class="callout pitfall">
+        <div class="callout-title">Arguments are always strings</div>
+        <p><code>./square 7</code> gives you the string <code>"7"</code>, not the number. Convert it with <code>atoi</code> ("ASCII to integer") from <code>&lt;stdlib.h&gt;</code>. And check <code>argc</code> <b>before</b> you touch <code>argv[1]</code>, because the user may not have typed anything.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/mainfunc/main.c</span></div>
+        <p><code>main</code> is the special function that runs first, and <code>(void)</code> just means it takes no command-line arguments. The runs I pasted (<code>Hello, Max</code> and <code>Hello, (null)</code>) come from a version that printed <code>argv[1]</code>. The saved code prints <code>argv[0]</code>, so today it says <code>Hello, ./main</code>. The <code>(null)</code> appears when there is no <code>argv[1]</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/mainfunc/main.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">You run <code>./copy a.txt b.txt</code>. What are <code>argc</code> and <code>argv[2]</code>?</p>
+        <ul class="quiz-options"><li>2 and <code>b.txt</code></li><li>3 and <code>a.txt</code></li><li>3 and <code>b.txt</code></li><li>2 and nothing</li></ul>
+        <div class="quiz-explain"><p>argv[0] is <code>./copy</code>, argv[1] is <code>a.txt</code> and argv[2] is <code>b.txt</code>. That makes three.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e13">E13 · Add them up</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/command_line_arguments/"><span class="src">CS50 short</span> Command Line Arguments</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 14 ═════════════════════════════════════════ -->
+    <section class="lesson" id="exit-status" data-toc-title="Exit status">
+      <h2><span class="num">14</span>Exit status</h2>
+      <p>Why <b>int</b> main? Because <code>main</code> returns a number to whoever started the program: its <b>exit status</b>. <b>0 means success.</b> Anything else means something went wrong, and you choose which number stands for which problem.</p>
+<script type="text/x-c" data-file="status.c" data-run data-args="" data-status data-hl="9,12">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(int argc, string argv[])
+{
+    if (argc != 2)
+    {
+        printf("Missing command-line argument\n");
+        return 1;
+    }
+    printf("Hello, %s\n", argv[1]);
+    return 0;
+}
+</script>
+      <p>Run it empty, then type your name in <b>Arguments</b> and run it again. In a terminal, <code>echo $?</code> shows the exit status of the last command. No <code>else</code> is needed, because <code>return</code> ends <code>main</code> immediately. If you leave out <code>return</code>, main returns 0 for you.</p>
+      <p>You've seen these numbers already: <code>Error 1</code> from <code>make</code> is an exit status, and <code>check50</code> relies on them. Scripts use them to decide whether to go on.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/status/status.c</span></div>
+        <p><code>echo $?</code> tells you what the return value was. In my terminal output there's a <code>%</code> glued to <code>Missing command-line argument%</code>. That's the Mac's shell (zsh) showing that the message didn't end with <code>\n</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/status/status.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">A program ends and <code>echo $?</code> prints <code>0</code>. What does that tell you?</p>
+        <ul class="quiz-options"><li>It reported success</li><li>It printed nothing</li><li>It failed</li><li>It received 0 arguments</li></ul>
+        <div class="quiz-explain"><p>There is only one way to succeed but many ways to fail, so 0 is success and every other number can describe a different error.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e14">E14 · Command-line calculator</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 15 ═════════════════════════════════════════ -->
+    <section class="lesson" id="cryptography" data-toc-title="Cryptography & reading levels">
+      <h2><span class="num">15</span>What it's all for: secrets and reading levels</h2>
+      <p>Text is numbers in an array, so a program can do maths with it. Problem Set 2 uses that twice.</p>
+      <h3>Cryptography</h3>
+      <p><b>Cryptography</b> is about hiding a message from everyone except the receiver. A <b>cipher</b> takes the <b>plaintext</b> and a secret <b>key</b> and produces <b>ciphertext</b>. Encrypting goes one way, decrypting goes back. One of the oldest is the <b>Caesar cipher</b>: move every letter forward by <i>key</i> places, wrapping from Z back to A.</p>
+      <div data-widget="caesar"></div>
+      <p>The attack button shows the weakness: there are only 25 useful keys, so anyone can try them all. That's called <b>brute force</b>. Modern ciphers have so many possible keys that this would take longer than the age of the universe.</p>
+      <div class="callout world">
+        <div class="callout-title">Caesar's own key</div>
+        <p>According to the Roman historian Suetonius, Julius Caesar shifted the letters of his private messages by three. His weak cipher probably worked well enough, since many of his enemies couldn't read at all.</p>
+      </div>
+      <h3>Reading levels</h3>
+      <p>How can a program judge whether a text suits a 3rd grader or a college student? By measuring it: harder texts tend to have longer words and longer sentences. With strings, loops and <code>ctype.h</code> you can count both. That's the problem <a href="https://cs50.harvard.edu/x/psets/2/readability/">Readability</a>.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 2/status/status.c</span></div>
+        <p>The Caesar cipher was among the first, based on simply shifting the letters of the alphabet. (Shifting forward <b>encrypts</b>. To decrypt, shift back by the same key.) <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/status/status.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">You encrypt with key 13, then encrypt the result with key 13 again. What do you get?</p>
+        <ul class="quiz-options"><li>A message twice as secure</li><li>The original message</li><li>Only the letter Z</li><li>A message shifted by 13</li></ul>
+        <div class="quiz-explain"><p>13 + 13 = 26, a full trip around the alphabet. This special case is known as <b>ROT13</b>. Try it in the demo.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/2/caesar/"><span class="src">CS50</span> Caesar</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/2/substitution/"><span class="src">CS50</span> Substitution</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/psets/2/readability/"><span class="src">CS50</span> Readability</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 16 ═════════════════════════════════════════ -->
+    <section class="lesson" id="summary" data-toc-title="Summing up">
+      <h2><span class="num">16</span>Summing up: cheat sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>concept</th><th>syntax</th></tr></thead>
+          <tbody>
+            <tr><td>compile by hand</td><td><code>clang -o hello hello.c -lcs50</code></td></tr>
+            <tr><td>the four steps</td><td>preprocess → compile → assemble → link</td></tr>
+            <tr><td>debug</td><td><code>printf</code> · <code>debug50 ./hello</code> · rubber duck</td></tr>
+            <tr><td>declare an array</td><td><code>int scores[3];</code></td></tr>
+            <tr><td>with values</td><td><code>int scores[] = {72, 73, 33};</code></td></tr>
+            <tr><td>indexes</td><td>first <code>a[0]</code>, last <code>a[N - 1]</code></td></tr>
+            <tr><td>loop over an array</td><td><code>for (int i = 0; i &lt; N; i++)</code></td></tr>
+            <tr><td>array parameter</td><td><code>float average(int length, int array[]);</code></td></tr>
+            <tr><td>end of a string</td><td><code>s[strlen(s)] == '\0'</code></td></tr>
+            <tr><td>loop over a string</td><td><code>for (int i = 0, n = strlen(s); i &lt; n; i++)</code></td></tr>
+            <tr><td>letter of a word</td><td><code>words[i][j]</code></td></tr>
+            <tr><td>char ↔ number</td><td><code>'A'</code> is 65, <code>'a'</code> is 97, <code>c - '0'</code> is a digit's value</td></tr>
+            <tr><td>ctype.h</td><td><code>isalpha</code> <code>isdigit</code> <code>isupper</code> <code>islower</code> <code>toupper</code> <code>tolower</code></td></tr>
+            <tr><td>arguments</td><td><code>int main(int argc, string argv[])</code></td></tr>
+            <tr><td>exit status</td><td><code>return 0;</code> success, <code>return 1;</code> error, <code>echo $?</code> to see it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You now know what happens between source code and a running program, how to store many values in one array, and that text is an array of numbers ending in 0. Next week: <b>algorithms</b>. Once the data is in an array, how do you search and sort it <i>fast</i>?</p>
+      <div class="meta-links" style="margin-top:20px">
+        <a class="pill-link solid" href="exercises.html">Go to the Week 2 exercises <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/notes/2/">Official notes <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/sections/2/">Section <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/weeks/2/">All Week 2 shorts <span class="arrow">↗</span></a>
+      </div>
+      <div data-progress-summary data-total="15" class="progress-summary"></div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="../Week1git/index.html"><small>← Back</small>Week 1 notes</a>
+        <a class="next" href="exercises.html"><small>Next →</small>Week 2 exercises</a>
+      </nav>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a> · <a href="https://github.com/MaksymSakundiak/CS50">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

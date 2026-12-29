@@ -13,7 +13,10 @@ export const WEEKS: Week[] = [
     n: 1, title: "C", status: "live", exercises: 15,
     topics: ["Compiling", "CLI & Linux", "Types & format codes", "Conditionals", "Loops", "Functions", "Mario", "Overflow & float imprecision"],
   },
-  { n: 2, title: "Arrays", status: "soon", topics: ["Compiling in depth", "Debugging", "Arrays", "Strings", "Command-line arguments", "Cryptography"] },
+  {
+    n: 2, title: "Arrays", status: "live", exercises: 15,
+    topics: ["Compiling in depth", "Debugging", "Arrays", "Strings", "string.h & ctype.h", "Command-line arguments", "Exit status", "Cryptography"],
+  },
   { n: 3, title: "Algorithms", status: "soon", topics: ["Searching", "Sorting", "Big O", "Recursion", "Merge sort"] },
   { n: 4, title: "Memory", status: "soon", topics: ["Pointers", "Hexadecimal", "malloc & free", "Valgrind", "File I/O"] },
   { n: 5, title: "Data Structures", status: "soon", topics: ["Linked lists", "Trees", "Hash tables", "Tries", "Stacks & queues"] },

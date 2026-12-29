@@ -7,6 +7,7 @@ My notes and code for Harvard's [CS50x](https://cs50.harvard.edu/x/), plus an in
 | Week | Topic | Notes | Exercises | My code |
 |-----:|-------|-------|-----------|---------|
 | 1 | C | [Week1git](https://maksymsakundiak.github.io/CS50/Week1git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week1git/exercises.html) | [`Week 1/`](Week%201/) |
+| 2 | Arrays | [Week2git](https://maksymsakundiak.github.io/CS50/Week2git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week2git/exercises.html) | [`Week 2/`](Week%202/) |
 
 Each lecture page has runnable C examples (compiled with clang and `cs50.h` through the free [Compiler Explorer](https://godbolt.org/) API), interactive demos, quick-check quizzes, and links to a practice page with hints, solutions and curated LeetCode / Exercism / HackerRank problems.
 
@@ -18,11 +19,11 @@ CS50/
 ├── Week1git/            the Week 1 web pages
 │   ├── index.html       lecture notes
 │   ├── exercises.html   practice problems
-│   ├── week1.ts         interactive widgets for the notes
-│   └── exercises.ts     filters for the practice page
+│   └── week1.ts         interactive widgets for the notes
+├── Week 2/, Week2git/   the same for Week 2
 ├── assets/
 │   ├── css/style.css    the shared design system (black & white, light/dark)
-│   └── ts/              shared TypeScript: runner, highlighter, quizzes, progress, …
+│   └── ts/              shared TypeScript: runner, highlighter, quizzes, exercise filters, …
 ├── templates/week-template/   starting point for a new week
 ├── index.html           home page (week cards come from assets/ts/weeks.ts)
 └── .github/workflows/pages.yml   builds the TypeScript and deploys to GitHub Pages

@@ -16,6 +16,8 @@ import { el } from "./dom.js";
  *   data-file   file name shown in the header (default "main.c")
  *   data-run    adds a Run button (compiled & executed by the free Compiler Explorer API)
  *   data-stdin  default input; use \n between values (one line per get_* call)
+ *   data-args   adds an "Arguments" box: command-line arguments after ./program, e.g. "David Malan"
+ *   data-status also shows the exit status after the run, as `echo $?` would
  *   data-hl     lines to highlight, e.g. "3-5,8"
  *   data-badge  short tag in the header, e.g. "won't compile"
  *   data-noln   hide line numbers
@@ -25,11 +27,14 @@ const API = "https://godbolt.org/api/compiler/";
 const COMPILERS = ["cclang1917", "cg142"]; // clang 19 (what CS50 uses), gcc 14 as a fallback
 const EOF_MARK = "__CS50NOTES_EOF__";
 
-/** Runs before the user's code: prints a marker at exit so we can tell whether output ended with "\n". */
-const PRELUDE = `#include <stdio.h>
+/**
+ * Runs before the user's code: prints a marker at exit so we can tell whether output ended with "\n",
+ * and sets argv[0] to "./program" (the sandbox names every executable output.s).
+ */
+const prelude = (program: string) => `#include <stdio.h>
 #include <stdlib.h>
 static void cs50notes__end(void) { printf("${EOF_MARK}"); }
-__attribute__((constructor)) static void cs50notes__init(void) { atexit(cs50notes__end); }
+__attribute__((constructor)) static void cs50notes__init(int argc, char **argv) { atexit(cs50notes__end); if (argc > 0) argv[0] = "./${program}"; }
 `;
 
 /**
@@ -77,15 +82,42 @@ export function buildSource(code: string, file: string): string {
       `\n${ECHO_SHIM}#line ${k + 2} "${file}"\n` +
       lines.slice(k + 1).join("\n");
   }
-  return `#line 1 "cs50notes-prelude.h"\n${PRELUDE}${body}\n`;
+  const program = file.replace(/\.c$/, "").replace(/[^\w.-]/g, "_");
+  return `#line 1 "cs50notes-prelude.h"\n${prelude(program)}${body}\n`;
 }
 
-export function buildRequest(code: string, file: string, stdin: string): object {
+/** Split a command line into arguments the way a shell does: spaces separate, quotes group. */
+export function splitArgs(line: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let quote = "";
+  let started = false;
+  for (const ch of line) {
+    if (quote) {
+      if (ch === quote) quote = "";
+      else cur += ch;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+      started = true;
+    } else if (/\s/.test(ch)) {
+      if (started) out.push(cur);
+      cur = "";
+      started = false;
+    } else {
+      cur += ch;
+      started = true;
+    }
+  }
+  if (started) out.push(cur);
+  return out;
+}
+
+export function buildRequest(code: string, file: string, stdin: string, args: string[] = []): object {
   return {
     source: buildSource(code, file),
     options: {
       userArguments: "-std=c17 -Wall -lm",
-      executeParameters: { args: [], stdin },
+      executeParameters: { args, stdin },
       compilerOptions: { executorRequest: true, skipAsm: true },
       filters: { execute: true },
       tools: [],
@@ -141,7 +173,7 @@ export function parseResponse(d: GbResponse): RunResult {
 }
 
 /** Compile & run C code remotely. Throws on network failure. */
-export async function runC(code: string, file: string, stdin: string, timeoutMs = 25000): Promise<RunResult> {
+export async function runC(code: string, file: string, stdin: string, args: string[] = [], timeoutMs = 25000): Promise<RunResult> {
   let lastError: unknown = null;
   for (const compiler of COMPILERS) {
     const ctrl = new AbortController();
@@ -150,7 +182,7 @@ export async function runC(code: string, file: string, stdin: string, timeoutMs 
       const res = await fetch(API + compiler + "/compile", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(buildRequest(code, file, stdin)),
+        body: JSON.stringify(buildRequest(code, file, stdin, args)),
         signal: ctrl.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -230,10 +262,15 @@ function enhance(script: HTMLScriptElement): void {
   card.appendChild(editor);
 
   let stdinBox: HTMLTextAreaElement | null = null;
+  let argsBox: HTMLInputElement | null = null;
   let output: HTMLElement | null = null;
 
   if (runnable) {
     const io = el("div", { class: "code-io" });
+    if (script.hasAttribute("data-args")) {
+      argsBox = el("input", { class: "field", type: "text", spellcheck: "false", autocapitalize: "off", autocomplete: "off", value: script.dataset.args ?? "", "aria-label": "Command-line arguments" });
+      io.appendChild(el("div", { class: "stdin-row" }, el("label", {}, "Arguments", el("small", {}, `after ./${program}`)), argsBox));
+    }
     const needsInput = script.hasAttribute("data-stdin") || /\bget_(int|string|char|float|double|long)\b/.test(code);
     if (needsInput) {
       stdinBox = el("textarea", { spellcheck: "false", rows: 1, "aria-label": "Program input" });
@@ -298,6 +335,12 @@ function enhance(script: HTMLScriptElement): void {
       runBtn.click();
     }
   });
+  argsBox?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      runBtn.click();
+    }
+  });
   stdinBox?.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
@@ -316,8 +359,9 @@ function enhance(script: HTMLScriptElement): void {
     output.hidden = false;
     output.innerHTML = `<span class="prompt">$ </span>make ${escapeText(program)}\n<span class="meta">compiling on Compiler Explorer…</span><span class="cursor"></span>`;
     try {
-      const r = await runC(code, file, stdinBox?.value ?? "");
-      output.innerHTML = renderResult(r, program);
+      const argLine = argsBox?.value.trim() ?? "";
+      const r = await runC(code, file, stdinBox?.value ?? "", splitArgs(argLine));
+      output.innerHTML = renderResult(r, program, argLine, script.hasAttribute("data-status"));
     } catch {
       output.innerHTML =
         `<span class="err">Couldn't reach Compiler Explorer (are you offline?).</span>\n` +
@@ -331,7 +375,7 @@ function enhance(script: HTMLScriptElement): void {
   script.replaceWith(card);
 }
 
-function renderResult(r: RunResult, program: string): string {
+function renderResult(r: RunResult, program: string, argLine = "", showStatus = false): string {
   const p = escapeText(program);
   let html = `<span class="prompt">$ </span>make ${p}\n`;
   const diag = r.buildOutput
@@ -348,14 +392,17 @@ function renderResult(r: RunResult, program: string): string {
     return html;
   }
   if (diag) html += diag + "\n";
-  html += `<span class="prompt">$ </span>./${p}\n`;
+  html += `<span class="prompt">$ </span>./${p}${argLine ? ` ${escapeText(argLine)}` : ""}\n`;
   html += escapeText(r.stdout);
   if (r.stderr.trim()) html += `<span class="err">${escapeText(r.stderr.trim())}</span>\n`;
   if (r.timedOut) {
     html += `${r.truncated ? `<span class="meta">… [output truncated]</span>\n` : ""}<span class="err">^C  The program was stopped: it ran or printed for too long (an infinite loop?). In a real terminal, press Ctrl-C.</span>\n`;
   } else {
     if (r.truncated) html += `<span class="meta">… [output truncated]</span>\n`;
-    if (r.exitCode !== null && r.exitCode !== 0) html += `<span class="meta">[exit status ${r.exitCode}]</span>\n`;
+    if (showStatus && r.exitCode !== null) {
+      if (r.stdout && !r.stdout.endsWith("\n")) html += "\n";
+      html += `<span class="prompt">$ </span>echo $?\n${r.exitCode}\n`;
+    } else if (r.exitCode !== null && r.exitCode !== 0) html += `<span class="meta">[exit status ${r.exitCode}]</span>\n`;
   }
   html += `<span class="prompt">$ </span><span class="cursor"></span>`;
   return html;

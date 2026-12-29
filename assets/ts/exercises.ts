@@ -1,11 +1,11 @@
 /*
- * Week 1 exercises page: filters for the practice problems and a
+ * Every week's exercises page: filters for the practice problems and a
  * "pick one for me" button. Quizzes, runnable code and "Mark done"
  * come from the shared site shell.
  */
-import "../assets/ts/site.js";
-import { $, $$, el, segmented } from "../assets/ts/dom.js";
-import { getDone, onProgress } from "../assets/ts/progress.js";
+import "./site.js";
+import { $, $$, el, segmented } from "./dom.js";
+import { getDone, onProgress } from "./progress.js";
 
 const WEEK = Number(document.body.dataset.week ?? "1");
 
