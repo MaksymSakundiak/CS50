@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 Exercises · CS50 Notes</title>
+  <meta name="description" content="Practice problems for CS50x Week 3 (Algorithms): a concept check, 15 runnable exercises with hints and solutions, and curated problems from LeetCode, Exercism and HackerRank.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="../assets/ts/exercises.js"></script>
+</head>
+<body data-week="3">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../Week1git/index.html">Week 1</a>
+      <a href="../Week2git/index.html">Week 2</a>
+      <a href="index.html">Week 3</a>
+      <a href="exercises.html" aria-current="page">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/MaksymSakundiak/CS50" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week 3 · Exercises</p>
+    <ol></ol>
+    <div class="toc-extra">
+      <a href="index.html">← Back to the notes</a>
+      <a href="https://cs50.harvard.edu/x/psets/3/">↗ Problem Set 3</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week 3 · Practice</div>
+      <h1>Exercises</h1>
+      <p class="lead">Algorithms stick when you write them yourself. Start with the concept check, solve the problems right here on the page, then take on the official problem set.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="#problems">Jump to the problems <span class="arrow">↓</span></a>
+        <a class="pill-link" href="index.html">Re-read the notes <span class="arrow">←</span></a>
+      </div>
+      <div data-progress-summary data-total="15" class="progress-summary"></div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <div class="callout tip">
+      <div class="callout-title">Stuck?</div>
+      <ul>
+        <li>Take a pencil and trace the algorithm with four or five numbers. Write down every variable after each step.</li>
+        <li>Test the odd cases too: one element, two equal numbers, an array that's already sorted, a number that isn't there.</li>
+        <li>Open a <b>hint</b> before the <b>solution</b>, and press <b>Mark done</b> to track your progress. It's saved in this browser.</li>
+      </ul>
+    </div>
+
+    <!-- ═════════════════════════════ A. concept check ═════════════════════════════ -->
+    <section class="lesson" id="check" data-toc-title="Concept check">
+      <h2><span class="num">A</span>Concept check</h2>
+      <p>Twelve quick questions covering the whole week.</p>
+      <div class="quiz-set">
+        <div class="quiz" data-answer="1" data-label="Q1 · searching">
+          <p class="quiz-q">Which array can you use binary search on?</p>
+          <ul class="quiz-options"><li><code>{5, 1, 9, 3}</code></li><li><code>{2, 4, 4, 8}</code></li><li><code>{9, 7, 8, 1}</code></li><li>Any array</li></ul>
+          <div class="quiz-explain"><p>It must be sorted. Duplicates are no problem.</p></div>
+        </div>
+        <div class="quiz" data-answer="3" data-label="Q2 · searching">
+          <p class="quiz-q">A sorted array has 1,000,000 elements. About how many does binary search look at in the <b>worst</b> case?</p>
+          <ul class="quiz-options"><li>1,000,000</li><li>500,000</li><li>1,000</li><li>20</li></ul>
+          <div class="quiz-explain"><p>2<sup>20</sup> is about a million, so 20 halvings are enough.</p></div>
+        </div>
+        <div class="quiz" data-answer="0" data-label="Q3 · big O">
+          <p class="quiz-q">Which order is right, from fastest to slowest growing work?</p>
+          <ul class="quiz-options"><li>log n, n, n log n, n²</li><li>n, log n, n², n log n</li><li>n², n log n, n, log n</li><li>log n, n log n, n, n²</li></ul>
+          <div class="quiz-explain"><p>For n = 1,000 that's about 10, 1,000, 10,000 and 1,000,000 steps.</p></div>
+        </div>
+        <div class="quiz" data-answer="2" data-label="Q4 · big O">
+          <p class="quiz-q">An algorithm is O(n²) and Ω(n²). What else can you say?</p>
+          <ul class="quiz-options"><li>It's faster than O(n)</li><li>It never finishes</li><li>It's Θ(n²)</li><li>Its best case is Ω(1)</li></ul>
+          <div class="quiz-explain"><p>Upper and lower bound are the same, and that's exactly what Θ means. Selection sort is an example.</p></div>
+        </div>
+        <div class="quiz" data-answer="1" data-label="Q5 · strings">
+          <p class="quiz-q">What does this print?</p>
+          <pre>if (strcmp("cat", "cat"))
+{
+    printf("A");
+}
+else
+{
+    printf("B");
+}</pre>
+          <ul class="quiz-options"><li>A</li><li>B</li><li>Nothing</li><li>It doesn't compile</li></ul>
+          <div class="quiz-explain"><p>The strings are equal, so <code>strcmp</code> returns 0, and 0 counts as <b>false</b>. To test for equality, write <code>strcmp(…) == 0</code>.</p></div>
+        </div>
+        <div class="quiz" data-answer="2" data-label="Q6 · structs">
+          <p class="quiz-q">Given <code>person p;</code>, how do you store a name in it?</p>
+          <ul class="quiz-options"><li><code>person.name = "Ada";</code></li><li><code>p[name] = "Ada";</code></li><li><code>p.name = "Ada";</code></li><li><code>name.p = "Ada";</code></li></ul>
+          <div class="quiz-explain"><p>Variable, dot, field. <code>person</code> is only the name of the type.</p></div>
+        </div>
+        <div class="quiz" data-answer="0" data-label="Q7 · sorting">
+          <p class="quiz-q">An array looks like this after two rounds or passes: <code>1 2 8 5 6 4 7 3</code>. Which algorithm is at work?</p>
+          <ul class="quiz-options"><li>Selection sort</li><li>Bubble sort</li><li>Neither can produce this</li><li>You can't tell them apart</li></ul>
+          <div class="quiz-explain"><p>The two <b>smallest</b> numbers are at the front. After two passes of bubble sort, the two <b>largest</b> would be at the end.</p></div>
+        </div>
+        <div class="quiz" data-answer="3" data-label="Q8 · sorting">
+          <p class="quiz-q">Which algorithm benefits <b>most</b> if the array is already sorted?</p>
+          <ul class="quiz-options"><li>Selection sort</li><li>Merge sort (as in the lecture)</li><li>Heap sort</li><li>Bubble sort with the check for swaps</li></ul>
+          <div class="quiz-explain"><p>It needs one pass, so n steps. The other three do about the same amount of work as always.</p></div>
+        </div>
+        <div class="quiz" data-answer="1" data-label="Q9 · recursion">
+          <p class="quiz-q">What does <code>mystery(3)</code> return?</p>
+          <pre>int mystery(int n)
+{
+    if (n == 0)
+    {
+        return 1;
+    }
+    return 2 * mystery(n - 1);
+}</pre>
+          <ul class="quiz-options"><li>6</li><li>8</li><li>3</li><li>It never returns</li></ul>
+          <div class="quiz-explain"><p>2 · 2 · 2 · 1 = 8. The function calculates 2 to the power of n.</p></div>
+        </div>
+        <div class="quiz" data-answer="2" data-label="Q10 · recursion">
+          <p class="quiz-q">What happens if you call that <code>mystery</code> function with <code>-1</code>?</p>
+          <ul class="quiz-options"><li>It returns 0</li><li>It returns 1</li><li>The stack overflows and the program crashes</li><li>It doesn't compile</li></ul>
+          <div class="quiz-explain"><p>n goes −1, −2, −3, … and never equals 0. A safer base case is <code>if (n &lt;= 0)</code>.</p></div>
+        </div>
+        <div class="quiz" data-answer="3" data-label="Q11 · merge sort">
+          <p class="quiz-q">What does merge sort pay for its speed?</p>
+          <ul class="quiz-options"><li>It only works on sorted arrays</li><li>It's O(n²) in the worst case</li><li>It loses duplicates</li><li>It needs extra memory for a second array</li></ul>
+          <div class="quiz-explain"><p>While merging, the numbers need somewhere to go. Selection and bubble sort work inside the original array.</p></div>
+        </div>
+        <div class="quiz" data-answer="1" data-label="Q12 · beyond">
+          <p class="quiz-q">Counting sort is faster than n log n. Why doesn't everybody always use it?</p>
+          <ul class="quiz-options"><li>It only works on arrays with an even length</li><li>It needs a counter for every possible value</li><li>It's illegal to sort without comparing</li><li>It's O(n²) on average</li></ul>
+          <div class="quiz-explain"><p>Great for small ranges of whole numbers, hopeless for large ranges, for decimals or for long strings.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════ B. practice problems ═════════════════════════════ -->
+    <section class="lesson" id="problems" data-toc-title="Practice problems">
+      <h2><span class="num">B</span>Practice problems</h2>
+      <p>Fifteen problems about searching, sorting, structs and recursion. Each one lists what it trains and links to similar problems elsewhere.</p>
+      <div class="filters" id="filters"></div>
+
+      <!-- E1 -->
+      <article class="exercise" id="e1" data-level="medium" data-tags="searching, debugging">
+        <div class="exercise-head"><h3><span class="id">E1</span>Bug hunt</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">binary search</span><span class="ex-tag">off-by-one</span></div>
+        <p>This binary search should find every number in the array, but it has <b>three</b> mistakes. Two give wrong answers for some numbers, and one can make it run forever. Find them, then test with <code>9</code>, <code>1</code>, <code>7</code> and <code>4</code>.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 9
+Found at index 4</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Tracing <code>low</code>, <code>high</code> and <code>middle</code> by hand. <a href="index.html#binary-search">Notes §02</a></p></div>
+        </div>
+<script type="text/x-c" data-file="hunt.c" data-run data-stdin="9" data-badge="broken on purpose">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int numbers[] = {1, 3, 5, 7, 9};
+    int n = get_int("Number: ");
+
+    int low = 0;
+    int high = 4;
+    while (low < high)
+    {
+        int middle = low + (high - low) / 2;
+        if (numbers[middle] == n)
+        {
+            printf("Found at index %i\n", middle);
+            return 0;
+        }
+        else if (n < numbers[middle])
+        {
+            low = middle + 1;
+        }
+        else
+        {
+            low = middle;
+        }
+    }
+    printf("Not found\n");
+    return 1;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">one element left</span></summary><div class="reveal-body"><p>What are <code>low</code> and <code>high</code> when only one element is left? Does the loop still look at it?</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">which half?</span></summary><div class="reveal-body"><p>If <code>n</code> is <b>smaller</b> than the middle, it must be on the left. Which border has to move?</p></div></details>
+        <details class="reveal"><summary>Hint 3 <span class="sub">the endless loop</span></summary><div class="reveal-body"><p>With <code>low = 3</code> and <code>high = 4</code>, the middle is 3. If <code>low</code> becomes 3 again, nothing ever changes.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="hunt.c" data-run data-stdin="9">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int numbers[] = {1, 3, 5, 7, 9};
+    int n = get_int("Number: ");
+
+    int low = 0;
+    int high = 4;
+    while (low <= high)             // 1. the last remaining element counts too
+    {
+        int middle = low + (high - low) / 2;
+        if (numbers[middle] == n)
+        {
+            printf("Found at index %i\n", middle);
+            return 0;
+        }
+        else if (n < numbers[middle])
+        {
+            high = middle - 1;      // 2. go left: move the upper border
+        }
+        else
+        {
+            low = middle + 1;       // 3. leave the middle out, or it may never end
+        }
+    }
+    printf("Not found\n");
+    return 1;
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/binary-search/"><span class="src">LeetCode 704</span> Binary Search</a>
+          <a class="chip ext" href="https://exercism.org/tracks/c/exercises/binary-search"><span class="src">Exercism</span> Binary Search</a>
+        </div>
+      </article>
+
+      <!-- E2 -->
+      <article class="exercise" id="e2" data-level="easy" data-tags="searching, big O">
+        <div class="exercise-head"><h3><span class="id">E2</span>Count the steps</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">linear search</span><span class="ex-tag">counter</span></div>
+        <p>Search for a number with linear search and report how many elements you had to look at, whether you find it or not.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 10
+Found after 3 steps</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>The best case, the worst case, and why a missing number is always the worst case. <a href="index.html#searching">Notes §01</a></p></div>
+        </div>
+<script type="text/x-c" data-file="steps.c" data-run data-stdin="10">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int numbers[] = {20, 500, 10, 5, 100, 1, 50};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int n = get_int("Number: ");
+
+    // TODO: linear search that counts its steps
+    // Print "Found after 3 steps" or "Not found after 7 steps"
+}
+</script>
+        <details class="reveal"><summary>Hint</summary><div class="reveal-body"><p>Add 1 to the counter at the top of the loop's body, <b>before</b> the comparison, so the successful look is counted too.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="steps.c" data-run data-stdin="10">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int numbers[] = {20, 500, 10, 5, 100, 1, 50};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int n = get_int("Number: ");
+
+    int steps = 0;
+    for (int i = 0; i < length; i++)
+    {
+        steps++;
+        if (numbers[i] == n)
+        {
+            printf("Found after %i steps\n", steps);
+            return 0;
+        }
+    }
+    printf("Not found after %i steps\n", steps);
+    return 1;
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/check-if-n-and-its-double-exist/"><span class="src">LeetCode 1346</span> Check If N and Its Double Exist</a>
+        </div>
+      </article>
+
+      <!-- E3 -->
+      <article class="exercise" id="e3" data-level="easy" data-tags="searching, functions">
+        <div class="exercise-head"><h3><span class="id">E3</span>Last seen</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">return -1</span></div>
+        <p>Write <code>last_index</code>, which returns the index of the <b>last</b> time a number appears in an array, or <code>-1</code> if it never does.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">5 was last seen at index 6
+7 was last seen at index 3
+8 was last seen at index -1</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Choosing the direction of a search so that it can stop as early as possible. <a href="index.html#searching">Notes §01</a></p></div>
+        </div>
+<script type="text/x-c" data-file="last.c" data-run>
+#include <stdio.h>
+
+int last_index(int length, int array[], int target);
+
+int main(void)
+{
+    int numbers[] = {5, 7, 5, 7, 2, 9, 5, 1};
+    printf("5 was last seen at index %i\n", last_index(8, numbers, 5));
+    printf("7 was last seen at index %i\n", last_index(8, numbers, 7));
+    printf("8 was last seen at index %i\n", last_index(8, numbers, 8));
+}
+
+int last_index(int length, int array[], int target)
+{
+    // TODO
+    return -1;
+}
+</script>
+        <details class="reveal"><summary>Hint</summary><div class="reveal-body"><p>Which end should you start from, so that the first match you meet is the one you want?</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="last.c" data-run>
+#include <stdio.h>
+
+int last_index(int length, int array[], int target);
+
+int main(void)
+{
+    int numbers[] = {5, 7, 5, 7, 2, 9, 5, 1};
+    printf("5 was last seen at index %i\n", last_index(8, numbers, 5));
+    printf("7 was last seen at index %i\n", last_index(8, numbers, 7));
+    printf("8 was last seen at index %i\n", last_index(8, numbers, 8));
+}
+
+int last_index(int length, int array[], int target)
+{
+    for (int i = length - 1; i >= 0; i--)
+    {
+        if (array[i] == target)
+        {
+            return i;
+        }
+    }
+    return -1; // no valid index is negative, so -1 can mean "not found"
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/search-insert-position/"><span class="src">LeetCode 35</span> Search Insert Position</a>
+        </div>
+      </article>
+
+      <!-- E4 -->
+      <article class="exercise" id="e4" data-level="easy" data-tags="sorting, functions">
+        <div class="exercise-head"><h3><span class="id">E4</span>In order?</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">bool</span><span class="ex-tag">neighbours</span></div>
+        <p>Write <code>is_sorted</code>. It returns <code>true</code> if the numbers never go down from one element to the next. An array with one element counts as sorted.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">1 2 2 9 -&gt; sorted
+1 3 2 4 -&gt; not sorted
+7 -&gt; sorted</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Comparing neighbours without reading past the end. It's the check that gives bubble sort its Ω(n). <a href="index.html#sorting">Notes §06</a></p></div>
+        </div>
+<script type="text/x-c" data-file="inorder.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+bool is_sorted(int length, int array[]);
+
+int main(void)
+{
+    int a[] = {1, 2, 2, 9};
+    int b[] = {1, 3, 2, 4};
+    int c[] = {7};
+    printf("1 2 2 9 -> %s\n", is_sorted(4, a) ? "sorted" : "not sorted");
+    printf("1 3 2 4 -> %s\n", is_sorted(4, b) ? "sorted" : "not sorted");
+    printf("7 -> %s\n", is_sorted(1, c) ? "sorted" : "not sorted");
+}
+
+bool is_sorted(int length, int array[])
+{
+    // TODO
+    return false;
+}
+</script>
+        <details class="reveal"><summary>Hint</summary><div class="reveal-body"><p>Look for a single counterexample: a pair where <code>array[i] &gt; array[i + 1]</code>. How far may <code>i</code> go so that <code>i + 1</code> still exists?</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="inorder.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+bool is_sorted(int length, int array[]);
+
+int main(void)
+{
+    int a[] = {1, 2, 2, 9};
+    int b[] = {1, 3, 2, 4};
+    int c[] = {7};
+    printf("1 2 2 9 -> %s\n", is_sorted(4, a) ? "sorted" : "not sorted");
+    printf("1 3 2 4 -> %s\n", is_sorted(4, b) ? "sorted" : "not sorted");
+    printf("7 -> %s\n", is_sorted(1, c) ? "sorted" : "not sorted");
+}
+
+bool is_sorted(int length, int array[])
+{
+    for (int i = 0; i < length - 1; i++)
+    {
+        if (array[i] > array[i + 1])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/monotonic-array/"><span class="src">LeetCode 896</span> Monotonic Array</a>
+        </div>
+      </article>
+
+      <!-- E5 -->
+      <article class="exercise" id="e5" data-level="easy" data-tags="big O">
+        <div class="exercise-head"><h3><span class="id">E5</span>Halving</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">log n</span><span class="ex-tag">while</span></div>
+        <p>How often can you halve a number (rounding down) until you reach 1? Print each value and then the number of halvings. Try 1000 and 1000000.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">n: 20
+20 10 5 2 1
+Halvings: 4</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Getting a feeling for log₂ n: why binary search hardly notices when the data doubles. <a href="index.html#big-o">Notes §03</a></p></div>
+        </div>
+<script type="text/x-c" data-file="halving.c" data-run data-stdin="20">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    do
+    {
+        n = get_int("n: ");
+    }
+    while (n < 1);
+
+    // TODO
+}
+</script>
+        <details class="reveal"><summary>Hint</summary><div class="reveal-body"><p>Print <code>n</code> once before the loop. Then, while <code>n &gt; 1</code>: halve it, count, print.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="halving.c" data-run data-stdin="20">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    do
+    {
+        n = get_int("n: ");
+    }
+    while (n < 1);
+
+    int halvings = 0;
+    printf("%i", n);
+    while (n > 1)
+    {
+        n /= 2; // integer division rounds down
+        halvings++;
+        printf(" %i", n);
+    }
+    printf("\nHalvings: %i\n", halvings);
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/power-of-two/"><span class="src">LeetCode 231</span> Power of Two</a>
+          <a class="chip ext" href="https://exercism.org/tracks/c/exercises/collatz-conjecture"><span class="src">Exercism</span> Collatz Conjecture</a>
+        </div>
+      </article>
+
+      <!-- E6 -->
+      <article class="exercise" id="e6" data-level="easy" data-tags="structs, searching">
+        <div class="exercise-head"><h3><span class="id">E6</span>Cheapest</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">typedef struct</span><span class="ex-tag">minimum</span></div>
+        <p>Define a type <code>product</code> with a <code>name</code> (string) and a <code>price</code> (in cents). Then find the cheapest product and print it.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Cheapest: Pencil (95 cents)</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Defining a struct, filling an array of them, and searching by one field. <a href="index.html#structs">Notes §05</a></p></div>
+        </div>
+<script type="text/x-c" data-file="cheapest.c" data-run>
+#include <cs50.h>
+#include <stdio.h>
+
+// TODO: define the type product
+
+int main(void)
+{
+    // TODO: an array with these products
+    // Notebook 249, Pencil 95, Backpack 3499, Eraser 120
+
+    // TODO: find the cheapest and print it
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">filling it quickly</span></summary><div class="reveal-body"><p><code>product products[] = {{"Notebook", 249}, …};</code> creates and fills the array in one go.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">remember the index</span></summary><div class="reveal-body"><p>Store the <b>index</b> of the cheapest product so far, like selection sort does. With the index you can reach both the name and the price.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="cheapest.c" data-run>
+#include <cs50.h>
+#include <stdio.h>
+
+typedef struct
+{
+    string name;
+    int price;
+} product;
+
+int main(void)
+{
+    product products[] = {
+        {"Notebook", 249},
+        {"Pencil", 95},
+        {"Backpack", 3499},
+        {"Eraser", 120},
+    };
+    int length = sizeof(products) / sizeof(products[0]);
+
+    int cheapest = 0;
+    for (int i = 1; i < length; i++)
+    {
+        if (products[i].price < products[cheapest].price)
+        {
+            cheapest = i;
+        }
+    }
+    printf("Cheapest: %s (%i cents)\n", products[cheapest].name, products[cheapest].price);
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/small-triangles-large-triangles/problem"><span class="src">HackerRank</span> Small Triangles, Large Triangles</a>
+        </div>
+      </article>
+
+      <!-- E7 -->
+      <article class="exercise" id="e7" data-level="easy" data-tags="sorting">
+        <div class="exercise-head"><h3><span class="id">E7</span>Largest first</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">selection sort</span><span class="ex-tag">swap</span></div>
+        <p>Write a selection sort that puts the <b>largest</b> number first, and print the array after every round.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">9 1 5 4
+9 5 1 4
+9 5 4 1</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Selection sort from memory. Changing the order is one single character. <a href="index.html#selection-sort">Notes §07</a></p></div>
+        </div>
+<script type="text/x-c" data-file="descending.c" data-run>
+#include <stdio.h>
+
+void print(int length, int array[]);
+
+int main(void)
+{
+    int numbers[] = {4, 1, 5, 9};
+    int length = 4;
+
+    // TODO: selection sort, largest first
+    // Call print(length, numbers) after every swap
+}
+
+void print(int length, int array[])
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", array[i]);
+    }
+    printf("\n");
+}
+</script>
+        <details class="reveal"><summary>Hint</summary><div class="reveal-body"><p>In round <code>i</code>, find the index of the largest number from <code>i</code> to the end, then swap it with <code>numbers[i]</code>.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="descending.c" data-run>
+#include <stdio.h>
+
+void print(int length, int array[]);
+
+int main(void)
+{
+    int numbers[] = {4, 1, 5, 9};
+    int length = 4;
+
+    for (int i = 0; i < length - 1; i++)
+    {
+        int largest = i;
+        for (int j = i + 1; j < length; j++)
+        {
+            if (numbers[j] > numbers[largest]) // the only change: > instead of <
+            {
+                largest = j;
+            }
+        }
+        int temp = numbers[i];
+        numbers[i] = numbers[largest];
+        numbers[largest] = temp;
+
+        print(length, numbers);
+    }
+}
+
+void print(int length, int array[])
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", array[i]);
+    }
+    printf("\n");
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/height-checker/"><span class="src">LeetCode 1051</span> Height Checker</a>
+          <a class="chip ext" href="https://leetcode.com/problems/sort-an-array/"><span class="src">LeetCode 912</span> Sort an Array</a>
+        </div>
+      </article>
+
+      <!-- E8 -->
+      <article class="exercise" id="e8" data-level="medium" data-tags="sorting, big O">
+        <div class="exercise-head"><h3><span class="id">E8</span>Bubble report</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">bubble sort</span><span class="ex-tag">counting</span></div>
+        <p>Bubble sort the numbers and report how many <b>passes</b> and how many <b>swaps</b> it took. Stop as soon as a pass needs no swap. Then change the array to a sorted and to a reversed one and compare.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">1 2 3 4 5
+Passes: 2
+Swaps: 3</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>The <code>swapped</code> flag, and seeing Ω(n) and O(n²) in real numbers. <a href="index.html#bubble-sort">Notes §08</a></p></div>
+        </div>
+<script type="text/x-c" data-file="report.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+void print(int length, int array[]);
+
+int main(void)
+{
+    int numbers[] = {2, 1, 5, 3, 4};
+    int length = 5;
+    int passes = 0;
+    int swaps = 0;
+
+    // TODO: bubble sort that counts
+
+    print(length, numbers);
+    printf("Passes: %i\n", passes);
+    printf("Swaps: %i\n", swaps);
+}
+
+void print(int length, int array[])
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", array[i]);
+    }
+    printf("\n");
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">the outer loop</span></summary><div class="reveal-body"><p>A <code>do … while (swapped)</code> loop fits well: you always need at least one pass to find out whether anything is out of order.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">the flag</span></summary><div class="reveal-body"><p>Set <code>swapped = false</code> at the <b>start of every pass</b>, not just once before the loop.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="report.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+void print(int length, int array[]);
+
+int main(void)
+{
+    int numbers[] = {2, 1, 5, 3, 4};
+    int length = 5;
+    int passes = 0;
+    int swaps = 0;
+
+    bool swapped;
+    do
+    {
+        swapped = false;
+        for (int i = 0; i < length - 1; i++)
+        {
+            if (numbers[i] > numbers[i + 1])
+            {
+                int temp = numbers[i];
+                numbers[i] = numbers[i + 1];
+                numbers[i + 1] = temp;
+                swapped = true;
+                swaps++;
+            }
+        }
+        passes++;
+    }
+    while (swapped);
+
+    print(length, numbers);
+    printf("Passes: %i\n", passes);
+    printf("Swaps: %i\n", swaps);
+}
+
+void print(int length, int array[])
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", array[i]);
+    }
+    printf("\n");
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/runningtime/problem"><span class="src">HackerRank</span> Running Time of Algorithms</a>
+        </div>
+      </article>
+
+      <!-- E9 -->
+      <article class="exercise" id="e9" data-level="medium" data-tags="sorting">
+        <div class="exercise-head"><h3><span class="id">E9</span>In place</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">insertion sort</span><span class="ex-tag">shifting</span></div>
+        <p>My recursive insertion sort needs a second array and always takes about n²/2 steps. Write one that sorts <b>in place</b>, starts comparing at the <b>back</b> of the sorted part, and counts how many numbers it had to shift.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">1 2 3 5 8
+Shifts: 6
+1 2 3 4 5
+Shifts: 0</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Insertion sort's best case: a sorted array needs no shifts at all. <a href="index.html#insertion-sort">Notes §09</a></p></div>
+        </div>
+<script type="text/x-c" data-file="inplace.c" data-run>
+#include <stdio.h>
+
+int insertion_sort(int length, int array[]);
+void print(int length, int array[]);
+
+int main(void)
+{
+    int mixed[] = {5, 2, 8, 1, 3};
+    int sorted[] = {1, 2, 3, 4, 5};
+
+    int shifts = insertion_sort(5, mixed);
+    print(5, mixed);
+    printf("Shifts: %i\n", shifts);
+
+    shifts = insertion_sort(5, sorted);
+    print(5, sorted);
+    printf("Shifts: %i\n", shifts);
+}
+
+// Sorts the array and returns the number of shifts
+int insertion_sort(int length, int array[])
+{
+    // TODO
+    return 0;
+}
+
+void print(int length, int array[])
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", array[i]);
+    }
+    printf("\n");
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">one round</span></summary><div class="reveal-body"><p>Save <code>array[i]</code> in a variable first, because shifting will overwrite it.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">the inner loop</span></summary><div class="reveal-body"><p>Move left with <code>j</code> as long as <b>two</b> things are true: <code>j &gt; 0</code>, and the number before <code>j</code> is larger than the saved value. Check them in this order, or you'll read <code>array[-1]</code>.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="inplace.c" data-run>
+#include <stdio.h>
+
+int insertion_sort(int length, int array[]);
+void print(int length, int array[]);
+
+int main(void)
+{
+    int mixed[] = {5, 2, 8, 1, 3};
+    int sorted[] = {1, 2, 3, 4, 5};
+
+    int shifts = insertion_sort(5, mixed);
+    print(5, mixed);
+    printf("Shifts: %i\n", shifts);
+
+    shifts = insertion_sort(5, sorted);
+    print(5, sorted);
+    printf("Shifts: %i\n", shifts);
+}
+
+// Sorts the array and returns the number of shifts
+int insertion_sort(int length, int array[])
+{
+    int shifts = 0;
+    for (int i = 1; i < length; i++)
+    {
+        int value = array[i];
+        int j = i;
+        while (j > 0 && array[j - 1] > value)
+        {
+            array[j] = array[j - 1];
+            j--;
+            shifts++;
+        }
+        array[j] = value;
+    }
+    return shifts;
+}
+
+void print(int length, int array[])
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", array[i]);
+    }
+    printf("\n");
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/insertionsort1/problem"><span class="src">HackerRank</span> Insertion Sort 1</a>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/insertionsort2/problem"><span class="src">HackerRank</span> Insertion Sort 2</a>
+        </div>
+      </article>
+
+      <!-- E10 -->
+      <article class="exercise" id="e10" data-level="medium" data-tags="structs, sorting, strings">
+        <div class="exercise-head"><h3><span class="id">E10</span>Leaderboard</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">strcmp</span><span class="ex-tag">swap structs</span></div>
+        <p>Sort the players by score, <b>highest first</b>. Players with the same score appear in <b>alphabetical</b> order. Use any sorting algorithm you like.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">1. Mia 95
+2. Ben 80
+3. Zoe 80
+4. Leo 60</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Swapping whole structs, and a comparison with two rules. <a href="index.html#structs">Notes §05</a></p></div>
+        </div>
+<script type="text/x-c" data-file="leaderboard.c" data-run>
+#include <cs50.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
+
+typedef struct
+{
+    string name;
+    int score;
+} player;
+
+bool goes_before(player a, player b);
+
+int main(void)
+{
+    player players[] = {{"Zoe", 80}, {"Leo", 60}, {"Mia", 95}, {"Ben", 80}};
+    int length = 4;
+
+    // TODO: sort the players with the help of goes_before
+
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i. %s %i\n", i + 1, players[i].name, players[i].score);
+    }
+}
+
+// Should a be listed before b?
+bool goes_before(player a, player b)
+{
+    // TODO
+    return false;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">the comparison</span></summary><div class="reveal-body"><p>If the scores are different, the higher one goes first. Only if they're <b>equal</b> do the names decide: <code>strcmp(a.name, b.name) &lt; 0</code> means that a comes first.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">swapping structs</span></summary><div class="reveal-body"><p>You can copy a whole struct with <code>=</code>. So the temporary variable is simply a <code>player</code>: <code>player temp = players[i];</code></p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="leaderboard.c" data-run>
+#include <cs50.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
+
+typedef struct
+{
+    string name;
+    int score;
+} player;
+
+bool goes_before(player a, player b);
+
+int main(void)
+{
+    player players[] = {{"Zoe", 80}, {"Leo", 60}, {"Mia", 95}, {"Ben", 80}};
+    int length = 4;
+
+    // Selection sort: find who belongs at position i
+    for (int i = 0; i < length - 1; i++)
+    {
+        int best = i;
+        for (int j = i + 1; j < length; j++)
+        {
+            if (goes_before(players[j], players[best]))
+            {
+                best = j;
+            }
+        }
+        player temp = players[i];
+        players[i] = players[best];
+        players[best] = temp;
+    }
+
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i. %s %i\n", i + 1, players[i].name, players[i].score);
+    }
+}
+
+// Should a be listed before b?
+bool goes_before(player a, player b)
+{
+    if (a.score != b.score)
+    {
+        return a.score > b.score;
+    }
+    return strcmp(a.name, b.name) < 0;
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/sort-the-people/"><span class="src">LeetCode 2418</span> Sort the People</a>
+        </div>
+      </article>
+
+      <!-- E11 -->
+      <article class="exercise" id="e11" data-level="easy" data-tags="recursion">
+        <div class="exercise-head"><h3><span class="id">E11</span>Digit sum</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">base case</span><span class="ex-tag">% 10</span></div>
+        <p>Write a <b>recursive</b> function that adds up the digits of a number. No loops allowed.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 1234
+Digit sum: 10</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Finding the smaller problem inside the big one: 1234 is the digit 4, plus the digits of 123. <a href="index.html#recursion">Notes §10</a></p></div>
+        </div>
+<script type="text/x-c" data-file="digits.c" data-run data-stdin="1234">
+#include <cs50.h>
+#include <stdio.h>
+
+int digit_sum(int n);
+
+int main(void)
+{
+    int n = get_int("Number: ");
+    printf("Digit sum: %i\n", digit_sum(n));
+}
+
+// n is 0 or larger
+int digit_sum(int n)
+{
+    // TODO
+    return 0;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">taking a number apart</span></summary><div class="reveal-body"><p><code>n % 10</code> is the last digit, and <code>n / 10</code> is the number without it.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">the base case</span></summary><div class="reveal-body"><p>For which numbers do you know the answer immediately? Any number with a single digit.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="digits.c" data-run data-stdin="1234">
+#include <cs50.h>
+#include <stdio.h>
+
+int digit_sum(int n);
+
+int main(void)
+{
+    int n = get_int("Number: ");
+    printf("Digit sum: %i\n", digit_sum(n));
+}
+
+// n is 0 or larger
+int digit_sum(int n)
+{
+    if (n < 10)
+    {
+        return n; // base case: a single digit
+    }
+    return n % 10 + digit_sum(n / 10);
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/add-digits/"><span class="src">LeetCode 258</span> Add Digits</a>
+          <a class="chip ext" href="https://leetcode.com/problems/fibonacci-number/"><span class="src">LeetCode 509</span> Fibonacci Number</a>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/recursion-in-c/problem"><span class="src">HackerRank</span> Calculate the Nth term</a>
+        </div>
+      </article>
+
+      <!-- E12 -->
+      <article class="exercise" id="e12" data-level="medium" data-tags="sorting, arrays">
+        <div class="exercise-head"><h3><span class="id">E12</span>Zip it up</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">merging</span><span class="ex-tag">two indexes</span></div>
+        <p>Merge two sorted arrays of <b>different lengths</b> into a third one, looking at each number only once. This is the heart of merge sort.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">1 2 3 4 5 7 9 11</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Walking through two arrays at the same time, and what to do when one of them runs out. <a href="index.html#merge-sort">Notes §11</a></p></div>
+        </div>
+<script type="text/x-c" data-file="zip.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int a[] = {2, 3, 9};
+    int b[] = {1, 4, 5, 7, 11};
+    int length_a = 3;
+    int length_b = 5;
+    int merged[8];
+
+    // TODO: merge a and b into merged
+
+    for (int i = 0; i < 8; i++)
+    {
+        printf("%i ", merged[i]);
+    }
+    printf("\n");
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">two fingers</span></summary><div class="reveal-body"><p>Use two indexes, <code>i</code> for <code>a</code> and <code>j</code> for <code>b</code>. Only move the one whose number you've just taken.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">running out</span></summary><div class="reveal-body"><p>Take from <code>a</code> if <code>b</code> is used up, <b>or</b> if <code>a</code> still has numbers and its next one is smaller.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="zip.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int a[] = {2, 3, 9};
+    int b[] = {1, 4, 5, 7, 11};
+    int length_a = 3;
+    int length_b = 5;
+    int merged[8];
+
+    int i = 0;
+    int j = 0;
+    for (int k = 0; k < length_a + length_b; k++)
+    {
+        if (j == length_b || (i < length_a && a[i] <= b[j]))
+        {
+            merged[k] = a[i];
+            i++;
+        }
+        else
+        {
+            merged[k] = b[j];
+            j++;
+        }
+    }
+
+    for (int k = 0; k < 8; k++)
+    {
+        printf("%i ", merged[k]);
+    }
+    printf("\n");
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/merge-sorted-array/"><span class="src">LeetCode 88</span> Merge Sorted Array</a>
+        </div>
+      </article>
+
+      <!-- E13 -->
+      <article class="exercise" id="e13" data-level="hard" data-tags="searching, big O">
+        <div class="exercise-head"><h3><span class="id">E13</span>First of many</h3></div>
+        <div class="ex-tags"><span class="lvl hard">hard</span><span class="ex-tag">binary search</span><span class="ex-tag">duplicates</span></div>
+        <p>In a sorted array with duplicates, find the <b>first</b> index of a number (or <code>-1</code>) in <b>O(log n)</b>. Finding any match and then walking left isn't allowed: with a million equal numbers that would be O(n).</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 4
+First index: 2</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Changing binary search so that a match isn't the end. <a href="index.html#binary-search">Notes §02</a></p></div>
+        </div>
+<script type="text/x-c" data-file="first.c" data-run data-stdin="4">
+#include <cs50.h>
+#include <stdio.h>
+
+int first_index(int length, int array[], int target);
+
+int main(void)
+{
+    int numbers[] = {1, 2, 4, 4, 4, 4, 7, 9};
+    int n = get_int("Number: ");
+    printf("First index: %i\n", first_index(8, numbers, n));
+}
+
+int first_index(int length, int array[], int target)
+{
+    // TODO
+    return -1;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">don't stop at a match</span></summary><div class="reveal-body"><p>When you find the target, remember its index as the best answer so far. There may be another one further left, so where should you keep looking?</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">which border?</span></summary><div class="reveal-body"><p>After a match, treat it as if the middle were too large: <code>high = middle - 1</code>.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="first.c" data-run data-stdin="4">
+#include <cs50.h>
+#include <stdio.h>
+
+int first_index(int length, int array[], int target);
+
+int main(void)
+{
+    int numbers[] = {1, 2, 4, 4, 4, 4, 7, 9};
+    int n = get_int("Number: ");
+    printf("First index: %i\n", first_index(8, numbers, n));
+}
+
+int first_index(int length, int array[], int target)
+{
+    int first = -1;
+    int low = 0;
+    int high = length - 1;
+    while (low <= high)
+    {
+        int middle = low + (high - low) / 2;
+        if (array[middle] == target)
+        {
+            first = middle;    // the best so far...
+            high = middle - 1; // ...but maybe there's one further left
+        }
+        else if (target < array[middle])
+        {
+            high = middle - 1;
+        }
+        else
+        {
+            low = middle + 1;
+        }
+    }
+    return first;
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/first-bad-version/"><span class="src">LeetCode 278</span> First Bad Version</a>
+          <a class="chip ext" href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"><span class="src">LeetCode 34</span> First and Last Position</a>
+        </div>
+      </article>
+
+      <!-- E14 -->
+      <article class="exercise" id="e14" data-level="medium" data-tags="sorting, strings">
+        <div class="exercise-head"><h3><span class="id">E14</span>Sorted letters</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">counting sort</span><span class="ex-tag">c - 'a'</span></div>
+        <p>Sort the letters of a lowercase word with <b>counting sort</b>: no letter may be compared with another one. Words that give the same result are anagrams. Try <code>listen</code> and <code>silent</code>.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Word: listen
+eilnst</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>An array of 26 counters, and turning an index back into a letter. <a href="index.html#no-comparisons">Notes §14</a></p></div>
+        </div>
+<script type="text/x-c" data-file="letters.c" data-run data-stdin="listen">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    string word = get_string("Word: "); // only a to z
+
+    // TODO: count each letter
+    // TODO: print the letters in order
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">26 counters</span></summary><div class="reveal-body"><p><code>int counts[26] = {0};</code> sets all of them to 0. The letter <code>c</code> belongs to index <code>c - 'a'</code>.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">and back</span></summary><div class="reveal-body"><p>Index <code>i</code> stands for the letter <code>'a' + i</code>. Print it <code>counts[i]</code> times, so you need a loop inside a loop.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="letters.c" data-run data-stdin="listen">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    string word = get_string("Word: "); // only a to z
+
+    int counts[26] = {0};
+    for (int i = 0, n = strlen(word); i < n; i++)
+    {
+        counts[word[i] - 'a']++;
+    }
+
+    for (int i = 0; i < 26; i++)
+    {
+        for (int c = 0; c < counts[i]; c++)
+        {
+            printf("%c", 'a' + i);
+        }
+    }
+    printf("\n");
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/valid-anagram/"><span class="src">LeetCode 242</span> Valid Anagram</a>
+          <a class="chip ext" href="https://exercism.org/tracks/c/exercises/anagram"><span class="src">Exercism</span> Anagram</a>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/countingsort1/problem"><span class="src">HackerRank</span> Counting Sort 1</a>
+        </div>
+      </article>
+
+      <!-- E15 -->
+      <article class="exercise" id="e15" data-level="hard" data-tags="sorting, recursion, big O">
+        <div class="exercise-head"><h3><span class="id">E15</span>How unsorted?</h3></div>
+        <div class="ex-tags"><span class="lvl hard">hard</span><span class="ex-tag">merge sort</span><span class="ex-tag">inversions</span></div>
+        <p>An <b>inversion</b> is a pair of numbers in the wrong order. <code>3 1 2</code> has two: (3, 1) and (3, 2). Count them all in <b>O(n log n)</b>, by adding a counter to merge sort. Comparing every pair would be O(n²).</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Inversions: 8</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Understanding exactly what happens when a number from the right half is taken first. <a href="index.html#merge-sort">Notes §11</a></p></div>
+        </div>
+<script type="text/x-c" data-file="inversions.c" data-run>
+#include <stdio.h>
+
+long count(int numbers[], int helper[], int left, int right);
+
+int main(void)
+{
+    int numbers[] = {2, 4, 1, 3, 5, 0};
+    int length = 6;
+    // Pairs in the wrong order here: 2-1, 2-0, 4-1, 4-3, 4-0, 1-0, 3-0, 5-0
+    int helper[length];
+    printf("Inversions: %li\n", count(numbers, helper, 0, length - 1));
+}
+
+// Sorts numbers[left] to numbers[right] and returns the number of inversions
+long count(int numbers[], int helper[], int left, int right)
+{
+    // TODO
+    return 0;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">three kinds of pairs</span></summary><div class="reveal-body"><p>A pair is either entirely in the left half, entirely in the right half, or split between them. Recursion counts the first two kinds. You only have to count the split ones while merging.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">the key idea</span></summary><div class="reveal-body"><p>When you take a number from the <b>right</b> half, it's smaller than <b>every</b> number still waiting in the left half. How many are waiting? <code>middle - a + 1</code>.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="inversions.c" data-run>
+#include <stdio.h>
+
+long count(int numbers[], int helper[], int left, int right);
+
+int main(void)
+{
+    int numbers[] = {2, 4, 1, 3, 5, 0};
+    int length = 6;
+    // Pairs in the wrong order here: 2-1, 2-0, 4-1, 4-3, 4-0, 1-0, 3-0, 5-0
+    int helper[length];
+    printf("Inversions: %li\n", count(numbers, helper, 0, length - 1));
+}
+
+// Sorts numbers[left] to numbers[right] and returns the number of inversions
+long count(int numbers[], int helper[], int left, int right)
+{
+    if (left >= right)
+    {
+        return 0;
+    }
+    int middle = left + (right - left) / 2;
+    long inversions = count(numbers, helper, left, middle) + count(numbers, helper, middle + 1, right);
+
+    int a = left;
+    int b = middle + 1;
+    for (int k = left; k <= right; k++)
+    {
+        if (b > right || (a <= middle && numbers[a] <= numbers[b]))
+        {
+            helper[k] = numbers[a];
+            a++;
+        }
+        else
+        {
+            helper[k] = numbers[b];
+            b++;
+            inversions += middle - a + 1; // it jumps ahead of everything left in the left half
+        }
+    }
+    for (int k = left; k <= right; k++)
+    {
+        numbers[k] = helper[k];
+    }
+    return inversions;
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/reverse-pairs/"><span class="src">LeetCode 493</span> Reverse Pairs</a>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/ctci-merge-sort/problem"><span class="src">HackerRank</span> Counting Inversions</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ═════════════════════════════ C. problem set ═════════════════════════════ -->
+    <section class="lesson" id="pset" data-toc-title="CS50 Problem Set 3">
+      <h2><span class="num">C</span>CS50 Problem Set 3</h2>
+      <p>The official assignments. Submit them through CS50. Solutions aren't included here: working them out yourself is the point (and CS50's academic honesty policy asks you not to look up or share solutions). You need Sort, Plurality and <b>one</b> of the last two.</p>
+      <div class="ext-list">
+        <a class="ext-item" href="https://cs50.harvard.edu/x/psets/3/sort/"><span class="site">CS50</span><span class="name">Sort<span class="why">Three mystery programs, three algorithms. Which is which? Compare how they behave on sorted, reversed and random files.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://cs50.harvard.edu/x/psets/3/plurality/"><span class="site">CS50</span><span class="name">Plurality<span class="why">An election with structs. Warm up with E6 and E10.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://cs50.harvard.edu/x/psets/3/runoff/"><span class="site">CS50 · less</span><span class="name">Runoff<span class="why">Voters rank the candidates. Good practice for arrays with two indexes.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://cs50.harvard.edu/x/psets/3/tideman/"><span class="site">CS50 · more</span><span class="name">Tideman<span class="why">The hardest problem so far, and a good place to use recursion. Warm up with E11 and E15.</span></span><span class="go">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════ D. more practice ═════════════════════════════ -->
+    <section class="lesson" id="more" data-toc-title="More practice elsewhere">
+      <h2><span class="num">D</span>More practice elsewhere</h2>
+      <div class="callout note">
+        <div class="callout-title">Reading LeetCode's C</div>
+        <p>LeetCode writes <code>int* nums, int numsSize</code> where you'd write <code>int nums[], int length</code>. They mean the same thing, and <code>nums[i]</code> works as usual. Problems that <b>return</b> an array need <code>malloc</code> from Week 4, so they are marked.</p>
+      </div>
+
+      <h3>Searching</h3>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/binary-search/"><span class="site">LeetCode · easy</span><span class="name">704. Binary Search<span class="why">The classic. Try to write it without looking.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/search-insert-position/"><span class="site">LeetCode · easy</span><span class="name">35. Search Insert Position<span class="why">Where would the number go if it isn't there?</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/guess-number-higher-or-lower/"><span class="site">LeetCode · easy</span><span class="name">374. Guess Number Higher or Lower<span class="why">Binary search as a game. Beware of overflow.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/first-bad-version/"><span class="site">LeetCode · easy</span><span class="name">278. First Bad Version<span class="why">E13 in disguise.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/sqrtx/"><span class="site">LeetCode · easy</span><span class="name">69. Sqrt(x)<span class="why">Binary search without an array.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/search-in-rotated-sorted-array/"><span class="site">LeetCode · medium</span><span class="name">33. Search in Rotated Sorted Array<span class="why">Only one half is sorted. Which one?</span></span><span class="go">↗</span></a>
+      </div>
+
+      <h3>Sorting</h3>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/merge-sorted-array/"><span class="site">LeetCode · easy</span><span class="name">88. Merge Sorted Array<span class="why">E12, but inside one of the arrays. Start at the back.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/contains-duplicate/"><span class="site">LeetCode · easy</span><span class="name">217. Contains Duplicate<span class="why">Easy once the array is sorted. Why?</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/height-checker/"><span class="site">LeetCode · easy</span><span class="name">1051. Height Checker<span class="why">Sort a copy, then compare.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/relative-sort-array/"><span class="site">LeetCode · easy</span><span class="name">1122. Relative Sort Array<span class="why">Counting sort with a special order (returns an array, Week 4).</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/sort-colors/"><span class="site">LeetCode · medium</span><span class="name">75. Sort Colors<span class="why">Only three values. Can you do it in one pass?</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/sort-an-array/"><span class="site">LeetCode · medium</span><span class="name">912. Sort an Array<span class="why">Test your merge sort here. O(n²) is too slow (returns an array, Week 4).</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/kth-largest-element-in-an-array/"><span class="site">LeetCode · medium</span><span class="name">215. Kth Largest Element<span class="why">Quick sort that ignores one half.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://www.hackerrank.com/challenges/insertionsort2/problem"><span class="site">HackerRank</span><span class="name">Insertion Sort 2<span class="why">Print the array after every round.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://www.hackerrank.com/challenges/quicksort1/problem"><span class="site">HackerRank</span><span class="name">Quicksort 1: Partition<span class="why">The heart of quick sort.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://www.hackerrank.com/challenges/ctci-merge-sort/problem"><span class="site">HackerRank</span><span class="name">Counting Inversions<span class="why">E15 with large inputs.</span></span><span class="go">↗</span></a>
+      </div>
+
+      <h3>Recursion</h3>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/fibonacci-number/"><span class="site">LeetCode · easy</span><span class="name">509. Fibonacci Number<span class="why">Two recursive calls at once. Why does it get so slow?</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/power-of-two/"><span class="site">LeetCode · easy</span><span class="name">231. Power of Two<span class="why">Halve until you know.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/powx-n/"><span class="site">LeetCode · medium</span><span class="name">50. Pow(x, n)<span class="why">Halve the exponent and get O(log n).</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://exercism.org/tracks/c/exercises/collatz-conjecture"><span class="site">Exercism</span><span class="name">Collatz Conjecture<span class="why">A famous unsolved problem, but easy to program.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://exercism.org/tracks/c/exercises/grains"><span class="site">Exercism</span><span class="name">Grains<span class="why">Doubling on a chessboard: how fast powers of 2 grow.</span></span><span class="go">↗</span></a>
+      </div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="index.html"><small>← Back</small>Week 3 notes</a>
+        <a class="next" href="../index.html"><small>Home →</small>All weeks</a>
+      </nav>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a> · <a href="https://github.com/MaksymSakundiak/CS50">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

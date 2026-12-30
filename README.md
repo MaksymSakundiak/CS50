@@ -8,6 +8,7 @@ My notes and code for Harvard's [CS50x](https://cs50.harvard.edu/x/), plus an in
 |-----:|-------|-------|-----------|---------|
 | 1 | C | [Week1git](https://maksymsakundiak.github.io/CS50/Week1git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week1git/exercises.html) | [`Week 1/`](Week%201/) |
 | 2 | Arrays | [Week2git](https://maksymsakundiak.github.io/CS50/Week2git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week2git/exercises.html) | [`Week 2/`](Week%202/) |
+| 3 | Algorithms | [Week3git](https://maksymsakundiak.github.io/CS50/Week3git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week3git/exercises.html) | [`Week 3/`](Week%203/) |
 
 Each lecture page has runnable C examples (compiled with clang and `cs50.h` through the free [Compiler Explorer](https://godbolt.org/) API), interactive demos, quick-check quizzes, and links to a practice page with hints, solutions and curated LeetCode / Exercism / HackerRank problems.
 
@@ -21,6 +22,7 @@ CS50/
 │   ├── exercises.html   practice problems
 │   └── week1.ts         interactive widgets for the notes
 ├── Week 2/, Week2git/   the same for Week 2
+├── Week 3/, Week3git/   the same for Week 3 (sorts.ts records the algorithms for the demos)
 ├── assets/
 │   ├── css/style.css    the shared design system (black & white, light/dark)
 │   └── ts/              shared TypeScript: runner, highlighter, quizzes, exercise filters, …

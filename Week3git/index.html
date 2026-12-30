@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 · Algorithms · CS50 Notes</title>
+  <meta name="description" content="Interactive notes for CS50x Week 3 (Algorithms): linear and binary search, running time, structs, recursion, and eleven sorting algorithms with step-by-step demos and a race.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="week3.js"></script>
+</head>
+<body data-week="3">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../Week1git/index.html">Week 1</a>
+      <a href="../Week2git/index.html">Week 2</a>
+      <a href="index.html" aria-current="page">Week 3</a>
+      <a href="exercises.html">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/MaksymSakundiak/CS50" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week 3 · Algorithms</p>
+    <ol></ol>
+    <div class="toc-extra">
+      <a href="exercises.html">→ Exercises for this week</a>
+      <a href="https://cs50.harvard.edu/x/notes/3/">↗ Official CS50 notes</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week 3 · Lecture notes</div>
+      <h1>Algorithms</h1>
+      <p class="lead">Finding things, sorting things, and measuring how much work that takes. You'll pack data into your own types, meet functions that call themselves, and watch eleven sorting algorithms at work, from hopeless to astonishingly fast.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="exercises.html">Practice problems <span class="arrow">→</span></a>
+        <a class="pill-link" href="#race">The sorting race <span class="arrow">↓</span></a>
+        <a class="pill-link" href="https://youtu.be/6Svu_ae5ebk">Lecture video <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/3/lecture3.pdf">Slides <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/3/src3/">David's source code <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/psets/3/">Problem Set 3 <span class="arrow">↗</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>17</b><span>sections</span></div>
+        <div class="stat"><b>16</b><span>interactive demos</span></div>
+        <div class="stat"><b>21</b><span>runnable examples</span></div>
+        <div class="stat"><b>15</b><span>practice problems</span></div>
+      </div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <div class="callout tip">
+      <div class="callout-title">New this week: recordings</div>
+      <p>The sorting demos are recordings of the real algorithm. <b>Step</b> through them, press <b>Play</b>, or drag the slider back and forth. The highlighted line of code is the one that's running.</p>
+    </div>
+
+    <!-- ═════════════════════════════════════════ 01 ═════════════════════════════════════════ -->
+    <section class="lesson" id="searching" data-toc-title="Linear search">
+      <h2><span class="num">01</span>Linear search</h2>
+      <p>An <b>algorithm</b> is a step-by-step way to solve a problem. The first problem: is a certain number in this array? You can see the whole array at a glance, but a computer can't. It has to look at one element at a time, like opening a row of closed lockers.</p>
+      <p>The simplest plan is to start on the left and open every door until you find it:</p>
+      <pre class="terminal">For i from 0 to n - 1
+    If the number is behind doors[i]
+        Return true
+Return false</pre>
+      <p>That's <b>linear search</b>. In C:</p>
+<script type="text/x-c" data-file="search.c" data-run data-stdin="50" data-status data-hl="11-18">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int numbers[] = {20, 500, 10, 5, 100, 1, 50};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    int n = get_int("Number: ");
+
+    for (int i = 0; i < length; i++)
+    {
+        if (numbers[i] == n)
+        {
+            printf("Found at index %i\n", i);
+            return 0;
+        }
+    }
+    printf("Not found\n");
+    return 1;
+}
+</script>
+      <div class="callout pitfall">
+        <div class="callout-title">Don't say "not found" too early</div>
+        <p>It's tempting to add <code>else { printf("Not found\n"); }</code> inside the loop. But then the program gives up after the first door. You only know that something is missing after you've looked at <b>everything</b>, so that line belongs <b>after</b> the loop.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/TimeComplexity/BigOandOmega.c</span></div>
+        <p>The same search, with a commented-out version that uses <code>continue</code>. It isn't needed: if the <code>if</code> doesn't match, the loop goes on by itself. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/TimeComplexity/BigOandOmega.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">Linear search looks for a number that <b>isn't</b> in an array of 100 elements. How many does it look at?</p>
+        <ul class="quiz-options"><li>1</li><li>50</li><li>100</li><li>99</li></ul>
+        <div class="quiz-explain"><p>All of them. Until the last one has been checked, the number could still be there.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e2">E2 · Count the steps</a>
+        <a class="chip" href="exercises.html#e3">E3 · Last seen</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/linear_search/"><span class="src">CS50 short</span> Linear Search</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 02 ═════════════════════════════════════════ -->
+    <section class="lesson" id="binary-search" data-toc-title="Binary search">
+      <h2><span class="num">02</span>Binary search</h2>
+      <p>If the array is <b>sorted</b>, you can do much better. Open the door in the <b>middle</b>. If the number there is too small, everything to its left is too small as well, so you can ignore that whole half. Then open the middle of what's left. It's the phone book from Week 0.</p>
+      <pre class="terminal">If no doors left
+    Return false
+If the number is behind doors[middle]
+    Return true
+Else if number < doors[middle]
+    Search doors[0] through doors[middle - 1]
+Else
+    Search doors[middle + 1] through doors[n - 1]</pre>
+      <div data-widget="search"></div>
+      <p>In C you keep track of two borders, <code>low</code> and <code>high</code>, and move them closer together:</p>
+<script type="text/x-c" data-file="binary.c" data-run data-stdin="50" data-hl="13-29">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int numbers[] = {1, 5, 10, 20, 50, 100, 500}; // sorted!
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    int n = get_int("Number: ");
+
+    int low = 0;
+    int high = length - 1;
+    while (low <= high)
+    {
+        int middle = low + (high - low) / 2;
+        printf("Looking at index %i\n", middle);
+        if (numbers[middle] == n)
+        {
+            printf("Found!\n");
+            return 0;
+        }
+        else if (n < numbers[middle])
+        {
+            high = middle - 1;
+        }
+        else
+        {
+            low = middle + 1;
+        }
+    }
+    printf("Not found\n");
+    return 1;
+}
+</script>
+      <div class="callout pitfall">
+        <div class="callout-title">Three classic mistakes</div>
+        <ul>
+          <li><b>The array isn't sorted.</b> The program won't complain. It just gives wrong answers (try "not sorted" in the demo).</li>
+          <li><b><code>low &lt; high</code> instead of <code>&lt;=</code>.</b> When only one element is left, <code>low == high</code>, and you'd skip it.</li>
+          <li><b><code>high = middle</code> instead of <code>middle - 1</code>.</b> The range may stop shrinking, and the loop never ends.</li>
+        </ul>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">A bug that hid for years</div>
+        <p>Why not simply <code>(low + high) / 2</code>? For huge arrays the sum can be larger than the largest <code>int</code> and <b>overflow</b>. Java's own library had exactly this bug for about nine years until it was <a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">reported in 2006</a>. <code>low + (high - low) / 2</code> gives the same middle without the risk.</p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">You double the size of a sorted array from 1,000 to 2,000 elements. How many more steps does binary search need, at worst?</p>
+        <ul class="quiz-options"><li>None</li><li>1</li><li>Twice as many</li><li>1,000</li></ul>
+        <div class="quiz-explain"><p>The first step throws away half of the 2,000. Then you're back at 1,000. So doubling the data costs just <b>one</b> extra step.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e1">E1 · Bug hunt</a>
+        <a class="chip" href="exercises.html#e13">E13 · First of many</a>
+        <a class="chip ext" href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/searching/BinarySearch.c"><span class="src">Full program</span> BinarySearch.c · also with recursion</a>
+        <a class="chip ext" href="https://leetcode.com/problems/binary-search/"><span class="src">LeetCode 704</span> Binary Search</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/binary_search/"><span class="src">CS50 short</span> Binary Search</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 03 ═════════════════════════════════════════ -->
+    <section class="lesson" id="big-o" data-toc-title="Running time: O, Ω, Θ">
+      <h2><span class="num">03</span>Running time: O, Ω and Θ</h2>
+      <p>How fast is an algorithm? Seconds are a bad answer, because they depend on the computer. So we count <b>steps</b>, and ask how that number grows with the size of the input, <b>n</b>. Only the shape of the growth matters. Constant factors and smaller terms are dropped: <code>n²/2 − n/2</code> is simply "on the order of n²".</p>
+      <div data-widget="growth"></div>
+      <p>There are three symbols to learn:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>symbol</th><th>meaning in CS50</th><th>linear search</th><th>binary search</th></tr></thead>
+          <tbody>
+            <tr><td><b>O</b> "big O"</td><td>upper bound: the <b>worst</b> case</td><td>O(n)</td><td>O(log n)</td></tr>
+            <tr><td><b>Ω</b> "omega"</td><td>lower bound: the <b>best</b> case</td><td>Ω(1)</td><td>Ω(1)</td></tr>
+            <tr><td><b>Θ</b> "theta"</td><td>when both are the <b>same</b></td><td>none</td><td>none</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Both searches have a best case of 1 step, if the number is behind the very first door they open. Counting how many elements an array has by walking through it always takes n steps, so that's <b>Θ(n)</b>.</p>
+      <h3>Why the shape is all that matters</h3>
+      <p>Suppose a computer does a billion steps per second:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>n</th><th>log n</th><th>n</th><th>n log n</th><th>n²</th></tr></thead>
+          <tbody>
+            <tr><td>1,000</td><td>10 ns</td><td>1 µs</td><td>10 µs</td><td>1 ms</td></tr>
+            <tr><td>1 million</td><td>20 ns</td><td>1 ms</td><td>20 ms</td><td>17 minutes</td></tr>
+            <tr><td>1 billion</td><td>30 ns</td><td>1 s</td><td>30 s</td><td><b>32 years</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A computer that's 10 times faster doesn't save an n² algorithm. A better algorithm does.</p>
+      <div class="callout note">
+        <div class="callout-title">Read "log n" as "how often can I halve n?"</div>
+        <p>1,000 → 500 → 250 → … → 1 takes about 10 halvings, so log₂(1,000) ≈ 10. That's why the logarithm appears whenever an algorithm splits its problem in half.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/TimeComplexity/BigOandOmega.c</span></div>
+        <p>These notations are <b>asymptotic</b>: they describe how the number of steps behaves as the input grows. I called O the <i>least</i> upper bound. Strictly speaking, any upper bound counts, so it's also true that binary search is in O(n). But you always want the <b>tightest</b> one you can show, and that's O(log n). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/TimeComplexity/BigOandOmega.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">An algorithm takes <code>3n² + 100n + 5000</code> steps. What is its order?</p>
+        <ul class="quiz-options"><li>O(n)</li><li>O(n²)</li><li>O(3n²)</li><li>O(5000)</li></ul>
+        <div class="quiz-explain"><p>For large n, the n² part dwarfs the rest. For n = 1,000,000 it's 99.99% of the total. The factor 3 is dropped too, because it doesn't change the shape.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e5">E5 · Halving</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 04 ═════════════════════════════════════════ -->
+    <section class="lesson" id="strings" data-toc-title="Searching for strings">
+      <h2><span class="num">04</span>Searching for strings</h2>
+      <p>Linear search works for words too, with one change. You <b>can't compare strings with <code>==</code></b>. Use <code>strcmp</code> ("string compare") from <code>string.h</code>, which compares them char by char:</p>
+<script type="text/x-c" data-file="phonebook.c" data-run data-stdin="John" data-hl="13">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    string names[] = {"Kelly", "David", "John"};
+    string numbers[] = {"617-555-0101", "617-555-0102", "949-555-0103"};
+
+    string name = get_string("Name: ");
+    for (int i = 0; i < 3; i++)
+    {
+        if (strcmp(names[i], name) == 0)
+        {
+            printf("Found %s\n", numbers[i]);
+            return 0;
+        }
+    }
+    printf("Not found\n");
+    return 1;
+}
+</script>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><code>strcmp(a, b)</code> returns</th><th>meaning</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>the strings are equal</td></tr>
+            <tr><td>a negative number</td><td><code>a</code> comes before <code>b</code> (in ASCII order)</td></tr>
+            <tr><td>a positive number</td><td><code>a</code> comes after <code>b</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So "equal" is <code>== 0</code>. Writing <code>if (strcmp(a, b))</code> means the opposite: "if they're <b>different</b>". And why doesn't <code>==</code> work? It compares <i>where</i> the two strings are in memory, not what they say. Week 4 explains the details.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/strings/stringcmp.c</span></div>
+        <p>My loop runs while <code>i &lt; strlen(names)</code>, and clang warns about it. <code>strlen</code> counts the chars of <b>one string</b>, but <code>names</code> is an <b>array</b> of strings. The result is meaningless, so a name that isn't in the list can send the loop past the end of the array. The number of elements is <code>sizeof(names) / sizeof(names[0])</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/strings/stringcmp.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">What does <code>strcmp("apple", "banana")</code> return?</p>
+        <ul class="quiz-options"><li>true</li><li>0</li><li>a positive number</li><li>a negative number</li></ul>
+        <div class="quiz-explain"><p>"apple" comes first in the alphabet, so the result is negative. The exact number can differ between computers, so only check its sign.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 05 ═════════════════════════════════════════ -->
+    <section class="lesson" id="structs" data-toc-title="Structs: your own types">
+      <h2><span class="num">05</span>Structs: your own types</h2>
+      <p>The phone book has a hidden weakness: <code>names[2]</code> and <code>numbers[2]</code> belong together, but only because we promise to keep both arrays in the same order. Nothing in the code enforces it. What we want is one array of <b>people</b>, where each person has a name <i>and</i> a number. C has no such type, so we create it:</p>
+<script type="text/x-c" data-file="phonebook.c" data-run data-stdin="John" data-hl="5-9,13-15,26">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+typedef struct
+{
+    string name;
+    string number;
+} person;
+
+int main(void)
+{
+    person people[3];
+    people[0].name = "Kelly";
+    people[0].number = "617-555-0101";
+
+    people[1].name = "David";
+    people[1].number = "617-555-0102";
+
+    people[2].name = "John";
+    people[2].number = "949-555-0103";
+
+    string name = get_string("Name: ");
+    for (int i = 0; i < 3; i++)
+    {
+        if (strcmp(people[i].name, name) == 0)
+        {
+            printf("Found %s\n", people[i].number);
+            return 0;
+        }
+    }
+    printf("Not found\n");
+    return 1;
+}
+</script>
+      <ul>
+        <li><code>struct { … }</code> groups several variables, called <b>fields</b>.</li>
+        <li><code>typedef … person;</code> gives the new type a name, so you can use it like <code>int</code>.</li>
+        <li>The <b>dot</b> reaches inside: <code>people[0].name</code> is the name of the first person.</li>
+      </ul>
+      <p>If you already know the values, there's a shorter way: <code>person p = {"Kelly", "617-555-0101"};</code></p>
+      <div data-widget="structs"></div>
+      <p>Bundling data that belongs together is called <b>encapsulation</b>. It's one of the most important ideas in programming.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/DataStructures/datas.c</span></div>
+        <p>I asked myself whether a struct defined outside <code>main</code> can be used in another file as well. <b>Not automatically.</b> It's visible from its definition to the end of the <i>same</i> file. To share it, put the <code>typedef</code> into a header, say <code>person.h</code>, and write <code>#include "person.h"</code> in every file that needs it. That's how <code>cs50.h</code> gives you <code>string</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/DataStructures/datas.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">How do you print the number of the <b>second</b> person in <code>people</code>?</p>
+        <ul class="quiz-options"><li><code>printf("%s\n", people.number[1]);</code></li><li><code>printf("%s\n", people[1].number);</code></li><li><code>printf("%s\n", person[1].number);</code></li><li><code>printf("%i\n", people[2].number);</code></li></ul>
+        <div class="quiz-explain"><p>First choose the person, <code>people[1]</code>, then the field, <code>.number</code>. <code>person</code> is the name of the type, not of the array. And a phone number is a string: it has dashes, and nobody calculates with it.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e6">E6 · Cheapest</a>
+        <a class="chip" href="exercises.html#e10">E10 · Leaderboard</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/structures/"><span class="src">CS50 short</span> Structures</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 06 ═════════════════════════════════════════ -->
+    <section class="lesson" id="sorting" data-toc-title="Why sort?">
+      <h2><span class="num">06</span>Sorting: is it worth it?</h2>
+      <p>Binary search is wonderful, but it needs a <b>sorted</b> array, and sorting costs time too. If you search only once, linear search is cheaper. If you search a thousand times, sort first. That trade-off is why sorting is one of the most studied problems in computer science.</p>
+      <p>Almost every sorting algorithm is built from two small operations: <b>compare</b> two elements and <b>swap</b> them. Swapping needs a third variable:</p>
+<script type="text/x-c" data-file="swap.c" data-run data-hl="15-17">
+#include <stdio.h>
+
+void swap(int numbers[], int i, int j);
+
+int main(void)
+{
+    int numbers[] = {10, 20, 30};
+    swap(numbers, 0, 2);
+    printf("%i %i %i\n", numbers[0], numbers[1], numbers[2]);
+}
+
+// Swap two elements of an array
+void swap(int numbers[], int i, int j)
+{
+    int temp = numbers[i];
+    numbers[i] = numbers[j];
+    numbers[j] = temp;
+}
+</script>
+      <p>Without <code>temp</code>, the first assignment would overwrite <code>numbers[i]</code> and that value would be gone. Imagine swapping the contents of two full glasses: you need a third, empty one.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">Why pass the array and not just two ints?</div>
+        <p><code>swap(int a, int b)</code> would receive <b>copies</b>, swap those, and change nothing outside. An array is passed by its address, so the function changes the original (<a href="../Week2git/index.html#array-functions">Week 2, §07</a>). Swapping plain variables needs pointers, which come in Week 4.</p>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e4">E4 · In order?</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 07 ═════════════════════════════════════════ -->
+    <section class="lesson" id="selection-sort" data-toc-title="Selection sort">
+      <h2><span class="num">07</span>Selection sort</h2>
+      <p>Find the <b>smallest</b> number and swap it to the front. Then find the smallest of the rest and put it second. Repeat.</p>
+      <pre class="terminal">For i from 0 to n - 2
+    Find the smallest number between numbers[i] and numbers[n - 1]
+    Swap it with numbers[i]</pre>
+      <div data-widget="selection"></div>
+      <p>The complete program:</p>
+<script type="text/x-c" data-file="SelectionSort.c" data-run>
+#include <stdio.h>
+#include <cs50.h>
+#include <string.h>
+
+void sort(int numbers[], int length);
+void swap(int numbers[], int i, int j);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+// Selection sort: 𝚯(n^2) comparisons, but at most (n - 1) swaps
+void sort(int numbers[], int length)
+{
+    // The last element is in place automatically once all the others are, so stop at length - 1
+    for (int i = 0; i < length - 1; i++)
+    {
+        // Find the INDEX of the smallest number between numbers[i] and numbers[length - 1]
+        // (we need the index rather than the value, so that we know where to swap)
+        int smallest = i;
+        for (int j = i + 1; j < length; j++)
+        {
+            if (numbers[j] < numbers[smallest])
+            {
+                smallest = j;
+            }
+        }
+
+        // Swap it with numbers[i]. Everything up to and including i is now sorted
+        swap(numbers, i, smallest);
+    }
+}
+
+// Swap two elements. Without the temporary variable, one of the two values would be overwritten and lost.
+void swap(int numbers[], int i, int j)
+{
+    int temp = numbers[i];
+    numbers[i] = numbers[j];
+    numbers[j] = temp;
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <h3>How many steps?</h3>
+      <p>The first round makes n − 1 comparisons, the second n − 2, and so on down to 1:</p>
+      <pre class="terminal">(n - 1) + (n - 2) + … + 1  =  n(n - 1) / 2  =  n²/2 - n/2</pre>
+      <p>That's <b>O(n²)</b>. Press <b>Sorted</b> in the demo: still 28 comparisons. Selection sort never notices that the work is already done, so its best case is <b>Ω(n²)</b> too, and therefore it's <b>Θ(n²)</b>. Its one strength: it swaps at most n − 1 times.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/sorting/SelectionSort.c</span></div>
+        <p>There's no check at any step whether the array is sorted already, so the algorithm carries on anyway. That's what puts it in Ω(n²). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/SelectionSort.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">After <b>three</b> rounds of selection sort, what do you know for sure?</p>
+        <ul class="quiz-options"><li>The three largest numbers are at the end</li><li>The first three numbers are in order, but others may still go between them</li><li>The three smallest numbers are at the front, in order</li><li>Nothing yet</li></ul>
+        <div class="quiz-explain"><p>Each round puts one number into its <b>final</b> place. The second answer describes insertion sort.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e7">E7 · Largest first</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/selection_sort/"><span class="src">CS50 short</span> Selection Sort</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 08 ═════════════════════════════════════════ -->
+    <section class="lesson" id="bubble-sort" data-toc-title="Bubble sort">
+      <h2><span class="num">08</span>Bubble sort</h2>
+      <p>Only ever look at two <b>neighbours</b>. If they're in the wrong order, swap them. After one pass the largest number has "bubbled" to the end. Repeat until a whole pass needs no swap.</p>
+      <pre class="terminal">Repeat n - 1 times
+    For i from 0 to n - 2
+        If numbers[i] and numbers[i + 1] are out of order
+            Swap them
+    If there were no swaps
+        Quit</pre>
+      <div data-widget="bubble"></div>
+<script type="text/x-c" data-file="BubbleSort.c" data-run>
+#include <stdio.h>
+#include <cs50.h>
+#include <string.h>
+
+void sort(int numbers[], int length);
+void swap(int numbers[], int i, int j);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+// Bubble sort, version 2: O(n^2), and Ω(n) thanks to the check for swaps
+void sort(int numbers[], int length)
+{
+    // After every pass one more number is in its final place at the end,
+    // so each pass can stop one step earlier than the one before it
+    for (int last = length - 1; last > 0; last--)
+    {
+        bool swapped = false;
+
+        for (int i = 0; i < last; i++)
+        {
+            if (numbers[i] > numbers[i + 1])
+            {
+                swap(numbers, i, i + 1);
+                swapped = true;
+            }
+        }
+
+        // No swaps in a whole pass: every pair is in order, so the array is sorted
+        if (!swapped)
+        {
+            return;
+        }
+    }
+}
+
+// Swap two elements. Without the temporary variable, one of the two values would be overwritten and lost.
+void swap(int numbers[], int i, int j)
+{
+    int temp = numbers[i];
+    numbers[i] = numbers[j];
+    numbers[j] = temp;
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>The version above has one more improvement: after each pass one more number at the end is final, so the next pass stops one place earlier (<code>last--</code>).</p>
+      <p>The worst case is still <b>O(n²)</b>, about n passes with about n comparisons each. But thanks to the "no swaps" check, a sorted array needs only one pass: <b>Ω(n)</b>. Press <b>Sorted</b> and compare: 7 comparisons instead of 28.</p>
+      <div class="callout world">
+        <div class="callout-title">A presidential answer</div>
+        <p>In 2007 Google's CEO jokingly asked Barack Obama for the most efficient way to sort a million 32-bit integers. His reply: "I think the bubble sort would be the wrong way to go." <a href="https://www.youtube.com/watch?v=k4RRi_ntQc8">Watch it ↗</a></p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/sorting/BubbleSort.c</span></div>
+        <p>It's called bubble sort because the largest element bubbles to the top. It fills the array from right to left, while selection sort fills it from left to right. Without the check for swaps, we'd be doomed to repeat the loop n − 1 times anyway. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/BubbleSort.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">Why is bubble sort's best case Ω(n) and not Ω(1)?</p>
+        <ul class="quiz-options"><li>Even a sorted array must be checked once from start to end</li><li>It always makes at least n swaps</li><li>The loop always repeats n times</li><li>Because log n is never 0</li></ul>
+        <div class="quiz-explain"><p>To know that an array is sorted you have to look at all of it. No sorting algorithm can have a best case better than n.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e8">E8 · Bubble report</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/bubble_sort/"><span class="src">CS50 short</span> Bubble Sort</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 09 ═════════════════════════════════════════ -->
+    <section class="lesson" id="insertion-sort" data-toc-title="Insertion sort">
+      <h2><span class="num">09</span>Insertion sort</h2>
+      <p>This is how most people sort a hand of cards. Keep a sorted part on the left. Take the next number and slide it into the right place among those that are already sorted.</p>
+      <div data-widget="insertion"></div>
+<script type="text/x-c" data-file="insertion.c" data-run data-hl="5-14">
+#include <stdio.h>
+
+void sort(int numbers[], int length)
+{
+    for (int i = 1; i < length; i++)
+    {
+        int value = numbers[i];
+        int j = i;
+        while (j > 0 && numbers[j - 1] > value)
+        {
+            numbers[j] = numbers[j - 1]; // move larger numbers to the right
+            j--;
+        }
+        numbers[j] = value; // and put the value into the gap
+    }
+}
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    sort(numbers, 8);
+    for (int i = 0; i < 8; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>The worst case is a reversed array: every number has to travel all the way, which makes <b>O(n²)</b>. But on a sorted array each number stays where it is after one comparison: <b>Ω(n)</b>. And if the array is <i>almost</i> sorted, it's almost that fast. For small arrays it beats everything else on this page, which is why the professional algorithms in §15 use it as a building block.</p>
+      <h3>My own version, with recursion</h3>
+      <p>This one is mine. It takes the first number of the unsorted rest, inserts it into a second array, and calls itself with what remains:</p>
+<script type="text/x-c" data-file="InsertionSort.c" data-run>
+#include <stdio.h>
+#include <cs50.h>
+#include <string.h>
+
+void sort(int num[], int length);
+void sorthelp(int remain[], int sorted[], int lenR, int lenS);
+void toint(int arr[], int len);
+int *insert(int first, int sorted[], int lenS);
+
+int main(void)
+{
+    int numbers[] = {3, 5, 2, 1, 7, 8, 4, 9, 6, 10};
+    int length = sizeof(numbers) / sizeof(numbers[0]); // total # of bytes / # of bytes per data type (here each is 4 so 36 / 4 = 9).
+                                                       //  printf("%i", length);
+
+    sort(numbers, length);
+}
+
+void sort(int remain[], int len)
+{
+    if (len == 0)
+    {
+        printf("The array is empty\n");
+    }
+    else
+    {
+        int sorted[len];
+        sorthelp(remain, sorted, len, 0);
+    }
+}
+
+void sorthelp(int remain[], int sorted[], int lenR, int lenS)
+{
+    if (lenR == 0)
+    {
+        toint(sorted, lenS);
+    }
+    else
+    {
+        insert(remain[0], sorted, lenS);
+        sorthelp(remain + 1, sorted, lenR - 1, lenS + 1);
+    }
+}
+
+// TODO: make it a string return type function
+void toint(int arr[], int len)
+{
+    for (int i = 0; i < len; i++)
+    {
+        printf("%i ", arr[i]);
+    }
+    printf("\n");
+}
+
+int *insert(int first, int sorted[], int lenS)
+{
+    if (lenS == 0)
+    {
+        sorted[0] = first;
+        return sorted;
+    }
+    else if (first <= sorted[0])
+    {
+        for (int i = lenS; i > 0; i--)
+        {
+            sorted[i] = sorted[i - 1];
+        }
+
+        sorted[0] = first;
+        return sorted;
+    }
+
+    else
+    {
+        insert(first, sorted + 1, lenS - 1);
+        return sorted;
+    }
+}
+</script>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/sorting/InsertionSort.c</span></div>
+        <p>It sorts correctly, but I found something surprising by counting its steps. Inserting into k sorted numbers <b>always</b> takes k + 1 steps: <code>insert</code> walks past the smaller numbers from the front, and then the loop shifts all the larger ones. For 200 numbers that's 20,100 steps, whether they're sorted, reversed or mixed. So my version is <b>Θ(n²)</b>, while the one above starts at the <b>back</b>, where a sorted array lets it stop immediately. One small correction: the comment says 36 / 4 = 9, but the array has ten numbers, so it's 40 / 4 = 10. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/InsertionSort.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">A list of a million names is sorted, except that two neighbours are the wrong way round. Which algorithm is the best choice?</p>
+        <ul class="quiz-options"><li>Selection sort</li><li>Shuffle first, then sort</li><li>Merge sort</li><li>Insertion sort</li></ul>
+        <div class="quiz-explain"><p>One comparison per name, plus one shift: about a million steps. Selection sort would need about 500 billion comparisons.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e9">E9 · In place</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/insertionsort1/problem"><span class="src">HackerRank</span> Insertion Sort 1</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 10 ═════════════════════════════════════════ -->
+    <section class="lesson" id="recursion" data-toc-title="Recursion">
+      <h2><span class="num">10</span>Recursion</h2>
+      <p>Look at the pseudocode of binary search again: to search the doors, <i>search</i> half of the doors. It's defined in terms of itself. A function that calls <b>itself</b> is called <b>recursive</b>.</p>
+      <p>Here's the pyramid from Week 1, first with loops:</p>
+<script type="text/x-c" data-file="iteration.c" data-run>
+#include <stdio.h>
+
+void draw(int n);
+
+int main(void)
+{
+    draw(4);
+}
+
+void draw(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < i + 1; j++)
+        {
+            printf("#");
+        }
+        printf("\n");
+    }
+}
+</script>
+      <p>Now another way to see it: a pyramid of height 4 is <b>a pyramid of height 3 plus one more row</b>. And a pyramid of height 3 is…</p>
+<script type="text/x-c" data-file="recursion.c" data-run data-hl="12-15,17">
+#include <stdio.h>
+
+void draw(int n);
+
+int main(void)
+{
+    draw(4);
+}
+
+void draw(int n)
+{
+    if (n <= 0)
+    {
+        return; // base case: nothing to draw
+    }
+
+    draw(n - 1); // recursive case: first the smaller pyramid
+
+    for (int i = 0; i < n; i++) // then one more row
+    {
+        printf("#");
+    }
+    printf("\n");
+}
+</script>
+      <p>Every recursive function needs two parts:</p>
+      <ul>
+        <li>a <b>base case</b> that's answered directly, without another call,</li>
+        <li>a <b>recursive case</b> that calls itself with a <b>smaller</b> problem, so that it gets closer to the base case.</li>
+      </ul>
+      <h3>What happens in memory</h3>
+      <p>Each call gets its own piece of memory for its own <code>n</code>, called a <b>stack frame</b>. The frames pile up on the <b>stack</b> until the base case is reached. Then they come off again, newest first.</p>
+      <div data-widget="stack"></div>
+      <div class="callout pitfall">
+        <div class="callout-title">Stack overflow</div>
+        <p>The stack has a fixed size, often 8 MB. If the base case is missing, or the recursion is simply too deep, the frames don't fit and the program crashes with a <b>segmentation fault</b>. Try it:</p>
+      </div>
+<script type="text/x-c" data-file="deep.c" data-run data-badge="crashes">
+#include <stdio.h>
+
+int depth(int n)
+{
+    if (n == 0)
+    {
+        return 0;
+    }
+    return 1 + depth(n - 1);
+}
+
+int main(void)
+{
+    printf("%i\n", depth(1000));     // no problem
+    printf("%i\n", depth(10000000)); // ten million frames
+}
+</script>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/sorting/recursion.c</span></div>
+        <p>With <code>draw(1000000)</code> I got <code>zsh: segmentation fault ./rec</code>. The base case is fine, there just isn't enough stack for a million calls. When I measured it, my Mac gave up after about <b>260,000</b>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/iteration.c">iteration.c</a> doesn't have that problem, because a loop needs no extra memory. (It would still print 500 billion bricks, though.) <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/recursion.c">Open file ↗</a></p>
+      </div>
+      <p>So when is recursion worth it? When the problem itself is made of smaller copies of itself. The next algorithm is the best example.</p>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">In <code>recursion.c</code>, you move <code>draw(n - 1);</code> to the very <b>end</b> of the function, after the printing. What does <code>draw(3)</code> print?</p>
+        <ul class="quiz-options"><li>The same pyramid</li><li>Nothing</li><li>The pyramid upside down: 3 bricks, then 2, then 1</li><li>It never stops</li></ul>
+        <div class="quiz-explain"><p>Now each call prints its own row <i>before</i> it asks for the smaller pyramid, so the longest row comes first. Edit the code above and try it.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e11">E11 · Digit sum</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/recursion/"><span class="src">CS50 short</span> Recursion</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/call_stacks/"><span class="src">CS50 short</span> Call Stacks</a>
+        <a class="chip ext" href="https://leetcode.com/problems/fibonacci-number/"><span class="src">LeetCode 509</span> Fibonacci Number</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 11 ═════════════════════════════════════════ -->
+    <section class="lesson" id="merge-sort" data-toc-title="Merge sort">
+      <h2><span class="num">11</span>Merge sort</h2>
+      <p>Merging two lists that are <b>already sorted</b> is easy: compare the first number of each, take the smaller one, repeat. Merge sort turns that into a complete algorithm, with recursion:</p>
+      <pre class="terminal">If only one number
+    Quit
+Else
+    Sort the left half
+    Sort the right half
+    Merge the sorted halves</pre>
+      <p>It looks like cheating: how do you sort the left half? With merge sort! The halves get smaller and smaller until only one number is left, and a single number is always sorted. All the real work happens in the merging, on the way back up.</p>
+      <div data-widget="merge"></div>
+<script type="text/x-c" data-file="mergesort.c" data-run>
+#include <stdio.h>
+#include <cs50.h>
+#include <string.h>
+
+void sort(int numbers[], int length);
+void merge_sort(int numbers[], int helper[], int left, int right);
+void merge(int numbers[], int helper[], int left, int middle, int right);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    if (length < 2)
+    {
+        return;
+    }
+    int helper[length]; // one second array for all the merging, so we don't create a new one every time
+    merge_sort(numbers, helper, 0, length - 1);
+}
+
+// Sorts numbers[left] to numbers[right], both included
+void merge_sort(int numbers[], int helper[], int left, int right)
+{
+    if (left >= right)
+    {
+        return; // base case: a single number is always sorted
+    }
+    int middle = left + (right - left) / 2;
+    merge_sort(numbers, helper, left, middle);
+    merge_sort(numbers, helper, middle + 1, right);
+    merge(numbers, helper, left, middle, right);
+}
+
+void merge(int numbers[], int helper[], int left, int middle, int right)
+{
+    int a = left;       // the first number of the left half that hasn't been taken yet
+    int b = middle + 1; // the same for the right half
+
+    for (int k = left; k <= right; k++)
+    {
+        // Take from the left if the right half is used up, or if the left number is smaller (or equal)
+        if (b > right || (a <= middle && numbers[a] <= numbers[b]))
+        {
+            helper[k] = numbers[a];
+            a++;
+        }
+        else
+        {
+            helper[k] = numbers[b];
+            b++;
+        }
+    }
+
+    // Copy the merged numbers back
+    for (int k = left; k <= right; k++)
+    {
+        numbers[k] = helper[k];
+    }
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <h3>Why it's so much faster</h3>
+      <p>Eight numbers can be halved 3 times (8 → 4 → 2 → 1), so there are log₂ 8 = 3 levels of merging. On each level, all n numbers are moved once. In total: <b>n · log n</b>. It does the same work even if the array is sorted, so merge sort is O(n log n), Ω(n log n) and therefore <b>Θ(n log n)</b>.</p>
+      <p>For 100,000 numbers, n² is 10 billion while n log n is about 1.7 million. The price is <b>memory</b>: merging needs a second array of the same size. Trading memory for time is something you'll see again and again.</p>
+      <div class="callout world">
+        <div class="callout-title">Older than most computers</div>
+        <p>Merge sort was invented in 1945 by John von Neumann, one of the pioneers of computing. His program for it is among the first ever written for a computer with a stored program.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 3/sorting/mergesort.c</span></div>
+        <p>For 8 numbers there are 3 levels of splitting: 2 groups of 4, then 4 groups of 2, then 8 singletons. Each level takes n steps to merge. I wrote down O(n) as <i>stack</i> space. More precisely, the O(n) is the <b>second array</b>. The stack itself never holds more than about log n calls at a time. I also wrote that nothing can speed up the best case. There is one trick: skip the merge if the two halves are already in order. Timsort does exactly that (<a href="#timsort">§15</a>). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/mergesort.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">You merge <code>[1 3 4 5]</code> and <code>[0 2 5 7]</code>. Which numbers are compared <b>third</b>?</p>
+        <ul class="quiz-options"><li>4 and 5</li><li>3 and 2</li><li>1 and 2</li><li>1 and 0</li></ul>
+        <div class="quiz-explain"><p>First 1 and 0 (take 0), then 1 and 2 (take 1), then 3 and 2 (take 2). You always compare the first number of each list that hasn't been taken.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e12">E12 · Zip it up</a>
+        <a class="chip" href="exercises.html#e15">E15 · How unsorted?</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/merge_sort/"><span class="src">CS50 short</span> Merge Sort</a>
+        <a class="chip ext" href="https://leetcode.com/problems/sort-an-array/"><span class="src">LeetCode 912</span> Sort an Array</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 12 ═════════════════════════════════════════ -->
+    <section class="lesson" id="quick-sort" data-toc-title="Beyond the lecture: quick sort">
+      <h2><span class="num">12</span>Beyond the lecture: quick sort</h2>
+      <p>From here on, these algorithms aren't part of CS50's lecture, but they're too good to miss. <b>Quick sort</b> also splits the problem and calls itself. But it does the work <i>before</i> splitting:</p>
+      <ol>
+        <li>Choose one number as the <b>pivot</b>.</li>
+        <li>Move all smaller numbers to its left and all others to its right. Now the pivot is in its final place.</li>
+        <li>Quick sort the left part and the right part.</li>
+      </ol>
+      <div data-widget="quick"></div>
+<script type="text/x-c" data-file="QuickSort.c" data-run>
+#include <stdio.h>
+
+void sort(int numbers[], int length);
+void quick_sort(int numbers[], int low, int high);
+int partition(int numbers[], int low, int high);
+void swap(int numbers[], int i, int j);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    quick_sort(numbers, 0, length - 1);
+}
+
+void quick_sort(int numbers[], int low, int high)
+{
+    if (low >= high)
+    {
+        return; // base case: zero or one element
+    }
+    int p = partition(numbers, low, high);
+    quick_sort(numbers, low, p - 1);
+    quick_sort(numbers, p + 1, high);
+}
+
+// Returns the index where the pivot ends up
+int partition(int numbers[], int low, int high)
+{
+    swap(numbers, low + (high - low) / 2, high); // park the pivot (the middle element) at the end
+    int pivot = numbers[high];
+
+    int border = low; // everything before the border is smaller than the pivot
+    for (int i = low; i < high; i++)
+    {
+        if (numbers[i] < pivot)
+        {
+            swap(numbers, i, border);
+            border++;
+        }
+    }
+    swap(numbers, border, high); // put the pivot between the two parts
+    return border;
+}
+
+void swap(int numbers[], int i, int j)
+{
+    int temp = numbers[i];
+    numbers[i] = numbers[j];
+    numbers[j] = temp;
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>If the pivot is somewhere near the middle, the parts are halves and there are about log n levels: <b>Θ(n log n)</b> on average. If the pivot is always the smallest or largest number, one part is empty and the other has n − 1 numbers: <b>O(n²)</b>. That's why the choice matters. Always taking the <i>last</i> element would make a sorted array the worst case, so this version takes the middle one.</p>
+      <p>There's nothing to merge at the end, so it needs no second array. It also reads memory from one side to the other, which modern processors are very good at.</p>
+      <div class="callout world">
+        <div class="callout-title">Invented for a dictionary</div>
+        <p>Tony Hoare came up with quick sort in 1959 as a student in Moscow. He was working on a program that translated Russian into English and needed to sort the words of each sentence before looking them up.</p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">When does quick sort need about n² steps?</p>
+        <ul class="quiz-options"><li>When all numbers are negative</li><li>When the pivot is always the median</li><li>When the pivot is always the smallest or largest number left</li><li>Never</li></ul>
+        <div class="quiz-explain"><p>Then each level removes only the pivot, so there are n levels instead of log n. This version also gets slow when almost all numbers are <b>equal</b>, because then nothing is smaller than the pivot.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/quicksort1/problem"><span class="src">HackerRank</span> Partition</a>
+        <a class="chip ext" href="https://leetcode.com/problems/kth-largest-element-in-an-array/"><span class="src">LeetCode 215</span> Kth Largest Element</a>
+        <a class="chip ext" href="https://leetcode.com/problems/sort-colors/"><span class="src">LeetCode 75</span> Sort Colors</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 13 ═════════════════════════════════════════ -->
+    <section class="lesson" id="heap-shell" data-toc-title="Heap sort & Shell sort">
+      <h2><span class="num">13</span>Heap sort and Shell sort</h2>
+      <p>Two algorithms that take a slow idea from this week and make it fast.</p>
+      <h3>Heap sort: selection sort with a better search</h3>
+      <p>Selection sort wastes its time finding the smallest number from scratch every round. A <b>heap</b> remembers what it has learned. It's an array read as a tree: the children of <code>numbers[i]</code> are <code>numbers[2 * i + 1]</code> and <code>numbers[2 * i + 2]</code>. The rule is that every parent is at least as large as its children, so the largest number is always at the top.</p>
+      <p>Swap the top with the last element, let the new top <b>sink</b> to its place, repeat. Sinking takes at most log n steps, because the tree has only about log n levels.</p>
+      <div data-widget="heap"></div>
+<script type="text/x-c" data-file="HeapSort.c" data-run>
+#include <stdio.h>
+
+void sort(int numbers[], int length);
+void sink(int numbers[], int parent, int length);
+void swap(int numbers[], int i, int j);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    // Build the heap: start at the last element that has a child and go backwards
+    for (int i = length / 2 - 1; i >= 0; i--)
+    {
+        sink(numbers, i, length);
+    }
+
+    // Move the largest to the end, shrink the heap by one, repair it, repeat
+    for (int last = length - 1; last > 0; last--)
+    {
+        swap(numbers, 0, last);
+        sink(numbers, 0, last);
+    }
+}
+
+// Let numbers[parent] sink until both of its children are smaller
+void sink(int numbers[], int parent, int length)
+{
+    while (2 * parent + 1 < length)
+    {
+        int child = 2 * parent + 1; // the left child
+        if (child + 1 < length && numbers[child + 1] > numbers[child])
+        {
+            child++; // the right child exists and is larger
+        }
+        if (numbers[parent] >= numbers[child])
+        {
+            return;
+        }
+        swap(numbers, parent, child);
+        parent = child;
+    }
+}
+
+void swap(int numbers[], int i, int j)
+{
+    int temp = numbers[i];
+    numbers[i] = numbers[j];
+    numbers[j] = temp;
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>That's <b>O(n log n)</b> even in the worst case, and unlike merge sort it needs <b>no extra array</b>.</p>
+      <h3>Shell sort: insertion sort with long jumps</h3>
+      <p>Insertion sort is slow because a small number at the far end has to move one place at a time. In 1959 Donald Shell suggested comparing numbers that are a large <b>gap</b> apart first, then using smaller and smaller gaps. The last gap is 1, a normal insertion sort, but by then the array is nearly sorted, which is exactly what insertion sort is good at.</p>
+      <div data-widget="shell"></div>
+<script type="text/x-c" data-file="ShellSort.c" data-run>
+#include <stdio.h>
+
+void sort(int numbers[], int length);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    // Find the largest gap in 1, 4, 13, 40, ... that makes sense for this length
+    int gap = 1;
+    while (3 * gap + 1 < length)
+    {
+        gap = 3 * gap + 1;
+    }
+
+    while (gap > 0)
+    {
+        // Insertion sort, but jumping by gap instead of 1
+        for (int i = gap; i < length; i++)
+        {
+            int value = numbers[i];
+            int j = i;
+            while (j >= gap && numbers[j - gap] > value)
+            {
+                numbers[j] = numbers[j - gap];
+                j -= gap;
+            }
+            numbers[j] = value;
+        }
+        gap /= 3; // 40 -> 13 -> 4 -> 1 -> 0
+    }
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>Its running time depends on the gaps. With 1, 4, 13, 40, … the worst case is <b>O(n<sup>1.5</sup>)</b>. For other gaps, mathematicians still haven't settled what the exact average is.</p>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">In a max heap stored as an array, where is the largest number?</p>
+        <ul class="quiz-options"><li>At the last index</li><li>At index 0</li><li>In the middle</li><li>Anywhere: you have to search</li></ul>
+        <div class="quiz-explain"><p>Index 0 is the top of the tree, and no parent is smaller than its children. So nothing can be larger than the top.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 14 ═════════════════════════════════════════ -->
+    <section class="lesson" id="no-comparisons" data-toc-title="Sorting without comparing">
+      <h2><span class="num">14</span>Faster than n log n: sorting without comparing</h2>
+      <p>Can we beat n log n? Not by comparing. Eight numbers can be in 8! = 40,320 different orders. Each comparison has two answers, so it can rule out at best half of the orders that are still possible, and 40,320 can't be halved down to 1 in fewer than 16 steps. In general, <b>every algorithm that only compares needs on the order of n log n comparisons</b> in the worst case.</p>
+      <p>The way out is to stop comparing.</p>
+      <h3>Counting sort</h3>
+      <p>If you know that all numbers are small, count how often each value occurs, then write them back in order. The value <b>is</b> the index of its counter, the same trick as counting letters in Week 2.</p>
+      <div data-widget="counting"></div>
+<script type="text/x-c" data-file="CountingSort.c" data-run>
+#include <stdio.h>
+
+void sort(int numbers[], int length);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {4, 1, 3, 4, 0, 2, 1, 4};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    // Find the largest value, so that we know how many counters we need
+    int max = 0;
+    for (int i = 0; i < length; i++)
+    {
+        if (numbers[i] > max)
+        {
+            max = numbers[i];
+        }
+    }
+
+    // counts[v] will be how many times the value v appears. All counters start at 0
+    int counts[max + 1];
+    for (int v = 0; v <= max; v++)
+    {
+        counts[v] = 0;
+    }
+    for (int i = 0; i < length; i++)
+    {
+        counts[numbers[i]]++;
+    }
+
+    // Write each value back as often as it was counted
+    int next = 0;
+    for (int v = 0; v <= max; v++)
+    {
+        for (int c = 0; c < counts[v]; c++)
+        {
+            numbers[next] = v;
+            next++;
+        }
+    }
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>With n numbers and k possible values that's <b>Θ(n + k)</b>. It's brilliant for ages or exam scores and hopeless for phone numbers, which would need billions of counters.</p>
+      <h3>Radix sort</h3>
+      <p>Radix sort needs only ten counters, whatever the numbers. It sorts by the <b>last digit</b> first, then by the tens, then by the hundreds:</p>
+      <div data-widget="radix"></div>
+<script type="text/x-c" data-file="RadixSort.c" data-run>
+#include <stdio.h>
+
+void sort(int numbers[], int length);
+void sort_by_digit(int numbers[], int length, int place);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {170, 45, 75, 90, 802, 24, 2, 66};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    int max = 0;
+    for (int i = 0; i < length; i++)
+    {
+        if (numbers[i] > max)
+        {
+            max = numbers[i];
+        }
+    }
+
+    // place is 1, 10, 100, ... A long, so that it can't overflow for very large numbers
+    for (long place = 1; max / place > 0; place *= 10)
+    {
+        sort_by_digit(numbers, length, place);
+    }
+}
+
+void sort_by_digit(int numbers[], int length, int place)
+{
+    // How many numbers have the digit 0, the digit 1, ...?
+    int counts[10] = {0};
+    for (int i = 0; i < length; i++)
+    {
+        counts[numbers[i] / place % 10]++;
+    }
+
+    // Where does the group of each digit start?
+    int start[10];
+    start[0] = 0;
+    for (int d = 1; d < 10; d++)
+    {
+        start[d] = start[d - 1] + counts[d - 1];
+    }
+
+    // Put each number into the next free spot of its group, from left to right (this keeps it stable)
+    int output[length];
+    for (int i = 0; i < length; i++)
+    {
+        int digit = numbers[i] / place % 10;
+        output[start[digit]] = numbers[i];
+        start[digit]++;
+    }
+
+    for (int i = 0; i < length; i++)
+    {
+        numbers[i] = output[i];
+    }
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>Starting with the <i>least</i> important digit seems backwards. It works because each pass is <b>stable</b>: numbers with the same digit stay in the order they already had. So after the tens pass, numbers with equal tens are still sorted by their ones. With d digits that's <b>O(d · n)</b>.</p>
+      <div class="callout note">
+        <div class="callout-title">Stable or not?</div>
+        <p>A sort is <b>stable</b> if equal elements keep their order. For plain ints you can't see the difference. For structs you can: sort a list of people by name, then by age with a stable sort, and people of the same age are still in alphabetical order.</p>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">Cards and buckets</div>
+        <p>This is how punched cards were sorted a century ago. A machine dropped each card into one of several bins according to one digit. The operator stacked the bins and ran the cards through again for the next digit.</p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">For which list is counting sort a <b>bad</b> choice?</p>
+        <ul class="quiz-options"><li>10 numbers between 0 and 2 billion</li><li>A million ages between 0 and 120</li><li>500 school grades from 1 to 6</li><li>The letters of a long text</li></ul>
+        <div class="quiz-explain"><p>It would need two billion counters to sort ten numbers. In the others there are few possible values and many elements.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e14">E14 · Sorted letters</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/countingsort1/problem"><span class="src">HackerRank</span> Counting Sort 1</a>
+        <a class="chip ext" href="https://leetcode.com/problems/relative-sort-array/"><span class="src">LeetCode 1122</span> Relative Sort Array</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 15 ═════════════════════════════════════════ -->
+    <section class="lesson" id="race" data-toc-title="The race: all compared">
+      <h2><span class="num">15</span>The race: which one wins?</h2>
+      <div data-widget="race"></div>
+      <p>Run it a few times with different starting orders. With <b>random</b> numbers, the three O(n²) algorithms finish last. With <b>already sorted</b> or <b>nearly sorted</b> numbers, bubble sort and insertion sort suddenly jump to the front, next to Timsort, while selection sort comes last. There's no single best algorithm: it depends on your data.</p>
+
+      <h3>All of them at a glance</h3>
+      <div class="table-wrap">
+        <table class="sort-table">
+          <thead><tr><th>algorithm</th><th>best Ω</th><th>average</th><th>worst O</th><th>extra memory</th><th>stable</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#selection-sort">Selection</a></td><td>n²</td><td>n²</td><td>n²</td><td>1</td><td>no</td></tr>
+            <tr><td><a href="#bubble-sort">Bubble</a></td><td>n</td><td>n²</td><td>n²</td><td>1</td><td>yes</td></tr>
+            <tr><td><a href="#insertion-sort">Insertion</a></td><td>n</td><td>n²</td><td>n²</td><td>1</td><td>yes</td></tr>
+            <tr><td><a href="#heap-shell">Shell</a> (gaps 1, 4, 13…)</td><td>n log n</td><td>not known exactly</td><td>n<sup>1.5</sup></td><td>1</td><td>no</td></tr>
+            <tr><td><a href="#merge-sort">Merge</a></td><td>n log n</td><td>n log n</td><td>n log n</td><td>n</td><td>yes</td></tr>
+            <tr><td><a href="#quick-sort">Quick</a></td><td>n log n</td><td>n log n</td><td>n²</td><td>log n</td><td>no</td></tr>
+            <tr><td><a href="#heap-shell">Heap</a></td><td>n log n</td><td>n log n</td><td>n log n</td><td>1</td><td>no</td></tr>
+            <tr><td><a href="#timsort">Timsort</a></td><td>n</td><td>n log n</td><td>n log n</td><td>n</td><td>yes</td></tr>
+            <tr><td><a href="#no-comparisons">Counting</a></td><td>n + k</td><td>n + k</td><td>n + k</td><td>k</td><td>only ints here</td></tr>
+            <tr><td><a href="#no-comparisons">Radix</a></td><td>d · n</td><td>d · n</td><td>d · n</td><td>n</td><td>yes</td></tr>
+            <tr><td><a href="#bogosort">Bogo</a></td><td>n</td><td>n · n!</td><td>∞</td><td>1</td><td>no</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:14px">k: number of possible values. d: number of digits. The best case for heap sort assumes that all numbers are different.</p>
+
+      <h3>In real milliseconds</h3>
+      <p>Theory is one thing. Here's what <code>SortRace.c</code> measured on my laptop, with random numbers from 0 to 99,999:</p>
+      <div class="table-wrap">
+        <table class="sort-table">
+          <thead><tr><th>algorithm</th><th>n = 1,000</th><th>10,000</th><th>100,000</th><th>1,000,000</th></tr></thead>
+          <tbody>
+            <tr><td>Bubble</td><td>0.52 ms</td><td>55 ms</td><td><b>11,543 ms</b></td><td>skipped</td></tr>
+            <tr><td>Selection</td><td>0.97 ms</td><td>101 ms</td><td><b>10,080 ms</b></td><td>skipped</td></tr>
+            <tr><td>Insertion</td><td>0.09 ms</td><td>8.4 ms</td><td>894 ms</td><td>skipped</td></tr>
+            <tr><td>Shell</td><td>0.04 ms</td><td>0.56 ms</td><td>7.4 ms</td><td>92 ms</td></tr>
+            <tr><td>Merge</td><td>0.05 ms</td><td>0.56 ms</td><td>6.7 ms</td><td>78 ms</td></tr>
+            <tr><td>Heap</td><td>0.03 ms</td><td>0.32 ms</td><td>4.7 ms</td><td>62 ms</td></tr>
+            <tr><td>Timsort (simplified)</td><td>0.03 ms</td><td>0.40 ms</td><td>5.3 ms</td><td>63 ms</td></tr>
+            <tr><td>Quick</td><td>0.03 ms</td><td>0.43 ms</td><td>5.1 ms</td><td>57 ms</td></tr>
+            <tr><td>Radix</td><td>0.01 ms</td><td>0.11 ms</td><td>1.1 ms</td><td>12 ms</td></tr>
+            <tr><td>Counting</td><td>0.08 ms</td><td>0.12 ms</td><td>0.65 ms</td><td><b>1.7 ms</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Read a row from left to right: n grows by 10 each time. The O(n²) algorithms take about <b>100 times</b> longer per column (sometimes more), the O(n log n) ones only 10 to 15 times. For 100,000 numbers, selection sort needs 10 seconds and merge sort less than a hundredth of a second. One run on one computer, compiled with <code>-O2</code>, so expect different numbers on yours.</p>
+      <div class="practice" style="border-top:0;margin-top:0;padding-top:0">
+        <a class="chip ext" href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/extra/SortRace.c"><span class="src">Full program</span> SortRace.c · race them on your computer</a>
+      </div>
+
+      <h3 id="timsort">What the professionals use</h3>
+      <p><b>Timsort</b>, written by Tim Peters for Python in 2002, combines two algorithms from this page. It cuts the array into short runs, sorts those with <b>insertion sort</b> (unbeatable when n is small) and then combines them with <b>merge sort</b>. If two runs are already in order, it skips the merge, so a sorted array takes only n steps. Java uses it for sorting objects, and so does JavaScript in Chrome.</p>
+<script type="text/x-c" data-file="TimSort.c" data-run>
+#include <stdio.h>
+
+// Length of the blocks that insertion sort takes care of
+const int RUN = 32;
+
+void sort(int numbers[], int length);
+void insertion_sort(int numbers[], int left, int right);
+void merge(int numbers[], int helper[], int left, int middle, int right);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    if (length < 2)
+    {
+        return;
+    }
+
+    // Step 1: sort every block of RUN elements
+    for (int left = 0; left < length; left += RUN)
+    {
+        int right = left + RUN - 1;
+        if (right > length - 1)
+        {
+            right = length - 1;
+        }
+        insertion_sort(numbers, left, right);
+    }
+
+    // Step 2: merge blocks of 32 into 64, then into 128, ...
+    int helper[length];
+    for (int size = RUN; size < length; size *= 2)
+    {
+        for (int left = 0; left + size < length; left += 2 * size)
+        {
+            int middle = left + size - 1;
+            int right = middle + size;
+            if (right > length - 1)
+            {
+                right = length - 1;
+            }
+
+            // Step 3: nothing to do if the two blocks are already in order
+            if (numbers[middle] > numbers[middle + 1])
+            {
+                merge(numbers, helper, left, middle, right);
+            }
+        }
+    }
+}
+
+void insertion_sort(int numbers[], int left, int right)
+{
+    for (int i = left + 1; i <= right; i++)
+    {
+        int value = numbers[i];
+        int j = i;
+        while (j > left && numbers[j - 1] > value)
+        {
+            numbers[j] = numbers[j - 1];
+            j--;
+        }
+        numbers[j] = value;
+    }
+}
+
+// Merge the sorted parts [left..middle] and [middle + 1..right]
+void merge(int numbers[], int helper[], int left, int middle, int right)
+{
+    int a = left;
+    int b = middle + 1;
+    for (int k = left; k <= right; k++)
+    {
+        if (b > right || (a <= middle && numbers[a] <= numbers[b]))
+        {
+            helper[k] = numbers[a];
+            a++;
+        }
+        else
+        {
+            helper[k] = numbers[b];
+            b++;
+        }
+    }
+    for (int k = left; k <= right; k++)
+    {
+        numbers[k] = helper[k];
+    }
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <p>C++ usually comes with <b>introsort</b>: quick sort that switches to heap sort if the recursion gets suspiciously deep, so the n² case can't happen. And C has a sorting function in its standard library, <code>qsort</code> from <code>stdlib.h</code>. You tell it how to compare two elements (the <code>*</code> is explained in Week 4):</p>
+<script type="text/x-c" data-file="qsort.c" data-run data-hl="4-9,14">
+#include <stdio.h>
+#include <stdlib.h>
+
+int compare(const void *a, const void *b)
+{
+    int x = *(const int *) a;
+    int y = *(const int *) b;
+    return (x > y) - (x < y); // negative, 0 or positive, like strcmp
+}
+
+int main(void)
+{
+    int numbers[] = {6, 3, 8, 5, 2, 7, 4, 1};
+    qsort(numbers, 8, sizeof(int), compare);
+    for (int i = 0; i < 8; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">Merge sort beats insertion sort for large n. So why does Timsort use insertion sort at all?</p>
+        <ul class="quiz-options"><li>It uses less electricity</li><li>Insertion sort is O(n log n) for even numbers</li><li>To keep the code short</li><li>For very small arrays, insertion sort is faster</li></ul>
+        <div class="quiz-explain"><p>Big O describes <b>large</b> n and hides the constant factors. With 32 numbers, insertion sort's simplicity wins against the function calls and copying of merge sort.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 16 ═════════════════════════════════════════ -->
+    <section class="lesson" id="bogosort" data-toc-title="Just for fun">
+      <h2><span class="num">16</span>Just for fun</h2>
+      <h3>Bogosort: the worst algorithm that works</h3>
+      <pre class="terminal">While the array isn't sorted
+    Shuffle it</pre>
+      <div data-widget="bogo"></div>
+      <p>There are n! orders and (if all numbers are different) only one of them is right, so it takes <b>n!</b> shuffles on average. With 20 numbers and a billion shuffles per second, you'd wait about <b>77 years</b>. The worst case is infinite.</p>
+<script type="text/x-c" data-file="BogoSort.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+void sort(int numbers[], int length);
+bool sorted(int numbers[], int length);
+void shuffle(int numbers[], int length);
+void swap(int numbers[], int i, int j);
+void print(int numbers[], int length);
+
+int main(void)
+{
+    int numbers[] = {5, 2, 6, 1, 4, 3};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+
+    printf("Before: ");
+    print(numbers, length);
+
+    sort(numbers, length);
+
+    printf("After:  ");
+    print(numbers, length);
+}
+
+void sort(int numbers[], int length)
+{
+    srand(time(NULL)); // a different sequence of random numbers every second
+
+    int shuffles = 0;
+    while (!sorted(numbers, length))
+    {
+        shuffle(numbers, length);
+        shuffles++;
+    }
+    printf("Needed %i shuffles\n", shuffles);
+}
+
+bool sorted(int numbers[], int length)
+{
+    for (int i = 0; i < length - 1; i++)
+    {
+        if (numbers[i] > numbers[i + 1])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+// The Fisher-Yates shuffle: swap each element with a random one that comes before it (or with itself)
+void shuffle(int numbers[], int length)
+{
+    for (int i = length - 1; i > 0; i--)
+    {
+        swap(numbers, i, rand() % (i + 1));
+    }
+}
+
+void swap(int numbers[], int i, int j)
+{
+    int temp = numbers[i];
+    numbers[i] = numbers[j];
+    numbers[j] = temp;
+}
+
+void print(int numbers[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", numbers[i]);
+    }
+    printf("\n");
+}
+</script>
+      <h3>More curiosities</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>name</th><th>idea</th><th>running time</th></tr></thead>
+          <tbody>
+            <tr><td>Stooge sort</td><td>Sort the first two thirds, then the last two thirds, then the first two thirds <i>again</i>. All with stooge sort.</td><td>O(n<sup>2.71</sup>), worse than bubble sort</td></tr>
+            <tr><td>Pancake sort</td><td>The only move allowed is flipping the first k elements, like a stack of pancakes with a spatula.</td><td>O(n²), but fewer than 2n flips</td></tr>
+            <tr><td>Sleep sort</td><td>Start one timer per number. The number 5 waits 5 ms, then prints itself.</td><td>depends on the largest number, and close numbers may come out in the wrong order</td></tr>
+            <tr><td>Stalin sort</td><td>Walk through the list and remove everything that's out of order.</td><td>O(n), but you lose most of your data</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Can you recognize them?</h3>
+      <p>Each algorithm has its own way of moving. Watch the bars and guess:</p>
+      <div data-widget="mystery"></div>
+      <div class="practice">
+        <span class="practice-label">⊕ Watch</span>
+        <a class="chip ext" href="https://www.youtube.com/watch?v=kPRA0W1kECg"><span class="src">YouTube</span> 15 Sorting Algorithms in 6 Minutes (with sound!)</a>
+        <a class="chip ext" href="https://visualgo.net/en/sorting"><span class="src">VisuAlgo</span> Sorting</a>
+        <a class="chip ext" href="https://www.cs.usfca.edu/~galles/visualization/ComparisonSort.html"><span class="src">USF</span> Comparison sorts</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 17 ═════════════════════════════════════════ -->
+    <section class="lesson" id="summary" data-toc-title="Summing up">
+      <h2><span class="num">17</span>Summing up: cheat sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>concept</th><th>in short</th></tr></thead>
+          <tbody>
+            <tr><td>linear search</td><td>look at every element: O(n), Ω(1)</td></tr>
+            <tr><td>binary search</td><td>sorted arrays only, halve every time: O(log n), Ω(1)</td></tr>
+            <tr><td>middle without overflow</td><td><code>low + (high - low) / 2</code></td></tr>
+            <tr><td>O · Ω · Θ</td><td>worst case · best case · both are the same</td></tr>
+            <tr><td>from fast to slow</td><td>1 · log n · n · n log n · n² · n!</td></tr>
+            <tr><td>compare strings</td><td><code>strcmp(a, b) == 0</code></td></tr>
+            <tr><td>elements in an array</td><td><code>sizeof(a) / sizeof(a[0])</code></td></tr>
+            <tr><td>define a type</td><td><code>typedef struct { string name; string number; } person;</code></td></tr>
+            <tr><td>use a field</td><td><code>people[0].name</code></td></tr>
+            <tr><td>swap</td><td><code>temp = a[i]; a[i] = a[j]; a[j] = temp;</code></td></tr>
+            <tr><td>recursion</td><td>base case + a call with a smaller problem</td></tr>
+            <tr><td>selection sort</td><td>smallest to the front: Θ(n²)</td></tr>
+            <tr><td>bubble sort</td><td>swap neighbours, quit if no swaps: O(n²), Ω(n)</td></tr>
+            <tr><td>merge sort</td><td>sort both halves, merge: Θ(n log n), needs extra memory</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You can now search, sort, build your own types, write functions that call themselves, and say how an algorithm will behave when the data grows. Next week: <b>memory</b>. What an address is, why <code>==</code> fails for strings, and what a <code>string</code> really is.</p>
+      <div class="meta-links" style="margin-top:20px">
+        <a class="pill-link solid" href="exercises.html">Go to the Week 3 exercises <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/notes/3/">Official notes <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/sections/3/">Section <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/weeks/3/">All Week 3 shorts <span class="arrow">↗</span></a>
+      </div>
+      <div data-progress-summary data-total="15" class="progress-summary"></div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="../Week2git/index.html"><small>← Back</small>Week 2 notes</a>
+        <a class="next" href="exercises.html"><small>Next →</small>Week 3 exercises</a>
+      </nav>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a> · <a href="https://github.com/MaksymSakundiak/CS50">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
