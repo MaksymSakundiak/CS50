@@ -14,6 +14,24 @@ const twice = (sum: string): Judge => ({
   },
 });
 
+/** E9: the right numbers, in columns that line up. How wide the columns are doesn't matter. */
+function table(n: number): Judge {
+  const rows = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i + 1) * (j + 1)));
+  return {
+    want: rows.map((row) => row.map((v) => String(v).padStart(4)).join("")).join("\n"),
+    test: (lines) => {
+      if (!lines.length) return "Your program printed nothing.";
+      if (lines.length !== n) return `The table should have ${n} rows. Yours has ${lines.length}.`;
+      const cells = lines.map((l) => [...l.replace(/\t/g, "        ").matchAll(/\S+/g)]);
+      const wrong = rows.findIndex((row, i) => row.join(" ") !== cells[i].map((c) => c[0]).join(" "));
+      if (wrong !== -1) return `Row ${wrong + 1} has the wrong numbers.`;
+      if (lines.some((l) => l.includes("\t"))) return true; // tabs line up by themselves
+      const lined = (edge: (c: RegExpMatchArray) => number) => rows.every((_, j) => new Set(cells.map((row) => edge(row[j]))).size === 1);
+      return lined((c) => c.index!) || lined((c) => c.index! + c[0].length) || "The numbers are right, but the columns don't line up.";
+    },
+  };
+}
+
 export const checks: Checks = {
   // Hello, me
   e1: {
@@ -107,5 +125,14 @@ export const checks: Checks = {
       },
     ],
     functions: ["int get_positive_int(string prompt)"],
+  },
+  // Multiplication table
+  e9: {
+    cases: [
+      { stdin: "4", expect: table(4) },
+      { name: "the smallest table", stdin: "1", expect: table(1) },
+      { name: "the largest table, with 3-digit numbers", stdin: "12", expect: table(12) },
+      { name: "asks again outside 1 to 12", stdin: "0\n13\n3", expect: table(3) },
+    ],
   },
 };
