@@ -122,4 +122,24 @@ export const checks: Checks = {
     vary: { find: [/\bnumbers\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/], original: [4, 1, 5, 9] },
     tools: "address",
   },
+  // Bubble report
+  e8: {
+    cases: [
+      { show: "{2, 1, 5, 3, 4}", expect: "1 2 3 4 5\nPasses: 2\nSwaps: 3" },
+      { name: "already sorted: one pass is enough", show: "{1, 2, 3, 4, 5}", values: [1, 2, 3, 4, 5], expect: "1 2 3 4 5\nPasses: 1\nSwaps: 0" },
+      {
+        name: "reversed: the worst case",
+        show: "{5, 4, 3, 2, 1}",
+        values: [5, 4, 3, 2, 1],
+        expect: {
+          want: "1 2 3 4 5\nPasses: 5\nSwaps: 10",
+          // 4 passes if the outer loop stops because everything must be in place by then
+          test: (lines) => /^1 2 3 4 5\nPasses: [45]\nSwaps: 10$/.test(lines.join("\n")) || "The output is different.",
+        },
+      },
+      { name: "equal numbers don't need a swap", show: "{3, 3, 1, 2, 2}", values: [3, 3, 1, 2, 2], expect: "1 2 2 3 3\nPasses: 3\nSwaps: 6" },
+    ],
+    vary: { find: [/\bnumbers\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/], original: [2, 1, 5, 3, 4] },
+    tools: "address",
+  },
 };
