@@ -45,4 +45,15 @@ export const checks: Checks = {
       { name: "the lowest score", stdin: "0", expect: "Grade: F" },
     ],
   },
+  // Leap year
+  e5: {
+    cases: [
+      { name: "divisible by 4", stdin: "2024", expect: "2024 is a leap year" },
+      { name: "not divisible by 4", stdin: "2023", expect: "2023 is not a leap year" },
+      { name: "divisible by 100", stdin: "1900", expect: "1900 is not a leap year" },
+      { name: "divisible by 400", stdin: "2000", expect: "2000 is a leap year" },
+      { name: "divisible by 100 again", stdin: "2100", expect: "2100 is not a leap year" },
+      { name: "divisible by 400 again", stdin: "2400", expect: "2400 is a leap year" },
+    ],
+  },
 };
