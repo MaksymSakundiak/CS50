@@ -13,4 +13,10 @@ export const checks: Checks = {
       { name: "a newborn", stdin: "Bo\n0", expect: "Hi Bo! In 10 years you'll be 10." },
     ],
   },
+  // Escape artist
+  e2: {
+    cases: [
+      { show: "the four lines", expect: 'She said, "C is fun!"\nPath: C:\\Users\\cs50\nName\tScore\nAda\t100%' },
+    ],
+  },
 };
