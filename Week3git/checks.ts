@@ -62,6 +62,14 @@ const zip = (name: string, a: number[], b: number[]): Case => ({
   expect: [...a, ...b].sort((x, y) => x - y).join(" "),
 });
 
+/** E15: one call of count. */
+const inversions = (name: string, numbers: number[]): Case => ({
+  name,
+  show: `{${numbers.join(", ")}}`,
+  call: `int a[] = {${numbers.join(", ")}}; int h[${numbers.length}]; say("%li", count(a, h, 0, ${numbers.length - 1}));`,
+  expect: String(numbers.reduce((sum, a, i) => sum + numbers.slice(i + 1).filter((b) => b < a).length, 0)),
+});
+
 export const checks: Checks = {
   // Bug hunt
   e1: {
@@ -246,6 +254,26 @@ export const checks: Checks = {
       { name: "the first and the last letter", stdin: "zebra", expect: "aberz" },
       { name: "one letter", stdin: "q", expect: "q" },
     ],
+    tools: "address",
+  },
+  // How unsorted?
+  e15: {
+    cases: [
+      { show: "the output of main", expect: "Inversions: 8" },
+      inversions("two", [3, 1, 2]),
+      inversions("sorted", [1, 2, 3, 4, 5]),
+      inversions("reversed: every pair", [5, 4, 3, 2, 1]),
+      inversions("equal numbers aren't inversions", [2, 2, 1, 1, 2]),
+      inversions("one number", [6]),
+      {
+        name: "only O(n log n) is fast enough",
+        show: "100,000 numbers, reversed",
+        call: "static int a[100000], h[100000]; for (int i = 0; i < 100000; i++) a[i] = 100000 - i; say(\"%li\", count(a, h, 0, 99999));",
+        expect: "4999950000",
+        slow: "It takes too long. Does it compare every pair? That's O(n²).",
+      },
+    ],
+    functions: ["long count(int numbers[], int helper[], int left, int right)"],
     tools: "address",
   },
 };
