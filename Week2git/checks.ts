@@ -46,4 +46,15 @@ export const checks: Checks = {
     functions: ["int max(int length, int array[])", "int min(int length, int array[])"],
     tools: "address",
   },
+  // Above average
+  e4: {
+    cases: [
+      { stdin: "4\n70\n80\n90\n100", expect: "Average: 85.0\nAbove average: 2" },
+      { name: "only one score", stdin: "1\n50", expect: "Average: 50.0\nAbove average: 0" },
+      { name: "nobody is above", stdin: "3\n5\n5\n5", expect: "Average: 5.0\nAbove average: 0" },
+      { name: "the average isn't a whole number", stdin: "3\n1\n2\n2", expect: "Average: 1.7\nAbove average: 2" },
+      { name: "asks again for at least 1", stdin: "0\n-2\n2\n10\n20", expect: "Average: 15.0\nAbove average: 1" },
+    ],
+    tools: "address",
+  },
 };
