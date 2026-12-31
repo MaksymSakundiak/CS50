@@ -143,4 +143,14 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Sponge case
+  e11: {
+    cases: [
+      { stdin: "arrays are easy", expect: "aRrAyS aRe EaSy" },
+      { name: "it starts in capitals", stdin: "HELLO", expect: "hElLo" },
+      { name: "punctuation doesn't take a turn", stdin: "hi, there!", expect: "hI, tHeRe!" },
+      { name: "digits don't take a turn", stdin: "a1b2c3", expect: "a1B2c3" },
+    ],
+    tools: "address",
+  },
 };
