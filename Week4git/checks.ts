@@ -33,6 +33,18 @@ function grow(name: string, numbers: number[]): Case {
   return { name, stdin: [...numbers, 0].join("\n"), expect: `${numbers.length} numbers, room for ${room}\n${[...numbers].reverse().join(" ")}` };
 }
 
+/** E14: the same file with another text in it. */
+function dump(text: string): string {
+  const rows: string[] = [];
+  for (let at = 0; at < text.length; at += 8) {
+    const row = text.slice(at, at + 8);
+    const bytes = [...row].map((c) => `${c.charCodeAt(0).toString(16).padStart(2, "0")} `).join("");
+    rows.push(`${at.toString(16).padStart(4, "0")}  ${bytes.padEnd(24)} ${row.replace(/[^ -~]/g, ".")}`);
+  }
+  return rows.join("\n");
+}
+const dumpCase = (name: string, text: string): Case => ({ name, show: `a file of ${text.length} ${text.length === 1 ? "byte" : "bytes"}`, text, expect: dump(text) });
+
 export const checks: Checks = {
   // Remote control
   e1: {
@@ -200,6 +212,20 @@ export const checks: Checks = {
       { name: "only the start of a name", stdin: "hag", expect: "Not found", status: 1 },
       { name: "more than a name", stdin: "davidson", expect: "Not found", status: 1 },
     ],
+    tools: "address",
+    files: true,
+  },
+  // Hexdump
+  e14: {
+    cases: [
+      { show: "example.txt", expect: dump("Hi!\nThis is CS50.\n") },
+      dumpCase("one row that isn't full", "A"),
+      dumpCase("exactly one row", "12345678"),
+      dumpCase("exactly two rows", "Memory\tis bytes\n"),
+      dumpCase("a tab, a newline and symbols", "a\tb\n~!@ {}"),
+      dumpCase("the position needs more digits", "0123456789abcdef".repeat(17)),
+    ],
+    varyText: { find: /"Hi!\\nThis is CS50\.\\n"/, original: "Hi!\nThis is CS50.\n" },
     tools: "address",
     files: true,
   },
