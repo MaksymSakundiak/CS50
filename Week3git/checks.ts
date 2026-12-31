@@ -12,6 +12,14 @@ const lastIndex = (name: string, numbers: number[], target: number): Case => ({
   expect: String(numbers.lastIndexOf(target)),
 });
 
+/** E4: one call of is_sorted. */
+const isSorted = (name: string, numbers: number[]): Case => ({
+  name,
+  show: `is_sorted(${numbers.length}, {${numbers.join(", ")}})`,
+  call: `int a[] = {${numbers.join(", ")}}; say("%s", is_sorted(${numbers.length}, a) ? "true" : "false");`,
+  expect: String(numbers.every((n, i) => i === 0 || numbers[i - 1] <= n)),
+});
+
 export const checks: Checks = {
   // Bug hunt
   e1: {
@@ -53,6 +61,19 @@ export const checks: Checks = {
       lastIndex("one element, and it's another one", [4], 5),
     ],
     functions: ["int last_index(int length, int array[], int target)"],
+    tools: "address",
+  },
+  // In order?
+  e4: {
+    cases: [
+      { show: "the output of main", expect: "1 2 2 9 -> sorted\n1 3 2 4 -> not sorted\n7 -> sorted" },
+      isSorted("all equal", [3, 3, 3]),
+      isSorted("only the last pair is wrong", [1, 2, 3, 0]),
+      isSorted("only the first pair is wrong", [5, 1, 6, 7]),
+      isSorted("negative numbers", [-3, -2, -1]),
+      isSorted("two numbers, wrong order", [2, 1]),
+    ],
+    functions: ["bool is_sorted(int length, int array[])"],
     tools: "address",
   },
 };
