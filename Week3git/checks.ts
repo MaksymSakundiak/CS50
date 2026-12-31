@@ -185,4 +185,16 @@ export const checks: Checks = {
     vary: { find: [/"Zoe"\s*,\s*(\d+)/, /"Leo"\s*,\s*(\d+)/, /"Mia"\s*,\s*(\d+)/, /"Ben"\s*,\s*(\d+)/], original: [80, 60, 95, 80] },
     tools: "address",
   },
+  // Digit sum
+  e11: {
+    cases: [
+      { stdin: "1234", expect: "Digit sum: 10" },
+      { name: "one digit", stdin: "7", expect: "Digit sum: 7" },
+      { name: "zero", stdin: "0", expect: "Digit sum: 0" },
+      { name: "zeros inside", stdin: "50005", expect: "Digit sum: 10" },
+      { name: "nine digits", stdin: "999999999", expect: "Digit sum: 81" },
+    ],
+    rules: [{ name: "no loops", never: /\b(for|while|do|goto)\b/ }],
+    tools: "address",
+  },
 };
