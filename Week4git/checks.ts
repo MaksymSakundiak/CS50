@@ -15,6 +15,14 @@ const rotate = (name: string, a: number, b: number, c: number): Case => ({
 /** E3: a number and its hexadecimal form. */
 const hex = (n: number, name?: string): Case => ({ name, stdin: String(n), expect: `0x${n.toString(16)}` });
 
+/** E7: one call of min_max. */
+const minMax = (name: string, numbers: number[]): Case => ({
+  name,
+  show: `{${numbers.join(", ")}}`,
+  call: `int a[] = {${numbers.join(", ")}}; int min = 12345, max = 12345; min_max(a, ${numbers.length}, &min, &max); say("min: %i\\nmax: %i", min, max);`,
+  expect: `min: ${Math.min(...numbers)}\nmax: ${Math.max(...numbers)}`,
+});
+
 export const checks: Checks = {
   // Remote control
   e1: {
@@ -93,6 +101,19 @@ export const checks: Checks = {
       { name: "one empty string", stdin: "\na", expect: "Different" },
     ],
     rules: [{ name: "no strcmp", never: /\b(strcmp|strncmp|strcasecmp|memcmp)\b/ }],
+    tools: "address",
+  },
+  // Smallest and largest
+  e7: {
+    cases: [
+      { show: "the output of main", expect: "min: -3\nmax: 98" },
+      minMax("only positive numbers", [5, 9, 3]),
+      minMax("only negative numbers", [-5, -9, -3]),
+      minMax("sorted", [1, 2, 3, 4]),
+      minMax("the other way round", [4, 3, 2, 1]),
+      minMax("one number is both", [6]),
+    ],
+    functions: ["void min_max(int numbers[], int length, int *min, int *max)"],
     tools: "address",
   },
 };
