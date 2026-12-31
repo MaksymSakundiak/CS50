@@ -174,4 +174,20 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Command-line calculator
+  e14: {
+    cases: [
+      { args: ["7", "x", "6"], expect: "42", status: 0 },
+      { args: ["2", "+", "3"], expect: "5", status: 0 },
+      { args: ["2", "-", "5"], expect: "-3", status: 0 },
+      { name: "integer division", args: ["7", "/", "2"], expect: "3", status: 0 },
+      { name: "0 may be divided", args: ["0", "/", "5"], expect: "0", status: 0 },
+      { name: "too few arguments: return 1", args: ["1", "+"], expect: says(), status: 1 },
+      { name: "too many arguments: return 1", args: ["1", "+", "2", "3"], expect: says(), status: 1 },
+      { name: "unknown operator: return 2", args: ["1", "%", "2"], expect: says(), status: 2 },
+      { name: "an operator has one character: return 2", args: ["1", "++", "2"], expect: says(), status: 2 },
+      { name: "division by zero: return 3", args: ["1", "/", "0"], expect: says(), status: 3 },
+    ],
+    tools: "address",
+  },
 };
