@@ -2,7 +2,7 @@
  * Tests for the Week 1 exercises (C). They run when you press "Check my program" on exercises.html.
  * How to describe a test: see the top of assets/ts/check.ts.
  */
-import { type Checks, type Judge } from "../assets/ts/check.js";
+import { type Case, type Checks, type Judge } from "../assets/ts/check.js";
 
 /** E7: the sum has to appear twice, however it's labelled. */
 const twice = (sum: string): Judge => ({
@@ -48,6 +48,14 @@ function square(n: number): Judge {
     },
   };
 }
+
+/** E13: one call of nearly_equal. */
+const nearly = (name: string, a: string, b: string, expect: boolean): Case => ({
+  name,
+  show: `nearly_equal(${a}, ${b})`,
+  call: `say("%s", nearly_equal(${a}, ${b}) ? "true" : "false");`,
+  expect: String(expect),
+});
 
 export const checks: Checks = {
   // Hello, me
@@ -192,5 +200,31 @@ export const checks: Checks = {
       },
     ],
     tools: "overflow", // "before it happens": nothing may really overflow
+  },
+  // Float trap
+  e13: {
+    cases: [
+      {
+        show: "the output of main",
+        expect: {
+          want: "sum == 0.3 ? false\nsum = 0.30000000000000004441\n0.3 = 0.29999999999999998890\nnearly_equal(sum, 0.3) ? true",
+          test: (lines) => {
+            const text = lines.join("\n");
+            if (!text.includes("0.30000000000000004441")) return "The sum isn't there with 20 decimals.";
+            if (!text.includes("0.29999999999999998890")) return "0.3 isn't there with 20 decimals.";
+            return /\b(true|yes|1)\b/.test(text) || "The result of nearly_equal should be true.";
+          },
+        },
+      },
+      nearly("the first one is larger", "0.1 + 0.2", "0.3", true),
+      nearly("the second one is larger", "0.3", "0.1 + 0.2", true),
+      nearly("exactly the same", "5", "5", true),
+      nearly("a tiny difference", "1", "1.0000000001", true),
+      nearly("just too different", "1", "1.00000001", false),
+      nearly("much smaller", "1", "2", false),
+      nearly("much larger", "2", "1", false),
+      nearly("same distance from 0", "-2", "2", false),
+    ],
+    functions: ["bool nearly_equal(double a, double b)"],
   },
 };
