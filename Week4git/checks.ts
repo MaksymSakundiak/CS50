@@ -190,4 +190,17 @@ export const checks: Checks = {
     rules: [{ name: "grows with realloc", needs: /\brealloc\s*\(/ }],
     tools: "memory",
   },
+  // Look up a number
+  e13: {
+    cases: [
+      { name: "the last line", stdin: "hagrid", expect: "+1-45", status: 0 },
+      { name: "the first line", stdin: "mak", expect: "+1-2", status: 0 },
+      { name: "a line in the middle", stdin: "david", expect: "+123-65", status: 0 },
+      { name: "not in the file", stdin: "harry", expect: "Not found", status: 1 },
+      { name: "only the start of a name", stdin: "hag", expect: "Not found", status: 1 },
+      { name: "more than a name", stdin: "davidson", expect: "Not found", status: 1 },
+    ],
+    tools: "address",
+    files: true,
+  },
 };
