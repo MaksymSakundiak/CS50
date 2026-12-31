@@ -29,4 +29,20 @@ export const checks: Checks = {
       { name: "zero is even", stdin: "0", expect: "0 is even" },
     ],
   },
+  // Letter grade
+  e4: {
+    cases: [
+      { name: "too high, then valid", stdin: "105\n87", expect: "Grade: B" },
+      { name: "too low, then too high, then valid", stdin: "-1\n101\n75", expect: "Grade: C" },
+      { name: "the highest score", stdin: "100", expect: "Grade: A" },
+      { name: "the lowest A", stdin: "90", expect: "Grade: A" },
+      { name: "just missed an A", stdin: "89", expect: "Grade: B" },
+      { name: "the lowest B", stdin: "80", expect: "Grade: B" },
+      { name: "just missed a B", stdin: "79", expect: "Grade: C" },
+      { name: "the lowest C", stdin: "70", expect: "Grade: C" },
+      { name: "the lowest D", stdin: "60", expect: "Grade: D" },
+      { name: "just missed a D", stdin: "59", expect: "Grade: F" },
+      { name: "the lowest score", stdin: "0", expect: "Grade: F" },
+    ],
+  },
 };
