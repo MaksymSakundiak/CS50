@@ -20,6 +20,13 @@ const isSorted = (name: string, numbers: number[]): Case => ({
   expect: String(numbers.every((n, i) => i === 0 || numbers[i - 1] <= n)),
 });
 
+/** E5: the values and the number of halvings. */
+function halving(n: number): string {
+  const seen = [n];
+  while (n > 1) seen.push((n = Math.floor(n / 2)));
+  return `${seen.join(" ")}\nHalvings: ${seen.length - 1}`;
+}
+
 export const checks: Checks = {
   // Bug hunt
   e1: {
@@ -75,5 +82,15 @@ export const checks: Checks = {
     ],
     functions: ["bool is_sorted(int length, int array[])"],
     tools: "address",
+  },
+  // Halving
+  e5: {
+    cases: [
+      { stdin: "20", expect: halving(20) },
+      { name: "nothing to halve", stdin: "1", expect: halving(1) },
+      { name: "a power of two", stdin: "64", expect: halving(64) },
+      { stdin: "1000", expect: halving(1000) },
+      { name: "a thousand times larger, only 10 more", stdin: "1000000", expect: halving(1000000) },
+    ],
   },
 };
