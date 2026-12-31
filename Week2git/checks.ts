@@ -190,4 +190,16 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Run-length encoding
+  e15: {
+    cases: [
+      { stdin: "aaabccdddd", expect: "a3bc2d4" },
+      { name: "no runs", stdin: "abc", expect: "abc" },
+      { name: "a run of 12", stdin: "aaaaaaaaaaaa", expect: "a12" },
+      { name: "the same letter twice, but apart", stdin: "aabbaa", expect: "a2b2a2" },
+      { name: "one letter", stdin: "a", expect: "a" },
+      { name: "a run of one at the end", stdin: "xxy", expect: "x2y" },
+    ],
+    tools: "address",
+  },
 };
