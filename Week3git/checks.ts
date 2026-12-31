@@ -112,4 +112,14 @@ export const checks: Checks = {
     vary: { find: [/\b(249)\b/, /\b(95)\b/, /\b(3499)\b/, /\b(120)\b/], original: [249, 95, 3499, 120] },
     tools: "address",
   },
+  // Largest first
+  e7: {
+    cases: [
+      { show: "{4, 1, 5, 9}", expect: "9 1 5 4\n9 5 1 4\n9 5 4 1" },
+      { name: "other numbers", show: "{2, 4, 1, 3}", values: [2, 4, 1, 3], expect: "4 2 1 3\n4 3 1 2\n4 3 2 1" },
+      { name: "negative numbers", show: "{-5, 0, -9, -1}", values: [-5, 0, -9, -1], expect: "0 -5 -9 -1\n0 -1 -9 -5\n0 -1 -5 -9" },
+    ],
+    vary: { find: [/\bnumbers\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/], original: [4, 1, 5, 9] },
+    tools: "address",
+  },
 };
