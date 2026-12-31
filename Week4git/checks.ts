@@ -23,6 +23,9 @@ const minMax = (name: string, numbers: number[]): Case => ({
   expect: `min: ${Math.min(...numbers)}\nmax: ${Math.max(...numbers)}`,
 });
 
+/** E8: the first n square numbers. */
+const squares = (n: number): string => Array.from({ length: n }, (_, i) => (i + 1) ** 2).join(" ");
+
 export const checks: Checks = {
   // Remote control
   e1: {
@@ -115,5 +118,16 @@ export const checks: Checks = {
     ],
     functions: ["void min_max(int numbers[], int length, int *min, int *max)"],
     tools: "address",
+  },
+  // Squares on demand
+  e8: {
+    cases: [
+      { stdin: "6", expect: squares(6) },
+      { name: "only one", stdin: "1", expect: squares(1) },
+      { name: "a larger block", stdin: "50", expect: squares(50) },
+      { name: "asks again for at least 1", stdin: "0\n-3\n4", expect: squares(4) },
+    ],
+    rules: [{ name: "asks for memory with malloc", needs: /\b(malloc|calloc)\s*\(/ }],
+    tools: "memory",
   },
 };
