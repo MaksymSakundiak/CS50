@@ -32,6 +32,23 @@ function table(n: number): Judge {
   };
 }
 
+/** E10: the hollow square. The bonus checkerboard is fine too, on its own or after the square. */
+function square(n: number): Judge {
+  const draw = (filled: (i: number, j: number) => boolean) =>
+    Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (filled(i, j) ? "#" : " ")).join("").trimEnd());
+  const hollow = draw((i, j) => i === 0 || i === n - 1 || j === 0 || j === n - 1);
+  const checkerboard = draw((i, j) => (i + j) % 2 === 0);
+  return {
+    want: hollow.join("\n"),
+    test: (lines) => {
+      const got = lines.join("\n");
+      if ([hollow, checkerboard, [...hollow, ...checkerboard]].some((ok) => ok.join("\n") === got)) return true;
+      if (!lines.length) return "Your program printed nothing.";
+      return lines.length === n ? "The shape is different." : `The square should have ${n} rows. Yours has ${lines.length}.`;
+    },
+  };
+}
+
 export const checks: Checks = {
   // Hello, me
   e1: {
@@ -133,6 +150,16 @@ export const checks: Checks = {
       { name: "the smallest table", stdin: "1", expect: table(1) },
       { name: "the largest table, with 3-digit numbers", stdin: "12", expect: table(12) },
       { name: "asks again outside 1 to 12", stdin: "0\n13\n3", expect: table(3) },
+    ],
+  },
+  // Hollow square
+  e10: {
+    cases: [
+      { stdin: "4", expect: square(4) },
+      { name: "nothing inside yet", stdin: "2", expect: square(2) },
+      { stdin: "3", expect: square(3) },
+      { stdin: "7", expect: square(7) },
+      { name: "asks again below 2", stdin: "1\n-2\n5", expect: square(5) },
     ],
   },
 };
