@@ -5,19 +5,13 @@
  */
 import { mountWidgets } from "../assets/ts/site.js";
 import { el, segmented } from "../assets/ts/dom.js";
-import { CodeView, panel, term } from "../assets/ts/widgets.js";
+import { button, CodeView, hint, memCell, panel, Player, term } from "../assets/ts/widgets.js";
 import { ALGORITHMS, MERGE_CODE, mergeTree } from "./sorts.js";
 import type { AlgorithmKey, Frame, TreeFrame } from "./sorts.js";
 
 // ───────────────────────────── shared helpers ─────────────────────────────
 
 const START = [6, 3, 8, 5, 2, 7, 4, 1]; // the same numbers as in the .c files
-const hint = (html: string) => el("p", { class: "hint", html });
-const button = (label: string, onClick: () => void, cls = "btn ghost sm") => {
-  const b = el("button", { class: cls, type: "button" }, label);
-  b.addEventListener("click", onClick);
-  return b;
-};
 
 function shuffled(values: number[]): number[] {
   const a = [...values];
@@ -39,60 +33,6 @@ function makeInput(kind: InputKind, n: number): number[] {
     for (let i = 2; i < n - 1; i += Math.max(4, Math.floor(n / 6))) [sorted[i], sorted[i + 1]] = [sorted[i + 1], sorted[i]];
   }
   return sorted;
-}
-
-/** Back / step / play / scrub controls for a recording of `count` frames. */
-class Player {
-  readonly root: HTMLElement;
-  private k = 0;
-  private count = 1;
-  private timer = 0;
-  private speed = 1;
-  private readonly back = button("←", () => this.stopAt(this.k - 1));
-  private readonly next = button("Step →", () => this.stopAt(this.k + 1), "btn sm");
-  private readonly playBtn = button("▶ Play", () => (this.timer ? this.stop() : this.play()));
-  private readonly range = el("input", { type: "range", min: 0, max: 0, value: 0, "aria-label": "Position in the recording" });
-  private readonly label = el("span", { class: "mono muted player-count" });
-
-  constructor(private readonly show: (k: number) => void, private readonly delay = 900) {
-    this.back.setAttribute("aria-label", "One step back");
-    this.range.addEventListener("input", () => this.stopAt(Number(this.range.value)));
-    const speed = segmented([{ value: "1", label: "1×" }, { value: "4", label: "4×" }], "1", (v) => {
-      this.speed = Number(v);
-      if (this.timer) { this.stop(); this.play(); }
-    });
-    this.root = el("div", { class: "player" }, this.back, this.next, this.playBtn, speed, this.range, this.label);
-  }
-  load(count: number): void {
-    this.count = count;
-    this.range.max = String(count - 1);
-    this.stopAt(0);
-  }
-  private stopAt(k: number): void {
-    this.stop();
-    this.go(k);
-  }
-  private go(k: number): void {
-    this.k = Math.max(0, Math.min(this.count - 1, k));
-    this.range.value = String(this.k);
-    this.label.textContent = `${this.k + 1}/${this.count}`;
-    this.back.disabled = this.k === 0;
-    this.next.disabled = this.k === this.count - 1;
-    this.show(this.k);
-  }
-  private stop(): void {
-    clearInterval(this.timer);
-    this.timer = 0;
-    this.playBtn.textContent = "▶ Play";
-  }
-  private play(): void {
-    if (this.k === this.count - 1) this.go(0);
-    this.playBtn.textContent = "❚❚ Pause";
-    this.timer = window.setInterval(() => {
-      this.go(this.k + 1);
-      if (this.k === this.count - 1) this.stop();
-    }, this.delay / this.speed);
-  }
 }
 
 /** An array as bars. With labels: value and index under each bar, for the step-by-step demos. */
@@ -548,8 +488,6 @@ function mergeDemo(body: HTMLElement): void {
 }
 
 // ───────────────────────────── counting sort ─────────────────────────────
-
-const memCell = (value: string, label: string, cls = "") => el("div", { class: `mem-cell ${cls}`.trim() }, el("span", { class: "v" }, value), el("span", { class: "k" }, label));
 
 function countingDemo(body: HTMLElement): void {
   const MAX = 5;

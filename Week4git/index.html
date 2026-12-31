@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 4 · Memory · CS50 Notes</title>
+  <meta name="description" content="Interactive notes for CS50x Week 4 (Memory): hexadecimal, addresses, pointers, malloc and free, stack and heap, memory bugs, and files, with step-by-step pictures of memory.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="week4.js"></script>
+</head>
+<body data-week="4">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../Week1git/index.html">Week 1</a>
+      <a href="../Week2git/index.html">Week 2</a>
+      <a href="../Week3git/index.html">Week 3</a>
+      <a href="index.html" aria-current="page">Week 4</a>
+      <a href="exercises.html">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/MaksymSakundiak/CS50" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week 4 · Memory</p>
+    <ol></ol>
+    <div class="toc-extra">
+      <a href="exercises.html">→ Exercises for this week</a>
+      <a href="https://cs50.harvard.edu/x/notes/4/">↗ Official CS50 notes</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week 4 · Lecture notes</div>
+      <h1>Memory</h1>
+      <p class="lead">The training wheels come off. You'll see what a <code>string</code> really is, follow pointers through memory, ask the computer for exactly as many bytes as you need, and write files that are still there tomorrow.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="exercises.html">Practice problems <span class="arrow">→</span></a>
+        <a class="pill-link" href="#pointers">Straight to pointers <span class="arrow">↓</span></a>
+        <a class="pill-link" href="https://youtu.be/db0H0U13YsA">Lecture video <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/4/lecture4.pdf">Slides <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/4/src4/">David's source code <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/psets/4/">Problem Set 4 <span class="arrow">↗</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>20</b><span>sections</span></div>
+        <div class="stat"><b>17</b><span>interactive demos</span></div>
+        <div class="stat"><b>21</b><span>runnable examples</span></div>
+        <div class="stat"><b>15</b><span>practice problems</span></div>
+      </div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <div class="callout tip">
+      <div class="callout-title">How to read this week</div>
+      <p>Pointers rarely click the first time. When you're lost, draw it: one box per variable, one arrow per pointer. The demos do exactly that, one line of code at a time. The addresses in them, such as <code>0x500</code>, are short on purpose. Real ones are longer.</p>
+    </div>
+
+    <!-- ═════════════════════════════════════════ 01 ═════════════════════════════════════════ -->
+    <section class="lesson" id="pixels" data-toc-title="Pixels and resolution">
+      <h2><span class="num">01</span>Pixels and resolution</h2>
+      <p>Zoom into any photo far enough and you'll see little squares: <b>pixels</b>. A picture is a grid of them, and each one has a single colour. The <b>resolution</b> says how many there are horizontally and vertically, for example 1920 × 1080.</p>
+      <p>The more pixels, the less you notice each one:</p>
+      <div data-widget="pixels"></div>
+      <p>In the simplest case one <b>bit</b> per pixel is enough: 0 is black, 1 is white. For colour you need more, usually 24 bits, which is 3 bytes: one each for red, green and blue.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/PicturesAndPixels.md</span></div>
+        <p>"The larger the resolution, the less noticeable the pixels become." I wrote that a pixel is "0s and 1s". More precisely, a pixel is one <b>dot</b>, and it's <b>stored</b> as one or more bits. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/PicturesAndPixels.md">Open file ↗</a></p>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">"Zoom and enhance"</div>
+        <p>In crime series they zoom into a blurry video until the thief's face is sharp. That can't work: a picture of 16 × 16 pixels contains 256 colours and nothing else. Software can <b>guess</b> the missing details, but it can't recover them.</p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">A picture has 100 × 100 pixels with 24 bits each. How much memory do the pixels need?</p>
+        <ul class="quiz-options"><li>10,000 bytes</li><li>30,000 bytes</li><li>240,000 bytes</li><li>2,400 bytes</li></ul>
+        <div class="quiz-explain"><p>10,000 pixels × 3 bytes. That's why most formats (JPEG, PNG) <b>compress</b> the pixels.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 02 ═════════════════════════════════════════ -->
+    <section class="lesson" id="colors" data-toc-title="Colours as numbers">
+      <h2><span class="num">02</span>Colours as numbers</h2>
+      <p>One byte can hold 2<sup>8</sup> = 256 different values, from 0 to 255. So with one byte each, you can mix 256 shades of red, green and blue, more than 16 million colours in total. Web pages and image editors write them as six characters:</p>
+      <div data-widget="color"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>colour</th><th>code</th><th>red</th><th>green</th><th>blue</th></tr></thead>
+          <tbody>
+            <tr><td><i class="swatch" style="background:#ffffff"></i>white</td><td><code>#ffffff</code></td><td>255</td><td>255</td><td>255</td></tr>
+            <tr><td><i class="swatch" style="background:#000000"></i>black</td><td><code>#000000</code></td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><i class="swatch" style="background:#ff0000"></i>red</td><td><code>#ff0000</code></td><td>255</td><td>0</td><td>0</td></tr>
+            <tr><td><i class="swatch" style="background:#00ff00"></i>green</td><td><code>#00ff00</code></td><td>0</td><td>255</td><td>0</td></tr>
+            <tr><td><i class="swatch" style="background:#0000ff"></i>blue</td><td><code>#0000ff</code></td><td>0</td><td>0</td><td>255</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Why does 255 become <code>ff</code>? Because these are <b>hexadecimal</b> numbers.</p>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 03 ═════════════════════════════════════════ -->
+    <section class="lesson" id="hexadecimal" data-toc-title="Hexadecimal">
+      <h2><span class="num">03</span>Hexadecimal</h2>
+      <p>Binary has 2 digits and decimal has 10. <b>Hexadecimal</b>, or base 16, has 16. After 9 it runs out of digits, so it borrows six letters:</p>
+      <pre class="terminal">decimal       0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+hexadecimal   0 1 2 3 4 5 6 7 8 9 a  b  c  d  e  f</pre>
+      <p>Each column is worth 16 times as much as the one to its right: 1, 16, 256, … Where decimal has to carry after 9, hexadecimal keeps going until <code>f</code>. Only 16 needs a second digit: <code>10</code>.</p>
+      <div data-widget="hex"></div>
+      <h3>Why bother?</h3>
+      <p>One hex digit can be anything from 0 to 15, and so can <b>4 bits</b>. That's a perfect match: <b>two hex digits are one byte</b>, from <code>00</code> to <code>ff</code>. Compare the same byte in three ways:</p>
+      <pre class="terminal">binary        1111 1111     long, and easy to misread
+decimal       255           short, but you can't see the bits
+hexadecimal   f    f        short, and each digit is 4 bits</pre>
+      <p>So whenever people look at raw bytes (colours, addresses, files), they use hexadecimal.</p>
+      <h3>0x: "this is hexadecimal"</h3>
+      <p>Is <code>10</code> ten or sixteen? To avoid the question, hexadecimal numbers get a <code>0x</code> in front. It isn't part of the value, only a label: <code>0x10</code> is 16. C understands it, and <code>%x</code> prints it:</p>
+<script type="text/x-c" data-file="hex.c" data-run data-stdin="255">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n = get_int("n: ");
+    printf("decimal:     %i\n", n);
+    printf("hexadecimal: 0x%x\n", n);
+
+    int sixteen = 0x10; // the same as int sixteen = 16;
+    printf("0x10 is      %i\n", sixteen);
+}
+</script>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/PicturesAndPixels.md</span></div>
+        <p>I counted from 0 to 256 by hand, with the columns 16 and 1. One slip: in the memory grids I wrote <code>… d f e</code>. The order is <code>d</code> (13), <code>e</code> (14), <code>f</code> (15). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/PicturesAndPixels.md">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">What is <code>0x2a</code> in decimal?</p>
+        <ul class="quiz-options"><li>20</li><li>32</li><li>42</li><li>210</li></ul>
+        <div class="quiz-explain"><p>2 × 16 + 10 = 42.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e3">E3 · To hexadecimal</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/hexadecimal/"><span class="src">CS50 short</span> Hexadecimal</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 04 ═════════════════════════════════════════ -->
+    <section class="lesson" id="addresses" data-toc-title="Addresses">
+      <h2><span class="num">04</span>Every byte has an address</h2>
+      <p>Memory is one long row of bytes, and each byte has a number, like the houses in a street. That number is its <b>address</b>, and it's usually written in hexadecimal.</p>
+      <div data-widget="address"></div>
+      <p>When you write <code>int n = 50;</code>, the program sets aside 4 bytes for <code>n</code>. Until now you didn't care where. With <code>&amp;</code>, the <b>address-of operator</b>, you can find out:</p>
+<script type="text/x-c" data-file="addresses.c" data-run data-hl="7">
+#include <stdio.h>
+
+int main(void)
+{
+    int n = 50;
+    printf("%i\n", n);  // the value
+    printf("%p\n", &n); // the address. %p is for pointers
+}
+</script>
+      <p>Run it twice: the address changes. The operating system puts your program somewhere else each time, which makes life harder for attackers. So never write an address into your code. Ask for it with <code>&amp;</code>.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/addresses.c</span></div>
+        <p>My <code>n</code> lived at <code>0x16cf3aaec</code>. In the drawings, people shorten that to something like <code>0x123</code>, because the exact number doesn't matter. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/addresses.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">An <code>int</code> is stored at the address <code>0x7f8</code>. Which address is the first one <b>after</b> it?</p>
+        <ul class="quiz-options"><li><code>0x7f9</code></li><li><code>0x7fb</code></li><li><code>0x802</code></li><li><code>0x7fc</code></li></ul>
+        <div class="quiz-explain"><p>The int takes the four bytes 7f8, 7f9, 7fa and 7fb. After that comes 7fc.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 05 ═════════════════════════════════════════ -->
+    <section class="lesson" id="pointers" data-toc-title="Pointers">
+      <h2><span class="num">05</span>Pointers</h2>
+      <p>An address is just a number, so you can store it in a variable. A variable that stores an address is called a <b>pointer</b>:</p>
+      <pre class="terminal">int n = 50;
+int *p = &amp;n;</pre>
+      <p>Read the second line from right to left: take the <b>address of n</b> and store it in <code>p</code>, which is a <b>pointer to an int</b>.</p>
+      <div data-widget="pointer"></div>
+<script type="text/x-c" data-file="pointers.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int n = 50;
+    int *p = &n;
+
+    printf("%p\n", p);  // the address in p
+    printf("%i\n", *p); // go there: 50
+
+    *p = 51;            // go there and store 51
+    printf("%i\n", n);
+}
+</script>
+      <h3>One star, two jobs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>you write</th><th>where</th><th>meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>int *p</code></td><td>in a declaration</td><td>p <b>is</b> a pointer to an int</td></tr>
+            <tr><td><code>*p</code></td><td>everywhere else</td><td><b>go to</b> the address in p (<b>dereference</b> it)</td></tr>
+            <tr><td><code>&amp;n</code></td><td>everywhere</td><td>the address of n</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>&amp;</code> and <code>*</code> are opposites: <code>*&amp;n</code> is simply <code>n</code>. (And yes, <code>*</code> also means "times". C tells them apart by what stands to the left.)</p>
+      <p>On today's computers a pointer takes <b>8 bytes</b>, whatever it points to. With 4 bytes, you could only number about 4 billion bytes, or 4 GB of memory.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">Where to put the star</div>
+        <p><code>int *p</code>, <code>int* p</code> and <code>int * p</code> all mean the same. The first is the convention, for a good reason: <code>int* a, b;</code> looks like two pointers, but only <code>a</code> is one. <code>b</code> is an ordinary int.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/pointers.c</span></div>
+        <p>In a drawing you don't need the address at all: an <b>arrow</b> from p to n says the same thing. One sentence in my file needs fixing: <code>p</code> doesn't store "a value of an integer". It stores the <b>address</b> of an integer. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/pointers.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">After <code>int a = 1; int b = 2; int *p = &amp;a; p = &amp;b; *p = 9;</code>, what are <code>a</code> and <code>b</code>?</p>
+        <ul class="quiz-options"><li>a is 1, b is 9</li><li>a is 9, b is 2</li><li>a is 9, b is 9</li><li>a is 1, b is 2</li></ul>
+        <div class="quiz-explain"><p><code>p = &amp;b</code> (no star) moves the arrow to <code>b</code>. <code>*p = 9</code> (with a star) then changes what the arrow points to.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e1">E1 · Remote control</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/pointers/"><span class="src">CS50 short</span> Pointers</a>
+        <a class="chip ext" href="https://www.hackerrank.com/challenges/pointer-in-c/problem"><span class="src">HackerRank</span> Pointers in C</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 06 ═════════════════════════════════════════ -->
+    <section class="lesson" id="strings" data-toc-title="Strings are pointers">
+      <h2><span class="num">06</span>A string is a pointer</h2>
+      <p>Here's the secret of the last three weeks: <b>there is no <code>string</code> in C</b>. When you write <code>string s = "HI!";</code>, the four characters are somewhere in memory, one next to the other, and <code>s</code> contains only the <b>address of the first one</b>.</p>
+      <div data-widget="string"></div>
+      <p>That's enough to find the whole string: start at that address and keep going until the <code>\0</code>. So the real type of <code>s</code> is "pointer to a char", <code>char *</code>:</p>
+<script type="text/x-c" data-file="strings.c" data-run data-hl="5">
+#include <stdio.h>
+
+int main(void)
+{
+    char *s = "HI!"; // no cs50.h, no string
+    printf("%s\n", s);
+
+    printf("%p\n", s);
+    printf("%p\n", &s[0]); // the same address
+    printf("%p\n", &s[1]); // one byte further
+    printf("%p\n", &s[2]);
+    printf("%p\n", &s[3]); // the \0
+}
+</script>
+      <h3>Where does <code>string</code> come from, then?</h3>
+      <p>From <code>typedef</code>, which gives a new name to a type. You used it last week for structs. The CS50 library contains this line:</p>
+      <pre class="terminal">typedef char *string;</pre>
+      <p>That's all. From now on you'll write <code>char *</code> yourself.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">Two ways to write it, one big difference</div>
+        <p><code>char *s = "HI!";</code> points to a <b>string literal</b>, which belongs to the program and is <b>read-only</b>. <code>s[0] = 'h';</code> crashes. <code>char s[] = "HI!";</code> makes an array of your own, filled with a copy, and you may change it. Try both:</p>
+      </div>
+<script type="text/x-c" data-file="literal.c" data-run data-badge="crashes on purpose">
+#include <stdio.h>
+
+int main(void)
+{
+    char mine[] = "Hi!"; // my own array
+    mine[0] = 'P';
+    printf("%s\n", mine);
+
+    char *s = "Hi!";     // read-only
+    s[0] = 'P';          // crash!
+    printf("%s\n", s);
+}
+</script>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/p2.c, p3.c</span></div>
+        <p>I also printed <code>&amp;s[4]</code>, one past the <code>\0</code>. Calculating that address is allowed, <b>reading</b> what's there isn't. And one detail: the <code>\0</code> doesn't tell the <i>compiler</i> when to stop. It tells functions such as <code>printf</code> and <code>strlen</code>, while the program is running. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/p2.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/p3.c">p3.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">Why does <code>printf("%s", s)</code> not need a star, although <code>printf("%i", *p)</code> does?</p>
+        <ul class="quiz-options"><li>It's a mistake in C</li><li><code>s</code> isn't a pointer</li><li><code>%s</code> expects an address and walks from there to the <code>\0</code> by itself</li><li><code>s</code> is dereferenced by the compiler</li></ul>
+        <div class="quiz-explain"><p><code>%i</code> wants an int, so you have to fetch it first. <code>%s</code> wants to know <b>where</b> the string starts, and that's exactly what <code>s</code> is.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e4">E4 · Count with a pointer</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/defining_custom_types/"><span class="src">CS50 short</span> Defining Custom Types</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 07 ═════════════════════════════════════════ -->
+    <section class="lesson" id="arithmetic" data-toc-title="Pointer arithmetic">
+      <h2><span class="num">07</span>Pointer arithmetic</h2>
+      <p>If <code>s</code> is the address of the first char, then <code>s + 1</code> is the address of the second. So the square brackets you've been using are only a nicer way to write this:</p>
+      <pre class="terminal">s[i]   is the same as   *(s + i)</pre>
+      <div data-widget="arithmetic"></div>
+<script type="text/x-c" data-file="arithmetic.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    char *s = "HI!";
+    printf("%c\n", *s);
+    printf("%c\n", *(s + 1));
+    printf("%c\n", *(s + 2));
+
+    // %s starts wherever you tell it to
+    printf("%s\n", s);
+    printf("%s\n", s + 1);
+    printf("%s\n", s + 2);
+
+    int numbers[] = {10, 20, 30};
+    printf("%i\n", *(numbers + 2)); // 8 bytes further, not 2
+}
+</script>
+      <p>The last lines work because an array's name turns into the address of its first element. That's also why a function can change an array you pass to it (Week 2): it receives the address, not a copy of the elements.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">Mind the parentheses</div>
+        <p><code>*(s + 1)</code> is the second char. <code>*s + 1</code> is the first char <b>plus 1</b>: for <code>'H'</code> that's <code>'I'</code>.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/p4.c</span></div>
+        <p>With <code>s = "Hi!"</code>, I went one further than the lecture: <code>*(s + 3)</code> prints the <code>\0</code>, which you can't see, and <code>printf("%s\n", s + 3)</code> prints an empty line. Both are fine, because the <code>\0</code> still belongs to the string. <code>s + 4</code> would be too far. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/p4.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q"><code>int *p</code> contains <code>0x500</code>. What is <code>p + 3</code>?</p>
+        <ul class="quiz-options"><li><code>0x503</code></li><li><code>0x50c</code></li><li><code>0x512</code></li><li><code>0x524</code></li></ul>
+        <div class="quiz-explain"><p>3 ints further is 3 × 4 = 12 bytes, and 12 is <code>c</code> in hexadecimal.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e5">E5 · Backwards</a>
+        <a class="chip ext" href="https://leetcode.com/problems/reverse-string/"><span class="src">LeetCode 344</span> Reverse String</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 08 ═════════════════════════════════════════ -->
+    <section class="lesson" id="comparing" data-toc-title="Comparing strings">
+      <h2><span class="num">08</span>Why == fails for strings</h2>
+      <p>Last week you learned to use <code>strcmp</code>. Now you can see why. <code>s == t</code> compares two <b>addresses</b>. Two strings that you typed separately live in two different places, so the answer is "different", even if every letter is the same.</p>
+      <div data-widget="compare"></div>
+<script type="text/x-c" data-file="compare.c" data-run data-stdin="HI!\nHI!">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    char *s = get_string("s: ");
+    char *t = get_string("t: ");
+
+    printf("==     says: %s\n", s == t ? "same" : "different");
+    printf("strcmp says: %s\n", strcmp(s, t) == 0 ? "same" : "different");
+
+    printf("%p\n%p\n", s, t); // that's why
+}
+</script>
+      <p><code>condition ? a : b</code> is a short form of if/else that has a value: <code>a</code> if the condition is true, otherwise <code>b</code>.</p>
+      <h3>Going further: a pointer to anything</h3>
+      <p>In my notes I tried to write <b>one</b> function that compares ints, floats and strings. For that you need <code>void *</code>, an address <b>without a type</b>. C knows where the thing is, but not what it is or how many bytes it has. So you must tell it with a <b>cast</b> before you go there:</p>
+<script type="text/x-c" data-file="anything.c" data-run data-hl="27,31">
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
+
+typedef enum
+{
+    TYPE_INT,
+    TYPE_STRING
+} datatype;
+
+bool same(void *a, void *b, datatype type);
+
+int main(void)
+{
+    int i = 50;
+    int j = 50;
+    char s[] = "HI!";
+    char t[] = "HI!";
+    printf("%s\n", same(&i, &j, TYPE_INT) ? "Same" : "Different");
+    printf("%s\n", same(s, t, TYPE_STRING) ? "Same" : "Different");
+}
+
+bool same(void *a, void *b, datatype type)
+{
+    if (type == TYPE_INT)
+    {
+        return *(int *) a == *(int *) b; // treat a as the address of an int, then go there
+    }
+    else
+    {
+        return strcmp((char *) a, (char *) b) == 0;
+    }
+}
+</script>
+      <p>An <code>enum</code> is a list of named constants (0, 1, …), which reads better than bare numbers. C's own sorting function <code>qsort</code>, from last week, works with <code>void *</code> for the same reason: it can sort anything.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/compare.c, cmpstr.c</span></div>
+        <p>The comment "It doesn't work for strings" in <code>compare.c</code> is out of date: with <code>strcmp</code> it does. And in <code>cmpstr.c</code>, a line with only <code>*i;</code> gives a <b>warning</b>, not an error. It becomes an error as soon as you use the value, as in <code>int m = *i;</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/compare.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/cmpstr.c">cmpstr.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">When is <code>s == t</code> true for two <code>char *</code>?</p>
+        <ul class="quiz-options"><li>If both strings have the same length</li><li>If both strings have the same letters</li><li>Never</li><li>If both point to the same place in memory</li></ul>
+        <div class="quiz-explain"><p>For example after <code>char *t = s;</code>. Which leads to the next problem.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e6">E6 · Same or not?</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 09 ═════════════════════════════════════════ -->
+    <section class="lesson" id="copying" data-toc-title="Copying with malloc">
+      <h2><span class="num">09</span>Copying a string: malloc</h2>
+      <p>You want a capitalized copy of a string and keep the original. The obvious way goes wrong, because <code>t = s</code> copies only the address. Step through both versions:</p>
+      <div data-widget="copy"></div>
+      <p>For a real copy, <code>t</code> needs memory of its own. <code>malloc</code> ("memory allocate", from <code>stdlib.h</code>) finds that many free bytes and returns the address of the first one:</p>
+<script type="text/x-c" data-file="malloc.c" data-run data-stdin="max" data-hl="10,13-16">
+#include <cs50.h>
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void)
+{
+    char *s = get_string("s: ");
+    char *t = malloc(strlen(s) + 1); // + 1 for the \0
+
+    // <= n, so that the \0 is copied too
+    for (int i = 0, n = strlen(s); i <= n; i++)
+    {
+        t[i] = s[i];
+    }
+
+    t[0] = toupper(t[0]);
+
+    printf("s: %s\n", s);
+    printf("t: %s\n", t);
+
+    free(t); // give the memory back
+}
+</script>
+      <p>Of course somebody has written that loop already. It's called <code>strcpy</code>, "string copy", in <code>string.h</code>:</p>
+      <pre class="terminal">strcpy(t, s);   // to, from. In the same order as t = s</pre>
+      <div class="callout pitfall">
+        <div class="callout-title">strcpy doesn't make room</div>
+        <p><code>strcpy</code> only copies. Without a <code>malloc</code> before it, <code>t</code> points nowhere, and the letters land on a garbage address. (There's also <code>strdup(s)</code>, which does both steps at once.)</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/copy.c, malloc.c</span></div>
+        <p>My output with the first version was <code>MAx</code> twice, although I'd only changed <code>t</code>. At the end of <code>malloc.c</code> I wrote "Add visuals to illustrate how memory works". Here they are! Still missing in that file: <code>free(t);</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/copy.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/malloc.c">malloc.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">You copy <code>"cat"</code> with <code>malloc(3)</code> and <code>strcpy</code>. What happens?</p>
+        <ul class="quiz-options"><li>Nothing special, "cat" has 3 letters</li><li>The <code>\0</code> is written behind the block, into memory that isn't yours</li><li><code>strcpy</code> notices and stops</li><li>The compiler refuses</li></ul>
+        <div class="quiz-explain"><p>And the nasty part: often it <b>seems</b> to work. Section 11 shows how to find such mistakes.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e9">E9 · A real copy</a>
+        <a class="chip" href="exercises.html#e10">E10 · Glue two strings</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/dynamic_memory_allocation/"><span class="src">CS50 short</span> Dynamic Memory Allocation</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 10 ═════════════════════════════════════════ -->
+    <section class="lesson" id="null" data-toc-title="NULL and free">
+      <h2><span class="num">10</span>NULL and free: doing it properly</h2>
+      <p>What if there's no memory left? Then <code>malloc</code> returns <b><code>NULL</code></b>, the address 0. Nothing is ever stored there, so it means "no address, something went wrong". If you follow it anyway, the program crashes with a <b>segmentation fault</b>.</p>
+      <p>So check every pointer you get from a function. Here's the complete, careful version:</p>
+<script type="text/x-c" data-file="careful.c" data-run data-stdin="max" data-status data-hl="10-13,16-19,30">
+#include <cs50.h>
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void)
+{
+    char *s = get_string("s: ");
+    if (s == NULL)
+    {
+        return 1;
+    }
+
+    char *t = malloc(strlen(s) + 1);
+    if (t == NULL)
+    {
+        return 1;
+    }
+
+    strcpy(t, s);
+    if (strlen(t) > 0) // is there a first letter?
+    {
+        t[0] = toupper(t[0]);
+    }
+
+    printf("s: %s\n", s);
+    printf("t: %s\n", t);
+
+    free(t);
+    return 0;
+}
+</script>
+      <h3>One malloc, one free</h3>
+      <p>Memory from <code>malloc</code> stays reserved until you call <code>free</code>. If you forget it, you have a <b>memory leak</b>. When the program ends, the operating system takes everything back anyway, so in a small program nobody notices. But a browser or a server runs for weeks. If it leaks a little with every click, it gets bigger and slower until something gives up.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>code</th><th>where it's stored</th><th>who cleans up</th></tr></thead>
+          <tbody>
+            <tr><td><code>int i = 4;</code></td><td>the stack</td><td>C, when the function ends</td></tr>
+            <tr><td><code>char *s = "Hi";</code></td><td>s on the stack, "Hi" inside the program</td><td>nobody has to</td></tr>
+            <tr><td><code>char *t = malloc(3);</code></td><td>t on the stack, the 3 bytes on the <b>heap</b></td><td><b>you</b>, with <code>free(t)</code></td></tr>
+            <tr><td><code>char *u = get_string("");</code></td><td>u on the stack, the letters on the heap</td><td>the CS50 library, when the program ends</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout pitfall">
+        <div class="callout-title">NULL is not NUL</div>
+        <p><b>NUL</b> (one L) is the char <code>'\0'</code>, 1 byte, the end of a string. <b>NULL</b> (two L's) is an address, 8 bytes, "points to nothing". Said aloud, they sound the same.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/NULL.c</span></div>
+        <p><code>free(t)</code> frees the block that <code>t</code> points to, not the variable <code>t</code>. And the check for an empty string is good style, but nothing bad would happen without it: then <code>t[0]</code> is the <code>\0</code>, and <code>toupper</code> leaves it alone. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/NULL.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">What's wrong with calling <code>free(s)</code> after <code>char *s = "Hi";</code>?</p>
+        <ul class="quiz-options"><li>That memory didn't come from <code>malloc</code>, so you may not free it</li><li>Nothing, it's good style</li><li>It should be <code>free(*s)</code></li><li><code>free</code> only works with ints</li></ul>
+        <div class="quiz-explain"><p>Only free what you got from <code>malloc</code> (or from functions that use it, such as <code>strdup</code>), and only once.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e8">E8 · Squares on demand</a>
+        <a class="chip ext" href="https://manual.cs50.io/3/malloc"><span class="src">CS50 manual</span> malloc</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 11 ═════════════════════════════════════════ -->
+    <section class="lesson" id="valgrind" data-toc-title="Finding memory bugs">
+      <h2><span class="num">11</span>Finding memory bugs: Valgrind and friends</h2>
+      <p>Memory bugs are sneaky. The program compiles, it even prints the right result, and one day it crashes at a completely different place. So don't trust your eyes. Let a tool watch every access to memory.</p>
+      <p>This program forgets its <code>free</code>. Without help, you'd never notice. Here it runs with <b>AddressSanitizer</b> switched on:</p>
+<script type="text/x-c" data-file="leak.c" data-run data-flags="-g -fsanitize=address" data-badge="leaks on purpose">
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    int *p = malloc(3 * sizeof(int)); // room for 3 ints
+    if (p == NULL)
+    {
+        return 1;
+    }
+
+    p[0] = 1; // the same as *p = 1;
+    p[1] = 2; // the same as *(p + 1) = 2;
+    p[2] = 3;
+
+    printf("%i %i %i\n", p[0], p[1], p[2]);
+}
+</script>
+      <p>Read the report like this: <b>12 bytes</b> in <b>1 object</b> were never freed, and they came from the <code>malloc</code> in <b>line 6</b>. Add <code>free(p);</code> at the end and run it again. (The page shortens the report. The real one is full of addresses.)</p>
+      <div class="callout tip">
+        <div class="callout-title">sizeof(int)</div>
+        <p>Write <code>3 * sizeof(int)</code> rather than 12. It says what you mean, and it's still right on a computer where an int has another size.</p>
+      </div>
+      <h3>Which tool, where?</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>tool</th><th>where</th><th>how</th><th>finds</th></tr></thead>
+          <tbody>
+            <tr><td><b>Valgrind</b></td><td>cs50.dev, Linux</td><td><code>valgrind ./program</code></td><td>leaks and wrong accesses</td></tr>
+            <tr><td><b>AddressSanitizer</b></td><td>Mac and Linux</td><td><code>clang -g -fsanitize=address program.c -o program</code></td><td>wrong accesses. Leaks too on Linux, <b>but not on a Mac</b></td></tr>
+            <tr><td><b>leaks</b></td><td>Mac</td><td><code>leaks --atExit -- ./program</code></td><td>leaks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>-g</code> adds line numbers to the program, so the report can point at your code. With programs that use <code>cs50.h</code>, add <code>-lcs50</code> at the end.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/valgrind.c</span></div>
+        <p>There's no Valgrind for my Mac, so I used AddressSanitizer. Testing it for this page showed a trap: when I leave out <code>free(p)</code>, my Mac prints <b>nothing at all</b>, because its AddressSanitizer doesn't look for leaks. The command <code>leaks</code> does find it: <code>1 leak for 32 total leaked bytes</code>. (32 rather than 12, because macOS rounds blocks up.) Two more corrections: it's <code>-fsanitize</code>, not <code>-fsanitizer</code>, and <code>lldb</code> is a debugger. It doesn't list leaks. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/valgrind.c">Open file ↗</a></p>
+      </div>
+      <h3>Six classics</h3>
+      <div data-widget="bugs"></div>
+      <p>Here's number two for real. Without the sanitizer, this program runs without any complaint:</p>
+<script type="text/x-c" data-file="toofar.c" data-run data-flags="-g -fsanitize=address" data-badge="broken on purpose">
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    int *x = malloc(3 * sizeof(int));
+    if (x == NULL)
+    {
+        return 1;
+    }
+    x[1] = 72;
+    x[2] = 73;
+    x[3] = 33; // there is no x[3]
+    free(x);
+}
+</script>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">The report says "0 bytes after 12-byte block". What does that usually mean?</p>
+        <ul class="quiz-options"><li>You leaked 12 bytes</li><li><code>malloc</code> returned NULL</li><li>You went exactly one element too far</li><li>You freed the block twice</li></ul>
+        <div class="quiz-explain"><p>The access starts directly behind the end of the block. A typical cause is <code>&lt;=</code> instead of <code>&lt;</code>, or a missing + 1 for the <code>\0</code>.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e11">E11 · Three memory bugs</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/notes/4/#valgrind"><span class="src">CS50 notes</span> Valgrind</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 12 ═════════════════════════════════════════ -->
+    <section class="lesson" id="garbage" data-toc-title="Garbage values">
+      <h2><span class="num">12</span>Garbage values</h2>
+      <p>If you don't give a variable a value, it isn't 0. It contains whatever was left in those bytes by somebody else: a <b>garbage value</b>.</p>
+<script type="text/x-c" data-file="garbage.c" data-run>
+#include <stdio.h>
+
+int main(void)
+{
+    int scores[1024]; // no values given
+
+    int shown = 0;
+    for (int i = 0; i < 1024 && shown < 8; i++)
+    {
+        if (scores[i] != 0)
+        {
+            printf("scores[%i] is %i\n", i, scores[i]);
+            shown++;
+        }
+    }
+}
+</script>
+      <p>For an int that's annoying. For a <b>pointer</b> it's dangerous, because a garbage address leads to a random place. Remember the clay figure Binky from the lecture? His rule: a pointer needs a <b>pointee</b> before you may follow it.</p>
+      <div data-widget="binky"></div>
+      <div class="callout tip">
+        <div class="callout-title">No garbage, please</div>
+        <ul>
+          <li><code>int scores[1024] = {0};</code> sets all elements to 0.</li>
+          <li><code>int *p = NULL;</code> if there's nothing to point to yet. Following NULL crashes <b>immediately</b>, so you find the mistake at once.</li>
+          <li><code>calloc(1024, sizeof(int))</code> works like <code>malloc</code>, but fills the block with zeros.</li>
+        </ul>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/garbage.c, gar2.c</span></div>
+        <p>My garbage began with ten zeros and then <code>1798232768</code>. <b>Seeing a 0 doesn't mean it's initialized.</b> In <code>gar2.c</code> I asked whether a new pointer points "to nothing, or to garbage values?" To garbage: "nothing" would be <code>NULL</code>, and you'd have to write that yourself. The file also needs a <code>free(x);</code> at the end. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/garbage.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/gar2.c">gar2.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">Which line can crash?</p>
+        <ul class="quiz-options"><li><code>int *p = malloc(sizeof(int)); *p = 5;</code> (and malloc succeeded)</li><li><code>int *p; *p = 5;</code></li><li><code>int n; int *p = &amp;n; *p = 5;</code></li><li><code>int n; n = 5;</code></li></ul>
+        <div class="quiz-explain"><p>There <code>p</code> has no pointee. In the third line it does: <code>n</code> has a garbage value, but its <b>address</b> is perfectly fine.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Watch</span>
+        <a class="chip ext" href="https://www.youtube.com/watch?v=5VnDaHBi8dM"><span class="src">Stanford</span> Pointer Fun with Binky</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 13 ═════════════════════════════════════════ -->
+    <section class="lesson" id="layout" data-toc-title="Stack and heap">
+      <h2><span class="num">13</span>Stack, heap and the rest</h2>
+      <p>When you run a program, it gets its own area of memory, and that area has a fixed order. From top to bottom:</p>
+      <ol>
+        <li><b>Machine code:</b> the compiled program itself, loaded from the disk. Read-only, and string literals sit next to it.</li>
+        <li><b>Globals:</b> variables declared outside every function.</li>
+        <li><b>Heap:</b> where <code>malloc</code> gets its blocks. It grows <b>downwards</b>.</li>
+        <li><b>Stack:</b> at the very bottom, for function calls and their local variables. It grows <b>upwards</b>.</li>
+      </ol>
+      <div data-widget="layout"></div>
+      <p>Every function call gets a <b>frame</b> on the stack, a piece of memory for its parameters and local variables. <code>main</code> is called first, so it's at the bottom. If <code>main</code> calls <code>swap</code>, the frame of <code>swap</code> goes on top. When <code>swap</code> returns, its frame is given up, and the next call reuses the same bytes. They aren't erased, and that's where garbage values come from.</p>
+      <p>You don't have to believe the picture. Print some addresses:</p>
+<script type="text/x-c" data-file="layout.c" data-run>
+#include <stdio.h>
+#include <stdlib.h>
+
+int global = 50;
+
+void f(int depth)
+{
+    int local = 0;
+    printf("local in f(%i)    %p\n", depth, &local);
+    if (depth < 3)
+    {
+        f(depth + 1);
+    }
+}
+
+int main(void)
+{
+    int local = 0;
+    int *a = malloc(100);
+    int *b = malloc(100);
+
+    printf("code of main     %p\n", main);
+    printf("literal \"Hi!\"    %p\n", "Hi!");
+    printf("global           %p\n", &global);
+    printf("first malloc     %p\n", a);
+    printf("second malloc    %p\n", b);
+    printf("local in main    %p\n", &local);
+    f(1);
+
+    free(a);
+    free(b);
+}
+</script>
+      <p>In the picture, small addresses are at the top. So the heap grows "down" to larger addresses, and the stack grows "up": every deeper call of <code>f</code> prints a <b>smaller</b> address.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/swap.c</span></div>
+        <p>The end of my file said "TODO for website: refine this description, + picture". Done, with two corrections. The machine code is placed in memory when you <b>run</b> the program, not when you compile it. And a finished function doesn't hand its printed text back to <code>main</code>: <code>printf</code> sends it to the terminal right away. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/swap.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">A function creates <code>int a[3];</code> and returns its address. Why is that a bug?</p>
+        <ul class="quiz-options"><li>Functions can't return addresses</li><li>Arrays can't be local</li><li>The array is on the stack, and its frame is gone after the return</li><li>3 ints are too few</li></ul>
+        <div class="quiz-explain"><p>The next function call will overwrite it. If something has to outlive the function, get it with <code>malloc</code>. The heap doesn't care who has returned.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Watch</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/call_stacks/"><span class="src">CS50 short</span> Call Stacks</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 14 ═════════════════════════════════════════ -->
+    <section class="lesson" id="swapping" data-toc-title="Swapping">
+      <h2><span class="num">14</span>Swapping: copies or addresses</h2>
+      <p>You have two glasses with different drinks and want to swap them. That needs a third glass: pour one drink into it, move the other, then pour the first one back. In code the third glass is called <code>tmp</code>. So this function should work:</p>
+<script type="text/x-c" data-file="swap.c" data-run data-badge="doesn't work" data-hl="16-18">
+#include <stdio.h>
+
+void swap(int a, int b);
+
+int main(void)
+{
+    int x = 1;
+    int y = 2;
+    swap(x, y);
+    printf("x is %i, y is %i\n", x, y);
+}
+
+void swap(int a, int b)
+{
+    // correct, but useless
+    int tmp = a;
+    a = b;
+    b = tmp;
+}
+</script>
+      <p>The logic is right, and still nothing happens. The two frames on the stack show why:</p>
+      <div data-widget="swap"></div>
+      <p>C passes arguments <b>by value</b>: the function gets copies. If it should change <i>your</i> variables, tell it <b>where they are</b>. That's called <b>passing by reference</b>:</p>
+<script type="text/x-c" data-file="swapP.c" data-run data-hl="9,15-17">
+#include <stdio.h>
+
+void swap(int *a, int *b);
+
+int main(void)
+{
+    int x = 1;
+    int y = 2;
+    swap(&x, &y); // the addresses
+    printf("x is %i, y is %i\n", x, y);
+}
+
+void swap(int *a, int *b)
+{
+    int tmp = *a; // go to a, remember what's there
+    *a = *b;      // go to b, put what's there into a's place
+    *b = tmp;     // go to b, store what you remembered
+}
+</script>
+      <p>Now you also know why <code>get_int</code> has to <b>return</b> its result, while a function such as <code>scanf</code> (section 16) wants an address.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/swap.c, swapP.c</span></div>
+        <p>In my first version the parameters were called <code>x</code> and <code>y</code> too. That makes it look as if they were the variables of <code>main</code>, but each function has its own. Different names make the copies easier to see. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/swap.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/swapP.c">swapP.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">In <code>swapP.c</code>, somebody writes <code>a = b;</code> instead of <code>*a = *b;</code>. What happens to <code>x</code> and <code>y</code>?</p>
+        <ul class="quiz-options"><li>They're swapped anyway</li><li>Both become 2</li><li>The program crashes</li><li>Both end up as 1</li></ul>
+        <div class="quiz-explain"><p>Without the stars, only the arrow moves: now <code>a</code> also points to <code>y</code>. Then <code>*b = tmp</code> stores 1 in <code>y</code>. <code>x</code> was never touched, so it's still 1. Try it!</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e2">E2 · Rotate three</a>
+        <a class="chip" href="exercises.html#e7">E7 · Smallest and largest</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 15 ═════════════════════════════════════════ -->
+    <section class="lesson" id="overflow" data-toc-title="Three overflows">
+      <h2><span class="num">15</span>Three ways to overflow</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>name</th><th>what happens</th><th>typical cause</th></tr></thead>
+          <tbody>
+            <tr><td><b>stack overflow</b></td><td>the frames don't fit any more</td><td>recursion without a (reachable) base case, or a giant local array</td></tr>
+            <tr><td><b>heap overflow</b></td><td>you write outside a block from <code>malloc</code>, or use up the heap</td><td>a block that's too small</td></tr>
+            <tr><td><b>buffer overflow</b></td><td>you write past the end of a buffer or array, wherever it is</td><td>input that's longer than expected</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The last one is the most famous, because attackers love it. If a program doesn't check how long the input is, the extra bytes overwrite whatever comes next:</p>
+      <div data-widget="overflow"></div>
+      <p>The compiler decides what really comes after <code>s</code>, so it may look different in your program. But the principle has been used in countless attacks. One of the first was the Morris worm in 1988.</p>
+      <div class="callout note">
+        <div class="callout-title">Do stack and heap really crash into each other?</div>
+        <p>In the picture, yes. On a modern computer there's a huge gap between them, and the stack has a fixed limit, usually 8 MB. A program that needs more is stopped with a <b>segmentation fault</b>. If the heap is exhausted, <code>malloc</code> returns <code>NULL</code>.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/swapP.c</span></div>
+        <p>Two rules I took from this: ask <code>malloc</code> only for what you need, and before you write a recursive function, think about how many frames it will pile up as the input grows. In <a href="../Week3git/index.html#recursion">Week 3</a> I measured it: my Mac gave up after about 260,000 calls. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/swapP.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q"><code>char s[4];</code> What's the longest word that fits?</p>
+        <ul class="quiz-options"><li>3 letters</li><li>4 letters</li><li>5 letters</li><li>Any length</li></ul>
+        <div class="quiz-explain"><p>One byte is needed for the <code>\0</code>.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 16 ═════════════════════════════════════════ -->
+    <section class="lesson" id="scanf" data-toc-title="Input without cs50.h">
+      <h2><span class="num">16</span>Input without cs50.h</h2>
+      <p>How does <code>get_int</code> read from the keyboard? With C's own functions, for example <code>scanf</code>. It's <code>printf</code> the other way round, and it needs to know <b>where to store</b> the result:</p>
+<script type="text/x-c" data-file="get.c" data-run data-stdin="42" data-hl="7">
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    printf("n: ");
+    scanf("%i", &n); // the address of n
+    printf("I got %i\n", n);
+}
+</script>
+      <p>Try it with <code>cat</code> as input. <code>scanf</code> doesn't ask again, it just gives up, and <code>n</code> keeps its garbage value. <code>get_int</code> takes care of that for you.</p>
+      <h3>Strings are harder</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>attempt</th><th>problem</th></tr></thead>
+          <tbody>
+            <tr><td><code>char *s; scanf("%s", s);</code></td><td>no memory at all: <code>s</code> is a garbage address</td></tr>
+            <tr><td><code>char s[4]; scanf("%s", s);</code></td><td>works for <code>cat</code>, overflows with <code>horse</code></td></tr>
+            <tr><td><code>char s[4]; scanf("%3s", s);</code></td><td>safe, but it cuts off everything after 3 letters</td></tr>
+            <tr><td><code>fgets(s, 50, stdin);</code></td><td>safe, reads spaces too, but still has a fixed limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>There's no <code>&amp;</code> in front of <code>s</code>, because <code>s</code> already is an address.</p>
+<script type="text/x-c" data-file="word.c" data-run data-stdin="horse">
+#include <stdio.h>
+
+int main(void)
+{
+    char s[4];
+    printf("s: ");
+    if (scanf("%3s", s) == 1) // at most 3 letters. scanf returns how many values it read
+    {
+        printf("I got %s\n", s);
+    }
+}
+</script>
+      <h3>How get_string does it</h3>
+      <p>The real problem: you don't know in advance how much the user will type. <code>get_string</code> reads <b>one character at a time</b>, and for each one it asks for a slightly larger block. The function for that is <code>realloc</code>: it takes an old block and a new size, copies the content if it has to move, and returns the new address.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/get.c</span></div>
+        <p>My program uses <code>char *s;</code> without any memory. Clang warns about it, and on my Mac it crashes with a <b>bus error</b> as soon as I enter a word. On another computer the same program doesn't crash. It prints <code>s: (null)</code> and carries on as if nothing had happened. That's what makes this kind of bug so nasty: what you see depends on the garbage in <code>s</code>. I also wrote that <code>get_string</code> asks for memory with every new character, and <a href="https://github.com/cs50/libcs50/blob/main/src/cs50.c">its source code</a> confirms it. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/get.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">Somebody writes <code>scanf("%i", n);</code> and forgets the <code>&amp;</code>. What does <code>scanf</code> do?</p>
+        <ul class="quiz-options"><li>It adds the <code>&amp;</code> by itself</li><li>It takes the <b>value</b> of n for an address and tries to write there</li><li>It reads a string instead</li><li>It prints n</li></ul>
+        <div class="quiz-explain"><p>If you're lucky it crashes. Clang warns you, so always read the warnings.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e12">E12 · A list that grows</a>
+        <a class="chip ext" href="https://manual.cs50.io/3/scanf"><span class="src">CS50 manual</span> scanf</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 17 ═════════════════════════════════════════ -->
+    <section class="lesson" id="files" data-toc-title="Files">
+      <h2><span class="num">17</span>Files: memory that lasts</h2>
+      <p>Memory (RAM) is <b>volatile</b>: when the program ends or the battery dies, everything in it is gone. A <b>file</b> is a sequence of bytes on a disk, and it stays. These functions from <code>stdio.h</code> work with files:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>function</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>fopen</code></td><td>opens a file and returns a <code>FILE *</code>, or <code>NULL</code> if it fails</td></tr>
+            <tr><td><code>fclose</code></td><td>closes it. Only then can you be sure that everything has been written</td></tr>
+            <tr><td><code>fprintf</code></td><td><code>printf</code> into a file</td></tr>
+            <tr><td><code>fscanf</code></td><td><code>scanf</code> <b>from</b> a file</td></tr>
+            <tr><td><code>fgets</code></td><td>reads one line</td></tr>
+            <tr><td><code>fread</code> · <code>fwrite</code></td><td>reads or writes raw bytes</td></tr>
+            <tr><td><code>fseek</code></td><td>jumps to another position in the file</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The second argument of <code>fopen</code> says what you want to do:</p>
+      <div data-widget="files"></div>
+      <p>Here's the phone book. It writes <b>CSV</b>, "comma-separated values", a format that Excel, Numbers and Google Sheets can open. The second half reads the file again:</p>
+<script type="text/x-c" data-file="phonebook.c" data-run data-stdin="mak\n+1-234" data-hl="6-10,15,16">
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    FILE *file = fopen("phonebook.csv", "a"); // a = append
+    if (file == NULL)
+    {
+        return 1;
+    }
+
+    char *name = get_string("Name: ");
+    char *number = get_string("Number: ");
+
+    fprintf(file, "%s,%s\n", name, number);
+    fclose(file);
+
+    // Now read it back, line by line
+    file = fopen("phonebook.csv", "r");
+    if (file == NULL)
+    {
+        return 1;
+    }
+    char line[100];
+    while (fgets(line, sizeof(line), file) != NULL)
+    {
+        printf("%s", line);
+    }
+    fclose(file);
+}
+</script>
+      <div class="callout note">
+        <div class="callout-title">On this page the file doesn't last</div>
+        <p>Every click on Run starts with an empty folder, so you'll always see one entry. On your own computer or on cs50.dev, the phone book gets longer each time.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/fio.c, phonebook.c</span></div>
+        <p>I wrote that <code>fopen</code> opens a file "whether or not it exists yet". That's true for <code>"w"</code> and <code>"a"</code>, which create it. <code>"r"</code> returns <code>NULL</code>. And <code>fscanf</code> doesn't "scan to" a file, it reads <b>from</b> it. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/fio.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/phonebook.c">phonebook.c ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/phonebook.csv">phonebook.csv ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">You open your phone book with 200 entries using <code>"w"</code>, and the program ends without writing anything. What's in the file?</p>
+        <ul class="quiz-options"><li>200 entries</li><li>201 entries</li><li>Nothing</li><li>The file is deleted</li></ul>
+        <div class="quiz-explain"><p><code>"w"</code> empties the file the moment it's opened. The file still exists, with 0 bytes.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e13">E13 · Look up a number</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/file_pointers/"><span class="src">CS50 short</span> File Pointers</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 18 ═════════════════════════════════════════ -->
+    <section class="lesson" id="buffers" data-toc-title="Buffers">
+      <h2><span class="num">18</span>Buffers: copying any file</h2>
+      <p>A <b>buffer</b> is an array of a fixed size where bytes wait on their way from one place to another. A video player downloads the next few seconds into a buffer. If the connection is too slow, the buffer runs empty and you see the spinning wheel.</p>
+      <p>Copying a file works the same way: fill the buffer from one file, empty it into the other, repeat.</p>
+      <div data-widget="copyfile"></div>
+      <p>The function for raw bytes is <code>fread</code>. It wants four things and returns how many elements it got. <b>0 means the file has ended.</b></p>
+      <pre class="terminal">fread(buffer, size of one element, number of elements, file)</pre>
+      <p>Here's my version of the command <code>cp</code>, with the error checks added:</p>
+<script type="text/x-c" data-file="cp.c" data-run data-args="phonebook.csv mycopy.csv" data-status data-hl="37-41">
+#include <stdio.h>
+
+typedef unsigned char BYTE;
+
+void make_example_file(void);
+
+int main(int argc, char *argv[])
+{
+    make_example_file(); // only for this page, where the folder is empty
+
+    if (argc != 3)
+    {
+        printf("Usage: ./cp source destination\n");
+        return 1;
+    }
+
+    FILE *src = fopen(argv[1], "rb");
+    if (src == NULL)
+    {
+        printf("Can't open %s\n", argv[1]);
+        return 1;
+    }
+
+    FILE *dest = fopen(argv[2], "wb");
+    if (dest == NULL)
+    {
+        printf("Can't create %s\n", argv[2]);
+        fclose(src);
+        return 1;
+    }
+
+    BYTE buffer[4096];
+    size_t n;
+    size_t total = 0;
+
+    // n is the number of bytes that were really read
+    while ((n = fread(buffer, sizeof(BYTE), sizeof(buffer), src)) != 0)
+    {
+        fwrite(buffer, sizeof(BYTE), n, dest);
+        total += n;
+    }
+
+    fclose(dest);
+    fclose(src);
+    printf("Copied %zu bytes\n", total);
+}
+
+void make_example_file(void)
+{
+    FILE *file = fopen("phonebook.csv", "w");
+    if (file != NULL)
+    {
+        fprintf(file, "mak,+1-2\ndavid,+123-65\nhagrid,+1-45\n");
+        fclose(file);
+    }
+}
+</script>
+      <p>Three new things in there:</p>
+      <ul>
+        <li><code>typedef unsigned char BYTE;</code> C has no type called "byte", but a char is one byte. <b>unsigned</b> means it goes from 0 to 255 instead of −128 to 127. (<code>stdint.h</code> has a ready-made one, <code>uint8_t</code>.)</li>
+        <li><code>"rb"</code> and <code>"wb"</code>: the b stands for <b>binary</b>, "don't touch the bytes". On Mac and Linux it makes no difference. On Windows it does, because there <code>\n</code> would be translated otherwise.</li>
+        <li><code>size_t</code> is the type for sizes and counts, and <code>%zu</code> prints it.</li>
+      </ul>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 4/cp.c, buffer.c</span></div>
+        <p>My <code>cp.c</code> copies one byte at a time. That's correct, but how slow is it? I had it measured on my Mac with a file of 100 MB: <b>4.9 seconds</b> with a buffer of 1 byte, <b>0.09 seconds</b> with 4,096 bytes. That's more than 50 times as fast. Also, without the checks, <code>./cp</code> with no file names (or a wrong one) ends in a <b>segmentation fault</b>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/cp.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/buffer.c">buffer.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">Why <code>fwrite(buffer, 1, <b>n</b>, dest)</code> and not <code>fwrite(buffer, 1, <b>sizeof(buffer)</b>, dest)</code>?</p>
+        <ul class="quiz-options"><li>It's shorter</li><li>The last piece is usually smaller than the buffer</li><li><code>fwrite</code> can't write 4,096 bytes</li><li>There's no difference</li></ul>
+        <div class="quiz-explain"><p>Otherwise the copy would get old data from the previous round at the end, and it would be larger than the original.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e15">E15 · Secret file</a>
+        <a class="chip ext" href="https://manual.cs50.io/3/fread"><span class="src">CS50 manual</span> fread</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 19 ═════════════════════════════════════════ -->
+    <section class="lesson" id="bytes" data-toc-title="Inside a file">
+      <h2><span class="num">19</span>What's inside a file?</h2>
+      <p>To the computer, all files are the same: bytes. Text, pictures and programs differ only in how the bytes are <b>meant</b>. Have a look, and notice how useful hexadecimal is here:</p>
+      <div data-widget="bytes"></div>
+      <p>This closes the circle to section 01. A <b>BMP</b> file is a header plus a grid of pixels, three bytes each, blue, green and red. Problem Set 4 builds on exactly that.</p>
+      <p>Your own hex viewer doesn't take much code. This one looks at the first 16 bytes of itself, the compiled program:</p>
+<script type="text/x-c" data-file="peek.c" data-run data-hl="17-21">
+#include <stdint.h>
+#include <stdio.h>
+
+int main(int argc, char *argv[])
+{
+    // argv[1] if there is one, otherwise the program itself
+    char *name = argc > 1 ? argv[1] : "/proc/self/exe";
+
+    FILE *file = fopen(name, "rb");
+    if (file == NULL)
+    {
+        printf("Can't open %s\n", name);
+        return 1;
+    }
+
+    uint8_t bytes[16];
+    size_t n = fread(bytes, 1, 16, file);
+    for (size_t i = 0; i < n; i++)
+    {
+        printf("%02x ", bytes[i]); // two digits, with a leading 0
+    }
+    printf("\n");
+    fclose(file);
+}
+</script>
+      <p><code>/proc/self/exe</code> is a Linux special for "the program that's running". On a Mac, give it a file name: <code>./peek peek.c</code>. In the terminal, <code>xxd file</code> does the same job.</p>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">You rename <code>holiday.png</code> to <code>holiday.txt</code>. What changes inside the file?</p>
+        <ul class="quiz-options"><li>The signature</li><li>The pixels become text</li><li>It gets smaller</li><li>Nothing</li></ul>
+        <div class="quiz-explain"><p>The name isn't part of the content. The first bytes still say <code>89 50 4e 47</code>, so a good image viewer will open it anyway.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e14">E14 · Hexdump</a>
+        <a class="chip ext" href="https://en.wikipedia.org/wiki/List_of_file_signatures"><span class="src">Wikipedia</span> List of file signatures</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 20 ═════════════════════════════════════════ -->
+    <section class="lesson" id="summary" data-toc-title="Summing up">
+      <h2><span class="num">20</span>Summing up: cheat sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>concept</th><th>in short</th></tr></thead>
+          <tbody>
+            <tr><td>hexadecimal</td><td>0–9, a–f. Two digits = 1 byte. <code>0xff</code> = 255</td></tr>
+            <tr><td>address of n</td><td><code>&amp;n</code>, printed with <code>%p</code></td></tr>
+            <tr><td>declare a pointer</td><td><code>int *p = &amp;n;</code> (8 bytes)</td></tr>
+            <tr><td>go there</td><td><code>*p</code></td></tr>
+            <tr><td>a string</td><td><code>char *s</code>: the address of the first char</td></tr>
+            <tr><td>pointer arithmetic</td><td><code>s[i]</code> is <code>*(s + i)</code>, counted in elements</td></tr>
+            <tr><td>compare strings</td><td><code>strcmp(s, t) == 0</code>, because <code>==</code> compares addresses</td></tr>
+            <tr><td>copy a string</td><td><code>char *t = malloc(strlen(s) + 1);</code> check for NULL, then <code>strcpy(t, s);</code></td></tr>
+            <tr><td>give memory back</td><td><code>free(t);</code> once per malloc</td></tr>
+            <tr><td>no address</td><td><code>NULL</code> (not the char <code>'\0'</code>)</td></tr>
+            <tr><td>find memory bugs</td><td><code>valgrind ./program</code> · <code>-fsanitize=address</code> · on a Mac <code>leaks --atExit -- ./program</code></td></tr>
+            <tr><td>stack · heap</td><td>local variables, automatic · malloc, your job</td></tr>
+            <tr><td>change the caller's variable</td><td><code>swap(&amp;x, &amp;y)</code> and <code>void swap(int *a, int *b)</code></td></tr>
+            <tr><td>open a file</td><td><code>FILE *f = fopen("name", "r");</code> "w" empties, "a" appends. Check for NULL</td></tr>
+            <tr><td>copy bytes</td><td><code>while ((n = fread(buffer, 1, size, src)) != 0)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>This was the hardest week so far, and the most important one for understanding what a computer really does. Next week you'll use pointers to build things: <b>data structures</b> that grow and shrink, such as linked lists, trees and hash tables.</p>
+      <div class="meta-links" style="margin-top:20px">
+        <a class="pill-link solid" href="exercises.html">Go to the Week 4 exercises <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/notes/4/">Official notes <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/sections/4/">Section <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/weeks/4/">All Week 4 shorts <span class="arrow">↗</span></a>
+      </div>
+      <div data-progress-summary data-total="15" class="progress-summary"></div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="../Week3git/index.html"><small>← Back</small>Week 3 notes</a>
+        <a class="next" href="exercises.html"><small>Next →</small>Week 4 exercises</a>
+      </nav>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a> · <a href="https://github.com/MaksymSakundiak/CS50">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

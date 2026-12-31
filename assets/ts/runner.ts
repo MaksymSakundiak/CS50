@@ -17,6 +17,7 @@ import { el } from "./dom.js";
  *   data-run    adds a Run button (compiled & executed by the free Compiler Explorer API)
  *   data-stdin  default input; use \n between values (one line per get_* call)
  *   data-args   adds an "Arguments" box: command-line arguments after ./program, e.g. "David Malan"
+ *   data-flags  extra compiler flags, e.g. "-g -fsanitize=address" to look for memory errors
  *   data-status also shows the exit status after the run, as `echo $?` would
  *   data-hl     lines to highlight, e.g. "3-5,8"
  *   data-badge  short tag in the header, e.g. "won't compile"
@@ -30,11 +31,14 @@ const EOF_MARK = "__CS50NOTES_EOF__";
 /**
  * Runs before the user's code: prints a marker at exit so we can tell whether output ended with "\n",
  * and sets argv[0] to "./program" (the sandbox names every executable output.s).
+ * The last line is for programs checked with AddressSanitizer: when it looks for leaks, main has returned,
+ * so an old copy of a pointer that is still lying around on the stack must not count as "in use".
  */
 const prelude = (program: string) => `#include <stdio.h>
 #include <stdlib.h>
 static void cs50notes__end(void) { printf("${EOF_MARK}"); }
 __attribute__((constructor)) static void cs50notes__init(int argc, char **argv) { atexit(cs50notes__end); if (argc > 0) argv[0] = "./${program}"; }
+const char *__lsan_default_options(void) { return "use_stacks=0:use_registers=0"; }
 `;
 
 /**
@@ -112,11 +116,11 @@ export function splitArgs(line: string): string[] {
   return out;
 }
 
-export function buildRequest(code: string, file: string, stdin: string, args: string[] = []): object {
+export function buildRequest(code: string, file: string, stdin: string, args: string[] = [], flags = ""): object {
   return {
     source: buildSource(code, file),
     options: {
-      userArguments: "-std=c17 -Wall -lm",
+      userArguments: `-std=c17 -Wall -lm ${flags}`.trim(),
       executeParameters: { args, stdin },
       compilerOptions: { executorRequest: true, skipAsm: true },
       filters: { execute: true },
@@ -142,6 +146,30 @@ interface GbResponse {
 const ANSI = /\x1b\[[0-9;]*[A-Za-z]/g;
 const joinLines = (ls?: GbLine[]) => (ls ?? []).map((l) => l.text.replace(ANSI, "")).join("\n");
 
+/**
+ * AddressSanitizer's reports are long. Keep what helps: the kind of error, the lines of your own
+ * program, and the summary. Leave out raw addresses, library internals and the dump of "shadow" memory.
+ */
+export function tidyReport(stderr: string): string {
+  if (!/(Address|Leak)Sanitizer/.test(stderr)) return stderr;
+  return stderr
+    .replace(/Shadow bytes around[\s\S]*$/, "")
+    .split("\n")
+    .filter((l) => !/^=+$/.test(l.trim()) && !/^HINT|^\s*\(longjmp/.test(l) && !(/^\s*#\d/.test(l) && !/\/app\/(?!output\.s)/.test(l)) && !/^\s*#\d.*cs50notes/.test(l))
+    .map((l) => l
+      .replace(/^==\d+==/, "")
+      .replace(/^(\s*)#\d+ 0x[0-9a-f]+ in (\S+) \/app\/([^:]+):(\d+).*$/, "$1in $2, $3 line $4")
+      .replace(/ on (?:unknown )?address 0x[0-9a-f]+(?: \(pc.*| at pc.*)$/, "")
+      .replace(/ at 0x[0-9a-f]+ thread T0$/, "")
+      .replace(/^0x[0-9a-f]+ is located (.*) region.*$/, "that is $1 block")
+      .replace(/ by thread T0 here:/, " here:")
+      .replace(/ on 0x[0-9a-f]+ in thread T0:/, "")
+      .replace(/\/app\/([^:]+):(\d+):\d+/, "$1:$2"))
+    .join("\n")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+}
+
 export function parseResponse(d: GbResponse): RunResult {
   const buildOutput = (joinLines(d.buildResult?.stderr) + "\n" + joinLines(d.buildResult?.stdout))
     .replace(/cs50notes__e[a-z]\(/g, "(")
@@ -164,7 +192,7 @@ export function parseResponse(d: GbResponse): RunResult {
     ok: compiled && Boolean(d.didExecute) && exitCode === 0,
     compiled,
     stdout,
-    stderr: compiled ? stderr.replace(/^Program returned: \d+\s*/m, "") : "",
+    stderr: compiled ? tidyReport(stderr.replace(/^Program returned: \d+\s*/m, "")) : "",
     buildOutput,
     exitCode,
     timedOut,
@@ -173,7 +201,7 @@ export function parseResponse(d: GbResponse): RunResult {
 }
 
 /** Compile & run C code remotely. Throws on network failure. */
-export async function runC(code: string, file: string, stdin: string, args: string[] = [], timeoutMs = 25000): Promise<RunResult> {
+export async function runC(code: string, file: string, stdin: string, args: string[] = [], flags = "", timeoutMs = 25000): Promise<RunResult> {
   let lastError: unknown = null;
   for (const compiler of COMPILERS) {
     const ctrl = new AbortController();
@@ -182,7 +210,7 @@ export async function runC(code: string, file: string, stdin: string, args: stri
       const res = await fetch(API + compiler + "/compile", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(buildRequest(code, file, stdin, args)),
+        body: JSON.stringify(buildRequest(code, file, stdin, args, flags)),
         signal: ctrl.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -235,6 +263,8 @@ function enhance(script: HTMLScriptElement): void {
   const runnable = script.hasAttribute("data-run");
   const hl = parseRanges(script.dataset.hl);
   const program = file.replace(/\.c$/, "");
+  const flags = script.dataset.flags ?? "";
+  const compile = flags ? `clang ${flags} ${file} -o ${program}` : `make ${program}`;
   let code = original;
 
   const card = el("div", { class: "code-card" });
@@ -357,15 +387,15 @@ function enhance(script: HTMLScriptElement): void {
     runBtn.disabled = true;
     runBtn.querySelector("span")!.textContent = "Running…";
     output.hidden = false;
-    output.innerHTML = `<span class="prompt">$ </span>make ${escapeText(program)}\n<span class="meta">compiling on Compiler Explorer…</span><span class="cursor"></span>`;
+    output.innerHTML = `<span class="prompt">$ </span>${escapeText(compile)}\n<span class="meta">compiling on Compiler Explorer…</span><span class="cursor"></span>`;
     try {
       const argLine = argsBox?.value.trim() ?? "";
-      const r = await runC(code, file, stdinBox?.value ?? "", splitArgs(argLine));
-      output.innerHTML = renderResult(r, program, argLine, script.hasAttribute("data-status"));
+      const r = await runC(code, file, stdinBox?.value ?? "", splitArgs(argLine), flags);
+      output.innerHTML = renderResult(r, program, compile, argLine, script.hasAttribute("data-status"));
     } catch {
       output.innerHTML =
         `<span class="err">Couldn't reach Compiler Explorer (are you offline?).</span>\n` +
-        `<span class="meta">Copy the code into cs50.dev and run it there:\n  make ${escapeText(program)}\n  ./${escapeText(program)}</span>`;
+        `<span class="meta">Copy the code into cs50.dev and run it there:\n  ${escapeText(compile)}\n  ./${escapeText(program)}</span>`;
     } finally {
       runBtn.disabled = false;
       runBtn.querySelector("span")!.textContent = "Run";
@@ -375,9 +405,9 @@ function enhance(script: HTMLScriptElement): void {
   script.replaceWith(card);
 }
 
-function renderResult(r: RunResult, program: string, argLine = "", showStatus = false): string {
+function renderResult(r: RunResult, program: string, compile: string, argLine = "", showStatus = false): string {
   const p = escapeText(program);
-  let html = `<span class="prompt">$ </span>make ${p}\n`;
+  let html = `<span class="prompt">$ </span>${escapeText(compile)}\n`;
   const diag = r.buildOutput
     .split("\n")
     .filter((l) => l.trim() && !l.includes("cs50notes-prelude"))
