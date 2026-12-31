@@ -217,4 +217,24 @@ export const checks: Checks = {
     vary: { find: [/\bint\s+a\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/, /\bint\s+b\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/], original: [2, 3, 9, 1, 4, 5, 7, 11] },
     tools: "address",
   },
+  // First of many
+  e13: {
+    cases: [
+      { name: "four times in the array", stdin: "4", expect: "First index: 2" },
+      { name: "the very first", stdin: "1", expect: "First index: 0" },
+      { name: "the very last", stdin: "9", expect: "First index: 7" },
+      { stdin: "7", expect: "First index: 6" },
+      { name: "missing, in between", stdin: "5", expect: "First index: -1" },
+      { name: "missing, too large", stdin: "10", expect: "First index: -1" },
+      {
+        name: "only O(log n) is fast enough",
+        show: "20,000 searches in a million equal numbers",
+        call: "static int a[1000000]; for (int i = 0; i < 1000000; i++) a[i] = 4; long sum = 0; for (int i = 0; i < 20000; i++) sum += first_index(1000000, a, 4); say(\"%li\", sum);",
+        expect: "0",
+        slow: "It takes too long. Does it walk through the equal numbers one by one? That's O(n).",
+      },
+    ],
+    functions: ["int first_index(int length, int array[], int target)"],
+    tools: "address",
+  },
 };
