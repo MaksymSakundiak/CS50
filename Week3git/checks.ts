@@ -35,6 +35,17 @@ const prices = (name: string, values: number[], expect: string): Case => ({
   expect: `Cheapest: ${expect} cents)`,
 });
 
+/** E9: one call of insertion_sort. Every pair in the wrong order costs exactly one shift. */
+function insertion(name: string, numbers: number[]): Case {
+  const shifts = numbers.reduce((sum, a, i) => sum + numbers.slice(i + 1).filter((b) => b < a).length, 0);
+  return {
+    name,
+    show: `insertion_sort(${numbers.length}, {${numbers.join(", ")}})`,
+    call: `int a[] = {${numbers.join(", ")}}; int s = insertion_sort(${numbers.length}, a); for (int i = 0; i < ${numbers.length}; i++) say("%i ", a[i]); say("\\nShifts: %i", s);`,
+    expect: `${[...numbers].sort((a, b) => a - b).join(" ")}\nShifts: ${shifts}`,
+  };
+}
+
 export const checks: Checks = {
   // Bug hunt
   e1: {
@@ -140,6 +151,19 @@ export const checks: Checks = {
       { name: "equal numbers don't need a swap", show: "{3, 3, 1, 2, 2}", values: [3, 3, 1, 2, 2], expect: "1 2 2 3 3\nPasses: 3\nSwaps: 6" },
     ],
     vary: { find: [/\bnumbers\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/], original: [2, 1, 5, 3, 4] },
+    tools: "address",
+  },
+  // In place
+  e9: {
+    cases: [
+      { show: "the output of main", expect: "1 2 3 5 8\nShifts: 6\n1 2 3 4 5\nShifts: 0" },
+      insertion("reversed: the worst case", [5, 4, 3, 2, 1]),
+      insertion("the smallest comes last", [2, 3, 4, 1]),
+      insertion("equal numbers stay where they are", [2, 2, 1, 1]),
+      insertion("negative numbers", [0, -5, 3, -9]),
+      insertion("one number", [7]),
+    ],
+    functions: ["int insertion_sort(int length, int array[])"],
     tools: "address",
   },
 };
