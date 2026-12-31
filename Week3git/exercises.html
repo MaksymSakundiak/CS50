@@ -10,7 +10,7 @@
   <script src="../assets/ts/theme-init.js"></script>
   <script type="module" src="../assets/ts/exercises.js"></script>
 </head>
-<body data-week="3">
+<body data-week="3" data-checks>
 
 <header class="site-header">
   <div class="inner">
@@ -154,6 +154,7 @@ else
     <section class="lesson" id="problems" data-toc-title="Practice problems">
       <h2><span class="num">B</span>Practice problems</h2>
       <p>Fifteen problems about searching, sorting, structs and recursion. Each one lists what it trains and links to similar problems elsewhere.</p>
+      <p>Press <b>Edit</b>, write your program, then <b>Check my program</b>: it's compiled, run with several inputs, and compared with what should come out. You can also write it in VS Code and open the <code>.c</code> file here. Prompts and spaces at the end of a line don't matter, but the rest has to match the example.</p>
       <div class="filters" id="filters"></div>
 
       <!-- E1 -->
@@ -574,7 +575,7 @@ int main(void)
     int length = 4;
 
     // TODO: selection sort, largest first
-    // Call print(length, numbers) after every swap
+    // Call print(length, numbers) after every round
 }
 
 void print(int length, int array[])
