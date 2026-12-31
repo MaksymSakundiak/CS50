@@ -1,8 +1,10 @@
+// What is inside an array that we never initialized? Garbage values: whatever was left in that memory by something that used it before us
+
 #include <stdio.h>
 
 int main(void)
 {
-    int scores[1024];
+    int scores[1024]; // no values assigned!
 
     for (int i = 0; i < 1024; i++)
     {
@@ -10,7 +12,7 @@ int main(void)
     }
 
     /*
-    Garbage values:
+    Garbage values(different ones on every computer, and maybe on every run):
 
     0
     0
@@ -43,5 +45,11 @@ int main(void)
     ...
     ...
     ...
+
+    It starts with ten zeros, but that's just luck: seeing a 0 doesn't mean that it was initialized.
+
+    To fix it, give every element a value before reading it, either in a loop, or straight away:
+
+    int scores[1024] = {0}; // all 1024 elements are 0
     */
 }

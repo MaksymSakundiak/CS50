@@ -19,7 +19,7 @@ int main(void)
     // printf("%i\n", n);
 }
 
-// We do not need to reivent these functions, as for example the documentation for C already has:
+// We do not need to reinvent these functions, as for example C already has the
 // string.h library with some of the useful functions for strings included there
 
-// strlen - one of the most important ones
+// strlen - one of the most important ones, it counts the chars without the \0

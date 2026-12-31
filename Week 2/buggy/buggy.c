@@ -14,10 +14,10 @@ int main(void)
     // }
 }
 
-// Now that we have abstracted away, it may now seem that is more complicated to debug it as opposed to the simpler version
-// Can use debug50
+// Now that we have abstracted away, it may now seem that it is more complicated to debug it as opposed to the simpler version
+// Can use debug50 (and "step into" to walk into print_column)
 
-// Debugger - a piece of software, lets you to pause or slow down the execution of the code to walk thourgh the execution of the code
+// Debugger - a piece of software, lets you pause or slow down the execution of the code to walk through it
 // line by line.
 void print_column(int h)
 {

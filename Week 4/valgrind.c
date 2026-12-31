@@ -1,19 +1,23 @@
-// Another useful program appart from the debugger(degubber was cs50's thing, this is one is more generally acceptable/used) is a
+// Another useful program apart from the debugger(debug50 was cs50's thing, this one is more generally used) is
 // valgrind
 
-// Valgrind - similarly to debugger, helps us to understand the issues that are present with memory leakage as opposed to the syntactic and compile time parts
-// Sample output:
+// Valgrind - similarly to a debugger, helps us to find mistakes while the program is running, as opposed to the syntax errors that the compiler finds.
+// Here it's about memory: memory leaks(malloc without free), and reading or writing memory that isn't ours
 
 #include <stdio.h>
 #include <stdlib.h>
 
 int main(void)
 {
-    // We are using sizeof(int) instead of simply 3 * 4, because on some of the operating systems int can have a bit different value than 4 bytes, so just
-    // to be safe, we get the value of the int. 3 is the # of integers we want to allocate memory to.
+    // We are using sizeof(int) instead of simply 3 * 4, because on some systems an int can have a different size than 4 bytes, so just
+    // to be safe, we ask for the size of an int. 3 is the # of integers we want to allocate memory to.
 
     // So we ask for memory of 12 bytes, for 3 integers
     int *p = malloc(3 * sizeof(int));
+    if (p == NULL)
+    {
+        return 1;
+    }
 
     // And we can modify those "blocks" of memory to hold the data we want instead of garbage values
 
@@ -31,24 +35,39 @@ int main(void)
     */
 
     /*
-    Now if we compile the following, the output is that it successfully compiled, though we now know that we haven't free that memory
+    Now if we forget the free(p) below, the program still compiles and runs without any complaint, though we never gave that memory back.
 
-    Now, valgrind isn't directly built-in on Mac, so we're gonna use something similar to it, AddressSanitizer(ASan)
+    On Linux(and on cs50.dev) valgrind finds it:
 
-    to run it, we have to type the following:
+    valgrind ./valgrind
+
+    Valgrind isn't directly built-in on Mac, so there we use two other programs:
+
+    1. MEMORY LEAKS: leaks
+
+    clang -g valgrind.c -o valg
+    leaks --atExit -- ./valg
+
+    Without free(p) it says(among a lot of other lines):
+
+    1 leak for 32 total leaked bytes.
+    ... main ... valgrind.c:16   <- the line with the malloc, thanks to -g
+
+    (32 and not 12 bytes, because macOS rounds the blocks up)
+    With free(p): 0 leaks for 0 total leaked bytes.
+
+    2. READING OR WRITING MEMORY THAT ISN'T OURS: AddressSanitizer(ASan)
 
     clang -g -fsanitize=address valgrind.c -o valg
+    ./valg
 
-    This will trigger a summary of errors only if there are memory leaks,
-    use the following for full summary:
+    It stops the program at the first mistake, for example p[3] = 4; (heap-buffer-overflow), using p after free(p), or calling free(p) twice.
+    If there is no such mistake, it prints nothing.
 
-    lldb ./_program-name_
+    CAREFUL: on a Mac, ASan does NOT find memory leaks(on Linux it does), so no output doesn't mean no leaks.
+    And leaks doesn't work with a program compiled with -fsanitize=address, so compile it again without it.
 
-    e.g.
-    clang -g -fsanitizer=address valgrind.c -o valg
-    lldb ./valg
-
-
+    lldb ./valg is something else: a debugger, for walking through the program line by line. It doesn't look for leaks.
     */
 
     free(p);

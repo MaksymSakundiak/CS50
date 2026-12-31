@@ -3,13 +3,14 @@
 
 // Algorithms
 
-// Big O notation: used to descrbe the time complexity(how long/how many steps) are needed to execute a certain algorithm. [e.g. binary search is in O(logn) and linear search is in O(n)]. least upper bound LUB.
+// Big O notation: used to describe the time complexity(how many steps are needed to execute a certain algorithm), usually for the worst case. [e.g. binary search is in O(logn) and linear search is in O(n)]. It is an upper bound, and we always look for the lowest one we can show(binary search is in O(n) too, but O(logn) says more).
 
-// Omega (Ω) notation: used to classify algorithms based on the best case scenario for the algorthm. [e.g. binary and linear search are both Ω(1)]. greatest lower bound GLB.
+// Omega (Ω) notation: used to classify algorithms based on the best case scenario for the algorithm. [e.g. binary and linear search are both Ω(1)]. It is a lower bound, and we look for the highest one.
 
-// Big Theta (𝚯) notation: used to  classify algorithms whose running time happens to have Big O and Omega classes to be the same.
+// Big Theta (𝚯) notation: used to classify algorithms whose Big O and Omega happen to be the same. [e.g. selection sort is in O(n^2) and Ω(n^2), so it is in 𝚯(n^2)].
 
-// All of these are a matter of the asymptotic notation and asymptotic simply refer to the behaviour of the # of steps that are approaching a certain number as the input grows but not necessarily crossing that "asymptote", that upper bound.
+// All of these are asymptotic notations, and asymptotic simply refers to how the # of steps grows as the input gets very large. That's why constant factors and lower order terms don't matter:
+// n^2/2 - n/2 steps are in O(n^2), since for a large n the n^2 decides how fast it grows.
 
 int main(void)
 {
@@ -22,7 +23,7 @@ int main(void)
 
         if (numbers[i] == n)
         {
-            printf("found at index, %i", i);
+            printf("Found at index %i\n", i);
             return 0; // exit status
         }
 
@@ -35,16 +36,16 @@ int main(void)
         //     printf("The number is at the index %i\n", i);
         // }
     }
-    printf("Not found");
+    printf("Not found\n");
     return 1;
 
     // Same thing can be done for strings as well, but we cannot use == to compare strings.
     // Instead use strcmp from string.h to compare them.
-    // Have to compare each individual character in a string instead, which strcmp does.
+    // Have to compare each individual character in a string instead, which strcmp does (== would only compare the addresses, see Week 4/cmpstr.c).
 
     // strcmp(arg1, arg2)
     // -> 0 if they are equal
-    // -> + or - num otherwise
+    // -> + or - num otherwise (which of the two comes first in ASCII order)
 
     // so check: if (strcmp(strings[i], mystr) == 0) {} // equal case
     // else: else case.

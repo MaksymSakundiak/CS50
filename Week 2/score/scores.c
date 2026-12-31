@@ -9,18 +9,18 @@ int main(void)
 
     // printf("average: %i\n", (score1 + score2 + score3) / 3)
     // output: 59
-    // this program will return 59, but we would like to see the full grade, such as 59.3333... instead, so we have a couple of ways to fix it
+    // this program will print 59, but we would like to see the full average, such as 59.3333... instead, so we have a couple of ways to fix it
     /*
-    1. convert every score into a float
+    1. convert a score into a float (one is enough)
     2. write 3 as 3.0 (it will now force/promote the result to floating points)
-    3. Cast 3 to be a float, write (float) 3 instead of simlpy 3, which would've been interpreted as an integer.
+    3. Cast 3 to be a float, write (float) 3 instead of simply 3, which would've been interpreted as an integer.
     output: average: 59.333332
     */
 
     /*
-    There's a better way of storing this kind of data rather than creating a tons of variables
+    There's a better way of storing this kind of data rather than creating tons of variables
 
-    ARRAYS - is a chunk of contiguous memory, back to back. Where if you want to store 3 things you ask computer for the chunk of memory with 3 things
+    ARRAY - is a chunk of contiguous memory, back to back. If you want to store 3 things you ask the computer for a chunk of memory with room for 3 things,
     for 30 ask for 30...
 
     // SYNTAX:

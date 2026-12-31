@@ -104,7 +104,7 @@ clang: error: linker command failed with exit code 1</pre>
 
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 2/hey/hello2.c</span></div>
-        <p><code>make</code> is automated to do the same as <code>clang -o hello2 hello2.c -lcs50</code>. Two details to tighten: clang needs the file name <b>with</b> <code>.c</code>, and the error without <code>-lcs50</code> is an <i>undefined reference</i> from the linker. An <i>undeclared</i> function is a different error, the one you get when the <code>#include</code> is missing. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/hey/hello2.c">Open file ↗</a></p>
+        <p><code>make</code> is automated to do the same as <code>clang -o hello2 hello2.c -lcs50</code>. Two details I had wrong at first: clang needs the file name <b>with</b> <code>.c</code>, and the error without <code>-lcs50</code> is an <i>undefined reference</i> from the linker. An <i>undeclared</i> function is a different error, the one you get when the <code>#include</code> is missing. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/hey/hello2.c">Open file ↗</a></p>
       </div>
 
       <div class="quiz" data-answer="3">
@@ -374,7 +374,7 @@ int main(void)
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 2/score/scoresArr.c</span></div>
-        <p>The same steps: three lines by hand, then a loop, then a constant. One slip in the second loop: it fills <code>scores[i]</code> again instead of the new array <code>scoresalt[i]</code>, so <code>scoresalt</code> only ever holds garbage. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/score/scoresArr.c">Open file ↗</a></p>
+        <p>The same steps: three lines by hand, then a loop, then a constant. In my first version the second loop filled <code>scores[i]</code> again instead of the new array <code>scoresalt[i]</code>, so <code>scoresalt</code> only ever held garbage. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/score/scoresArr.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="0">
         <p class="quiz-q">Which loop visits every element of <code>int a[N]</code> exactly once?</p>
@@ -783,7 +783,7 @@ int main(int argc, string argv[])
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 2/mainfunc/main.c</span></div>
-        <p><code>main</code> is the special function that runs first, and <code>(void)</code> just means it takes no command-line arguments. The runs I pasted (<code>Hello, Max</code> and <code>Hello, (null)</code>) come from a version that printed <code>argv[1]</code>. The saved code prints <code>argv[0]</code>, so today it says <code>Hello, ./main</code>. The <code>(null)</code> appears when there is no <code>argv[1]</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/mainfunc/main.c">Open file ↗</a></p>
+        <p><code>main</code> is the special function that runs first, and <code>(void)</code> just means it takes no command-line arguments. My program greets <code>argv[1]</code>: <code>./main Max</code> prints <code>Hello, Max</code>, and <code>./main</code> alone prints <code>Hello, (null)</code>, because there is no <code>argv[1]</code>. (<code>argv[0]</code> would be <code>./main</code>, the name of the program.) <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/mainfunc/main.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="2">
         <p class="quiz-q">You run <code>./copy a.txt b.txt</code>. What are <code>argc</code> and <code>argv[2]</code>?</p>
@@ -820,7 +820,7 @@ int main(int argc, string argv[])
       <p>You've seen these numbers already: <code>Error 1</code> from <code>make</code> is an exit status, and <code>check50</code> relies on them. Scripts use them to decide whether to go on.</p>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 2/status/status.c</span></div>
-        <p><code>echo $?</code> tells you what the return value was. In my terminal output there's a <code>%</code> glued to <code>Missing command-line argument%</code>. That's the Mac's shell (zsh) showing that the message didn't end with <code>\n</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/status/status.c">Open file ↗</a></p>
+        <p><code>echo $?</code> tells you what the return value was. In my first terminal output there was a <code>%</code> glued to <code>Missing command-line argument%</code>. That was the Mac's shell (zsh) showing that the message didn't end with <code>\n</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%202/status/status.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="0">
         <p class="quiz-q">A program ends and <code>echo $?</code> prints <code>0</code>. What does that tell you?</p>

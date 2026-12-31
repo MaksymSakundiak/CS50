@@ -9,6 +9,8 @@ typedef enum
     TYPE_STRING
 } Datatype;
 
+// void * - an address of "anything". We can pass an address of any type, but C then doesn't know how many bytes to read there
+// and what they mean, so we also pass the type and cast the address back before we use it (see cmpstr.c)
 void compare(void *i, void *j, Datatype ith, Datatype jth);
 
 int main(void)
@@ -22,7 +24,8 @@ int main(void)
     compare(&i, &j, TYPE_INT, TYPE_INT);
     compare(s, t, TYPE_STRING, TYPE_STRING);
 
-    // It doesn't work for strings:
+    // It works for strings too, because compare uses strcmp for them.
+    // s == t would only compare the 2 addresses, so the same word typed in twice would still be "Different".
 }
 
 void compare(void *i, void *j, Datatype ith, Datatype jth)
@@ -34,7 +37,7 @@ void compare(void *i, void *j, Datatype ith, Datatype jth)
     }
     else if (ith == TYPE_INT)
     {
-        same = *(int *)i == *(int *)j;
+        same = *(int *)i == *(int *)j; // (int *)i - treat i as an address of an int, * - go there
     }
     else if (ith == TYPE_FLOAT)
     {

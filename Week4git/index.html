@@ -80,7 +80,7 @@
       <p>In the simplest case one <b>bit</b> per pixel is enough: 0 is black, 1 is white. For colour you need more, usually 24 bits, which is 3 bytes: one each for red, green and blue.</p>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/PicturesAndPixels.md</span></div>
-        <p>"The larger the resolution, the less noticeable the pixels become." I wrote that a pixel is "0s and 1s". More precisely, a pixel is one <b>dot</b>, and it's <b>stored</b> as one or more bits. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/PicturesAndPixels.md">Open file ↗</a></p>
+        <p>"The larger the resolution, the less noticeable the individual pixels become." I first wrote that a pixel <i>is</i> "0s and 1s". More precisely, a pixel is one <b>dot</b>, and it's <b>stored</b> as one or more bits. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/PicturesAndPixels.md">Open file ↗</a></p>
       </div>
       <div class="callout world">
         <div class="callout-title">"Zoom and enhance"</div>
@@ -145,7 +145,7 @@ int main(void)
 </script>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/PicturesAndPixels.md</span></div>
-        <p>I counted from 0 to 256 by hand, with the columns 16 and 1. One slip: in the memory grids I wrote <code>… d f e</code>. The order is <code>d</code> (13), <code>e</code> (14), <code>f</code> (15). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/PicturesAndPixels.md">Open file ↗</a></p>
+        <p>I counted from 0 to 256 by hand, with the columns 16 and 1. In my first version, the memory grids said <code>… d f e</code>. The right order is <code>d</code> (13), <code>e</code> (14), <code>f</code> (15). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/PicturesAndPixels.md">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="2">
         <p class="quiz-q">What is <code>0x2a</code> in decimal?</p>
@@ -229,7 +229,7 @@ int main(void)
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/pointers.c</span></div>
-        <p>In a drawing you don't need the address at all: an <b>arrow</b> from p to n says the same thing. One sentence in my file needs fixing: <code>p</code> doesn't store "a value of an integer". It stores the <b>address</b> of an integer. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/pointers.c">Open file ↗</a></p>
+        <p>In a drawing you don't need the address at all: an <b>arrow</b> from p to n says the same thing. I first wrote that <code>p</code> stores "a value of an integer". It doesn't: it stores the <b>address</b> of an integer. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/pointers.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="0">
         <p class="quiz-q">After <code>int a = 1; int b = 2; int *p = &amp;a; p = &amp;b; *p = 9;</code>, what are <code>a</code> and <code>b</code>?</p>
@@ -411,7 +411,7 @@ bool same(void *a, void *b, datatype type)
       <p>An <code>enum</code> is a list of named constants (0, 1, …), which reads better than bare numbers. C's own sorting function <code>qsort</code>, from last week, works with <code>void *</code> for the same reason: it can sort anything.</p>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/compare.c, cmpstr.c</span></div>
-        <p>The comment "It doesn't work for strings" in <code>compare.c</code> is out of date: with <code>strcmp</code> it does. And in <code>cmpstr.c</code>, a line with only <code>*i;</code> gives a <b>warning</b>, not an error. It becomes an error as soon as you use the value, as in <code>int m = *i;</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/compare.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/cmpstr.c">cmpstr.c ↗</a></p>
+        <p>My <code>compare</code> takes any two addresses (<code>void *</code>) and their type, and it uses <code>strcmp</code> for strings. Without the type it wouldn't work: if <code>i</code> is a <code>void *</code>, C can't know what to read there, so <code>int m = *i;</code> is an error. You have to cast first: <code>*(int *)i</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/compare.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/cmpstr.c">cmpstr.c ↗</a></p>
       </div>
       <div class="quiz" data-answer="3">
         <p class="quiz-q">When is <code>s == t</code> true for two <code>char *</code>?</p>
@@ -464,7 +464,7 @@ int main(void)
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/copy.c, malloc.c</span></div>
-        <p>My output with the first version was <code>MAx</code> twice, although I'd only changed <code>t</code>. At the end of <code>malloc.c</code> I wrote "Add visuals to illustrate how memory works". Here they are! Still missing in that file: <code>free(t);</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/copy.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/malloc.c">malloc.c ↗</a></p>
+        <p>My output with the first version was <code>MAx</code> twice, although I'd only changed <code>t</code>. At the end of <code>malloc.c</code> I'd left myself a note: "Add visuals to illustrate how memory works". Here they are! I'd also forgotten the <code>free(t);</code>. That's easy to miss, because the program works without it. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/copy.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/malloc.c">malloc.c ↗</a></p>
       </div>
       <div class="quiz" data-answer="1">
         <p class="quiz-q">You copy <code>"cat"</code> with <code>malloc(3)</code> and <code>strcpy</code>. What happens?</p>
@@ -594,7 +594,7 @@ int main(void)
       <p><code>-g</code> adds line numbers to the program, so the report can point at your code. With programs that use <code>cs50.h</code>, add <code>-lcs50</code> at the end.</p>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/valgrind.c</span></div>
-        <p>There's no Valgrind for my Mac, so I used AddressSanitizer. Testing it for this page showed a trap: when I leave out <code>free(p)</code>, my Mac prints <b>nothing at all</b>, because its AddressSanitizer doesn't look for leaks. The command <code>leaks</code> does find it: <code>1 leak for 32 total leaked bytes</code>. (32 rather than 12, because macOS rounds blocks up.) Two more corrections: it's <code>-fsanitize</code>, not <code>-fsanitizer</code>, and <code>lldb</code> is a debugger. It doesn't list leaks. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/valgrind.c">Open file ↗</a></p>
+        <p>There's no Valgrind for my Mac, so I used AddressSanitizer. Testing it for this page showed a trap: when I leave out <code>free(p)</code>, my Mac prints <b>nothing at all</b>, because its AddressSanitizer doesn't look for leaks. The command <code>leaks</code> does find it: <code>1 leak for 32 total leaked bytes</code>. (32 rather than 12, because macOS rounds blocks up.) It only works if the program was compiled <b>without</b> <code>-fsanitize=address</code>. I'd also tried <code>lldb</code>, but that's a debugger. It doesn't list leaks. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/valgrind.c">Open file ↗</a></p>
       </div>
       <h3>Six classics</h3>
       <div data-widget="bugs"></div>
@@ -662,7 +662,7 @@ int main(void)
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/garbage.c, gar2.c</span></div>
-        <p>My garbage began with ten zeros and then <code>1798232768</code>. <b>Seeing a 0 doesn't mean it's initialized.</b> In <code>gar2.c</code> I asked whether a new pointer points "to nothing, or to garbage values?" To garbage: "nothing" would be <code>NULL</code>, and you'd have to write that yourself. The file also needs a <code>free(x);</code> at the end. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/garbage.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/gar2.c">gar2.c ↗</a></p>
+        <p>My garbage began with ten zeros and then <code>1798232768</code>. <b>Seeing a 0 doesn't mean it's initialized.</b> In <code>gar2.c</code> I'd asked myself whether a new pointer points "to nothing, or to garbage values?" To garbage: "nothing" would be <code>NULL</code>, and you'd have to write that yourself. And since <code>x</code> and <code>y</code> point to the same block there, it needs exactly <b>one</b> <code>free</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/garbage.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/gar2.c">gar2.c ↗</a></p>
       </div>
       <div class="quiz" data-answer="1">
         <p class="quiz-q">Which line can crash?</p>
@@ -725,7 +725,7 @@ int main(void)
       <p>In the picture, small addresses are at the top. So the heap grows "down" to larger addresses, and the stack grows "up": every deeper call of <code>f</code> prints a <b>smaller</b> address.</p>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/swap.c</span></div>
-        <p>The end of my file said "TODO for website: refine this description, + picture". Done, with two corrections. The machine code is placed in memory when you <b>run</b> the program, not when you compile it. And a finished function doesn't hand its printed text back to <code>main</code>: <code>printf</code> sends it to the terminal right away. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/swap.c">Open file ↗</a></p>
+        <p>My file had a "TODO for website: refine this description, + picture". Done, with two corrections. The machine code is placed in memory when you <b>run</b> the program, not when you compile it. And a finished function doesn't hand its printed text back to <code>main</code>: <code>printf</code> sends it to the terminal right away. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/swap.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="2">
         <p class="quiz-q">A function creates <code>int a[3];</code> and returns its address. Why is that a bug?</p>
@@ -880,7 +880,7 @@ int main(void)
       <p>The real problem: you don't know in advance how much the user will type. <code>get_string</code> reads <b>one character at a time</b>, and for each one it asks for a slightly larger block. The function for that is <code>realloc</code>: it takes an old block and a new size, copies the content if it has to move, and returns the new address.</p>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/get.c</span></div>
-        <p>My program uses <code>char *s;</code> without any memory. Clang warns about it, and on my Mac it crashes with a <b>bus error</b> as soon as I enter a word. On another computer the same program doesn't crash. It prints <code>s: (null)</code> and carries on as if nothing had happened. That's what makes this kind of bug so nasty: what you see depends on the garbage in <code>s</code>. I also wrote that <code>get_string</code> asks for memory with every new character, and <a href="https://github.com/cs50/libcs50/blob/main/src/cs50.c">its source code</a> confirms it. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/get.c">Open file ↗</a></p>
+        <p>My first version used <code>char *s;</code> without any memory. Clang warned about it, and on my Mac it crashed with a <b>bus error</b> as soon as I entered a word. On another computer the same program doesn't crash. It prints <code>s: (null)</code> and carries on as if nothing had happened. That's what makes this kind of bug so nasty: what you see depends on the garbage in <code>s</code>. Now the file uses <code>char s[50];</code> and <code>%49s</code>. I also wrote that <code>get_string</code> asks for memory with every new character, and <a href="https://github.com/cs50/libcs50/blob/main/src/cs50.c">its source code</a> confirms it. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/get.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="1">
         <p class="quiz-q">Somebody writes <code>scanf("%i", n);</code> and forgets the <code>&amp;</code>. What does <code>scanf</code> do?</p>
@@ -953,7 +953,7 @@ int main(void)
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/fio.c, phonebook.c</span></div>
-        <p>I wrote that <code>fopen</code> opens a file "whether or not it exists yet". That's true for <code>"w"</code> and <code>"a"</code>, which create it. <code>"r"</code> returns <code>NULL</code>. And <code>fscanf</code> doesn't "scan to" a file, it reads <b>from</b> it. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/fio.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/phonebook.c">phonebook.c ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/phonebook.csv">phonebook.csv ↗</a></p>
+        <p>I first wrote that <code>fopen</code> opens a file "whether or not it exists yet". That's true for <code>"w"</code> and <code>"a"</code>, which create it. <code>"r"</code> returns <code>NULL</code>. And <code>fscanf</code> doesn't "scan to" a file, it reads <b>from</b> it. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/fio.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/phonebook.c">phonebook.c ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/phonebook.csv">phonebook.csv ↗</a></p>
       </div>
       <div class="quiz" data-answer="2">
         <p class="quiz-q">You open your phone book with 200 entries using <code>"w"</code>, and the program ends without writing anything. What's in the file?</p>
@@ -1042,7 +1042,7 @@ void make_example_file(void)
       </ul>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 4/cp.c, buffer.c</span></div>
-        <p>My <code>cp.c</code> copies one byte at a time. That's correct, but how slow is it? I had it measured on my Mac with a file of 100 MB: <b>4.9 seconds</b> with a buffer of 1 byte, <b>0.09 seconds</b> with 4,096 bytes. That's more than 50 times as fast. Also, without the checks, <code>./cp</code> with no file names (or a wrong one) ends in a <b>segmentation fault</b>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/cp.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/buffer.c">buffer.c ↗</a></p>
+        <p>My <code>cp.c</code> copies one byte at a time. That's correct, but how slow is it? I had it measured on my Mac with a file of 100 MB: <b>4.9 seconds</b> with a buffer of 1 byte, <b>0.09 seconds</b> with 4,096 bytes. That's more than 50 times as fast. My first version also had no checks, so <code>./cp</code> with no file names (or a wrong one) ended in a <b>segmentation fault</b>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/cp.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%204/buffer.c">buffer.c ↗</a></p>
       </div>
       <div class="quiz" data-answer="1">
         <p class="quiz-q">Why <code>fwrite(buffer, 1, <b>n</b>, dest)</code> and not <code>fwrite(buffer, 1, <b>sizeof(buffer)</b>, dest)</code>?</p>

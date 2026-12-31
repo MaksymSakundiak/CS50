@@ -12,8 +12,10 @@ int main(void)
        -> ./rec
        -> zsh: segmentation fault  ./rec
 
-       Which involves an issue with memory managment, since everytime we call draw recursive our stack grows larger and larger.
-       Will be talked about later/
+       Which involves an issue with memory management, since every time we call draw recursively our stack grows larger and larger,
+       until there is no room left for it: a stack overflow (see Week 4/swapP.c). On my Mac that happens after about 260,000 calls.
+
+       draw(4) works fine.
     */
     draw(1000000);
 }
@@ -28,13 +30,13 @@ So when we want to draw say draw(4):
 ###
 ####
 
-It is the same as drawing 3 bricks and...
+It is the same as drawing a pyramid of height 3...
 
 #
 ##
 ###
 
-We also need to print the last column to truly represent the result of draw(4), so draw(4) = draw(3) + print the last column.
+And then we also need to print the last row to truly represent the result of draw(4), so draw(4) = draw(3) + print the last row.
 
 */
 
@@ -42,7 +44,7 @@ void draw(int n)
 {
     if (n <= 0) // Handle negatives just in case
     {
-        return; // base case, do nothing, just return, get out of the loop
+        return; // base case, do nothing, just return, get out of the function
                 // Otherwise we would enter the infinite recursion.
     }
     else
@@ -57,7 +59,7 @@ void draw(int n)
 }
 
 /*
-Output:
+Output of draw(4):
 #
 ##
 ###

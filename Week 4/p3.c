@@ -11,4 +11,4 @@ int main(void)
 
 // Or equivalently:
 
-// char *s = "Hi!";
+// char *s = "Hello!";

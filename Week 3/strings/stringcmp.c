@@ -11,14 +11,18 @@ int main(void)
         "+1-246-846-2467",
     };
 
-    // This is a poor desing choice.
-    // We assumed that the indexies of the names and numbers arrays match in the nature of the belonging, they are related by the index
-    // But now we are responsible for making sure that both array are actually in the correct order and of the same size constantly.
+    // This is a poor design choice.
+    // We assumed that the indices of the names and numbers arrays match, a name and its number are only related by the index
+    // But now we are responsible for making sure that both arrays are actually in the correct order and of the same size constantly.
 
-    // So we introduce DATA STRUCTURES
+    // So we introduce DATA STRUCTURES (see DataStructures/datas.c)
+
+    // Not strlen(names): strlen counts the chars of ONE string, but names is an array of strings
+    // total # of bytes / # of bytes per element = # of elements
+    int length = sizeof(names) / sizeof(names[0]);
 
     string name = get_string("What is the name? ");
-    for (int i = 0; i < strlen(names); i++)
+    for (int i = 0; i < length; i++)
     {
         if (strcmp(names[i], name) == 0)
         {

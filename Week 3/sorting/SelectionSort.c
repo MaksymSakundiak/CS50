@@ -1,26 +1,26 @@
 // Algorithm:
 
 /*
-Walk down the array everytime checking for the smallest numeber and storing it inside your min value variable and updating it everytime you see a smaller value
-Now that you walked down the entire array, you update the first [0] el of the array with your var value for the smallest number, and swap the number that is in the first place with that value and
-put the value that is in the first place on the place where the other one was previously indexed at.
-You repeat the process until you've replaced all elements of the list
+Walk down the array checking for the smallest number, store its index in a variable and update it every time you see a smaller value
+Now that you walked down the entire array, you swap the smallest number with the one that is in the first place [0]: the smallest goes to the first place,
+and the number that was there goes to the place where the smallest one was.
+Then you repeat the process for the rest of the array(starting at [1], then [2], ...) until all the elements are in place
 
 The algorithm should take (in the worst case) (n - 1) steps of checking initially, where n represents the size of the array(length)
 On the second step the size is now 1 smaller, so (n - 2) steps...
 
 (n - 1) + (n - 2) + (n - 3) +...+ 1 = n(n - 1)/2 = n^2/2 - n/2
 
-Which lands in the O(n^2) as we don't care about the lower order terms(n/2 and 1/2).
+Which lands in the O(n^2) as we don't care about the lower order terms(n/2) and constant factors(1/2).
 
-Though here we don't have any checking at any step whether the algorithm has terminated, so we proceed anyway with the algorithm, which places it in the Ω(n^2) and thus in
+Though here we don't have any checking at any step whether the array is already sorted, so we proceed anyway with the algorithm, which places it in the Ω(n^2) and thus in
 𝚯(n^2), which is not a very good running time.
 
 Pseudo code:
 
 For i from 0 to n - 1:
-    Find the smallest number between numbers[i] - numbers[n - 1]
-    Swap the smallest numeber with numbers[i]
+    Find the smallest number between numbers[i] and numbers[n - 1]
+    Swap the smallest number with numbers[i]
 
 */
 

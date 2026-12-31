@@ -8,7 +8,7 @@ int main(void)
     char *s = get_string("s: ");
 
     // Trying to copy s into t
-    // But t is actually a COPY OF AN ADDRESS of s, not the value of s
+    // But t is actually a COPY OF THE ADDRESS stored in s, not a copy of the characters
     char *t = s;
 
     // So thus we have both s and t pointing to the first char of s.
@@ -23,7 +23,7 @@ int main(void)
     MAx
     MAx
 
-    We did not touch s, but still the first element of is also capitalized
+    We did not touch s, but still the first element of s is also capitalized
     */
 
     /*
@@ -33,5 +33,7 @@ int main(void)
     free - opposite, when we are done with using that memory, we can hand it back to the computer and say to use it for something else
 
     ...
+
+    (see malloc.c)
     */
 }

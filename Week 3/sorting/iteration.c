@@ -9,7 +9,7 @@ int main(void)
     draw(4);
 }
 
-// A funciton that draws a piramid of height 4
+// A function that draws a pyramid of height n, e.g. 4
 // draw(4) => #
 //            ##
 //            ###

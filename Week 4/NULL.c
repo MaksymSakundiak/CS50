@@ -4,13 +4,13 @@
 #include <stdlib.h>
 #include <ctype.h>
 
-// NULL - is a special memory address(0x0) where nothing is supposed to be stored, it is conventially decided to be 0x0 and it is
-// used to signal that something went wrong, so we have to be careful with that
+// NULL - is a special memory address(0x0) where nothing is supposed to be stored, it is conventionally decided to be 0x0 and it is
+// used to signal that something went wrong, so we have to be careful with that: going to that address(*p, p[0]) crashes the program
 
-// Not to confuse with NUL - \0;
+// Not to be confused with NUL - \0, the char at the end of every string
 
 // In previous programs we did not add as many error checks as we should
-// e.g. in get_string's documentation, it says that it will return NULL if something goes wrong, such as an input is way too large for
+// e.g. in get_string's documentation, it says that it will return NULL if something goes wrong, such as an input that is way too large for
 // a computer to allocate enough memory for it, so get_string simply returns NULL
 
 // So we need to introduce checking for that
@@ -33,7 +33,8 @@ int main(void)
 
     strcpy(t, s);
 
-    // Similarly here, we want to handle an "empty string", simple enter from the user
+    // Similarly here, we want to handle an "empty string", a simple enter from the user
+    // (t[0] would be the \0 then, and toupper leaves it alone, so nothing bad would happen, but it is a good habit to check)
 
     if (strlen(t) > 0)
     {
@@ -43,12 +44,12 @@ int main(void)
     printf("%s\n", s);
     printf("%s\n", t);
 
-    // Now we need to make sure to "give back"/"free" the memory address taken up by t to the computer, if we don't do that
-    // The computer will still be thinking that it's using all of it's memory even if it's still not actively in use, and the computer
+    // Now we need to make sure to "give back"/"free" the memory that t points to to the computer, if we don't do that
+    // The computer will still be thinking that this memory is in use even if we don't need it anymore, and the computer
     // will become slower and slower and slower, if we don't return that memory back using free:
 
     // *
-    free(t); // frees the block that t points to, not the variable
+    free(t); // frees the block that t points to, not the variable. After this we can't use t[0] or free(t) again
     // *
 
     /*

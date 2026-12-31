@@ -237,7 +237,7 @@ int main(void)
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 3/TimeComplexity/BigOandOmega.c</span></div>
-        <p>These notations are <b>asymptotic</b>: they describe how the number of steps behaves as the input grows. I called O the <i>least</i> upper bound. Strictly speaking, any upper bound counts, so it's also true that binary search is in O(n). But you always want the <b>tightest</b> one you can show, and that's O(log n). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/TimeComplexity/BigOandOmega.c">Open file ↗</a></p>
+        <p>These notations are <b>asymptotic</b>: they describe how the number of steps behaves as the input grows. I first called O the <i>least</i> upper bound. Strictly speaking, any upper bound counts, so it's also true that binary search is in O(n). But you always want the <b>tightest</b> one you can show, and that's O(log n). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/TimeComplexity/BigOandOmega.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="1">
         <p class="quiz-q">An algorithm takes <code>3n² + 100n + 5000</code> steps. What is its order?</p>
@@ -290,7 +290,7 @@ int main(void)
       <p>So "equal" is <code>== 0</code>. Writing <code>if (strcmp(a, b))</code> means the opposite: "if they're <b>different</b>". And why doesn't <code>==</code> work? It compares <i>where</i> the two strings are in memory, not what they say. Week 4 explains the details.</p>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 3/strings/stringcmp.c</span></div>
-        <p>My loop runs while <code>i &lt; strlen(names)</code>, and clang warns about it. <code>strlen</code> counts the chars of <b>one string</b>, but <code>names</code> is an <b>array</b> of strings. The result is meaningless, so a name that isn't in the list can send the loop past the end of the array. The number of elements is <code>sizeof(names) / sizeof(names[0])</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/strings/stringcmp.c">Open file ↗</a></p>
+        <p>My first loop ran while <code>i &lt; strlen(names)</code>, and clang warned about it. <code>strlen</code> counts the chars of <b>one string</b>, but <code>names</code> is an <b>array</b> of strings. The result was meaningless, so a name that isn't in the list could send the loop past the end of the array. The number of elements is <code>sizeof(names) / sizeof(names[0])</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/strings/stringcmp.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="3">
         <p class="quiz-q">What does <code>strcmp("apple", "banana")</code> return?</p>
@@ -709,7 +709,7 @@ int *insert(int first, int sorted[], int lenS)
 </script>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 3/sorting/InsertionSort.c</span></div>
-        <p>It sorts correctly, but I found something surprising by counting its steps. Inserting into k sorted numbers <b>always</b> takes k + 1 steps: <code>insert</code> walks past the smaller numbers from the front, and then the loop shifts all the larger ones. For 200 numbers that's 20,100 steps, whether they're sorted, reversed or mixed. So my version is <b>Θ(n²)</b>, while the one above starts at the <b>back</b>, where a sorted array lets it stop immediately. One small correction: the comment says 36 / 4 = 9, but the array has ten numbers, so it's 40 / 4 = 10. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/InsertionSort.c">Open file ↗</a></p>
+        <p>It sorts correctly, but I found something surprising by counting its steps. Inserting into k sorted numbers <b>always</b> takes k + 1 steps: <code>insert</code> walks past the smaller numbers from the front, and then the loop shifts all the larger ones. For 200 numbers that's 20,100 steps, whether they're sorted, reversed or mixed. So my version is <b>Θ(n²)</b>, while the one above starts at the <b>back</b>, where a sorted array lets it stop immediately. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/InsertionSort.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="3">
         <p class="quiz-q">A list of a million names is sorted, except that two neighbours are the wrong way round. Which algorithm is the best choice?</p>
@@ -930,7 +930,7 @@ void print(int numbers[], int length)
       </div>
       <div class="callout mine">
         <div class="callout-title">From my notes <span class="file">Week 3/sorting/mergesort.c</span></div>
-        <p>For 8 numbers there are 3 levels of splitting: 2 groups of 4, then 4 groups of 2, then 8 singletons. Each level takes n steps to merge. I wrote down O(n) as <i>stack</i> space. More precisely, the O(n) is the <b>second array</b>. The stack itself never holds more than about log n calls at a time. I also wrote that nothing can speed up the best case. There is one trick: skip the merge if the two halves are already in order. Timsort does exactly that (<a href="#timsort">§15</a>). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/mergesort.c">Open file ↗</a></p>
+        <p>For 8 numbers there are 3 levels of splitting: 2 groups of 4, then 4 groups of 2, then 8 singletons. Each level takes n steps to merge. I first wrote down O(n) as <i>stack</i> space. More precisely, the O(n) is the <b>second array</b>. The stack itself never holds more than about log n calls at a time. I also thought that nothing could speed up the best case. There is one trick: skip the merge if the two halves are already in order. Timsort does exactly that (<a href="#timsort">§15</a>). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%203/sorting/mergesort.c">Open file ↗</a></p>
       </div>
       <div class="quiz" data-answer="1">
         <p class="quiz-q">You merge <code>[1 3 4 5]</code> and <code>[0 2 5 7]</code>. Which numbers are compared <b>third</b>?</p>

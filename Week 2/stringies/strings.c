@@ -25,10 +25,10 @@ int main(void)
     /*
     HI!
     HI!
-    727333
+    72 73 33
     */
 
-    // But what if we want to look after the 3rd element of this string, it should not exist, but we get:
+    // But what if we want to look past the 3rd char of this string, it should not exist, but we get:
     printf("%i %i %i %i\n", s[0], s[1], s[2], s[3]);
     // 72 73 33 0
 
@@ -60,7 +60,7 @@ int main(void)
     printf("%s\n", greet[0]);
     printf("%s\n", greet[1]);
 
-    // Alternaively, we can print them out as characters:
+    // Alternatively, we can print them out as characters:
 
     printf("%c%c\n", greet[0][0], greet[0][1]);
     printf("%c%c%c\n", greet[1][0], greet[1][1], greet[1][2]);

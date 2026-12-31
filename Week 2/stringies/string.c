@@ -7,8 +7,8 @@ int main(void)
     string s = get_string("Input: ");
     printf("Output: ");
 
-    // This is a bad design choice because everytime the loop runs, we'd have to run strlen(s) again and and again and again
-    // to compute the same value muultiple times, which is inefficient.
+    // This is a bad design choice because every time the loop runs, we'd have to run strlen(s) again and again and again
+    // to compute the same value multiple times, which is inefficient.
 
     // for (int i = 0; i < strlen(s); i++)
 

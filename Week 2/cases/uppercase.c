@@ -8,8 +8,8 @@ void upperc2(string inp, int length);
 
 // Functions:
 /*
-islower(); ret boolean, asks whether the char is lower cased
-toupper(); ret cahr, if lower then upper cased char, if upper -> unchanged
+islower(); ret true/false (as an int, 0 is false), asks whether the char is lower cased
+toupper(); ret char, if lower then upper cased char, anything else -> unchanged
 
 */
 
@@ -31,14 +31,14 @@ void upperc(string inp)
     for (int i = 0, n = strlen(inp); i < n; i++)
     {
         // Lower case means ASCII value in between 'a' and 'z'
-        // if (s[i] >= 'a' && s[i] <= 'z')
+        // if (inp[i] >= 'a' && inp[i] <= 'z')
 
         // Using ctype.h
         if (islower(inp[i]))
         {
-            printf("%c", toupper(inp[i])); // old: s[i] - 32)
+            printf("%c", toupper(inp[i])); // old: inp[i] - 32
         }
-        // Not lower case (upper case)
+        // Not lower case (upper case, a digit, a space, ...)
         else
         {
             printf("%c", inp[i]);
@@ -56,7 +56,8 @@ void upperc2(string inp, int length)
     {
         printf("%c", toupper(inp[i]));
     }
+    printf("\n");
 }
 
-// When using libraries like string.h and ctype.h we do not need to incldue them in the command prompt when we want to compile the program
+// When using libraries like string.h and ctype.h we do not need to include them in the command when we want to compile the program
 // Since cs50.h is a custom/nonstandard library, it needs to be included as -lcs50 when compiling a program.

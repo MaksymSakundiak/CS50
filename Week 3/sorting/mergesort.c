@@ -1,30 +1,31 @@
 // Algorithm
 
-// Megre sort relies purely on recursion, it turns out to be much faster than Bubble sort and Selection sort
+// Merge sort relies on recursion, it turns out to be much faster than Bubble sort and Selection sort
 
 // Pseudo code
 /*
 
 ***BASE CASE***
-If only one number
+If only one number (or none)
     Quit
 Else
     Sort the left half of the array
     Sort the right half of the array
     Merge sorted halves
 
-What does it mean to merge the already sortred lists?
+What does it mean to merge the already sorted lists?
 
 1 3 4 5     0 2 5 7
 
-Are the 2 lists we want to merge and we simply compare the values of the firts el of the two of them and whichever is smaller, we put inside a new array
+Are the 2 lists we want to merge and we simply compare the values of the first el of the two of them and whichever is smaller, we put inside a new array, then we compare again without it, until both lists are used up
 
 So the idea is to split the array until we reach a singleton, and then merge all the way back up all those singletons and then doubles and so on.
 
-So for the array of size 8, we will have 3 levels of splitting and then each of the merging will take us n steps as we'll have 8 singletons on the last level, 4 groups of 2 on the second levels and 2 groups of 4 on the first level
+So for the array of size 8, we will have 3 levels of splitting and then each of the merging will take us n steps as we'll have 8 singletons on the last level, 4 groups of 2 on the second level and 2 groups of 4 on the first level
 
-Thus the running time of merge sort is O(nlogn) [Stack space: O(n)].
-Similarly, there's no workaround to make it faster so in the best case it will also run in Ω(nlogn) and thus in 𝚯(nlogn).
+Thus the running time of merge sort is O(nlogn) [Extra memory: O(n) for the second array, the stack only needs O(logn)].
+Similarly, this version does the same splitting and merging even if the array is already sorted, so in the best case it will also run in Ω(nlogn) and thus in 𝚯(nlogn).
+(There is a trick for the best case: skip the merge if the two halves are already in order, that makes it Ω(n). See extra/TimSort.c)
 */
 
 #include <stdio.h>

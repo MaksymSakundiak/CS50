@@ -7,10 +7,10 @@ int main(void)
     int scores[3];
     // Now to initialize some values inside this array, we write:
 
-    // Now this is a bit repetetive, so we can instead use a for loop to abstract away
+    // Now this is a bit repetitive, so we can instead use a for loop to abstract away
     // scores[0] = get_int("score1: \n");
     // scores[1] = get_int("score2: \n");
-    // scores[2] = get_int("score1: \n");
+    // scores[2] = get_int("score3: \n");
 
     // Additionally we can initialize an array as follows:
 
@@ -28,14 +28,16 @@ int main(void)
 
     // So we can do:
 
-    const int N = 3; // constants are conventially capitalized
+    const int N = 3; // constants are conventionally capitalized
     int scoresalt[N];
 
     for (int i = 0; i < N; i++)
     {
-        scores[i] = get_int("Score: \n");
+        scoresalt[i] = get_int("Score: \n");
     }
 
     printf("average: %f\n", (scores[0] + scores[1] + scores[2]) / (float)3);
     // average: 59.333332
+
+    printf("average (alt): %f\n", (scoresalt[0] + scoresalt[1] + scoresalt[2]) / (float)N);
 }
