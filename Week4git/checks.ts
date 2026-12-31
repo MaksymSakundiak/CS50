@@ -45,6 +45,19 @@ function dump(text: string): string {
 }
 const dumpCase = (name: string, text: string): Case => ({ name, show: `a file of ${text.length} ${text.length === 1 ? "byte" : "bytes"}`, text, expect: dump(text) });
 
+/** E15: the letter, XORed byte by byte with the key, and decrypted again. */
+function secret(key: string): string {
+  const letter = "Meet me at noon.\n";
+  const bytes = [...letter].map((c, i) => (c.charCodeAt(0) ^ key.charCodeAt(i % key.length)).toString(16).padStart(2, "0"));
+  return `${bytes.join(" ")}\n${letter}`;
+}
+const scramble = (name: string, from: string, to: string): Case => ({
+  name,
+  show: `scramble("${from}", "${to}", "k")`,
+  call: `say("%s", scramble("${from}", "${to}", "k") ? "true" : "false");`,
+  expect: "false",
+});
+
 export const checks: Checks = {
   // Remote control
   e1: {
@@ -226,6 +239,20 @@ export const checks: Checks = {
       dumpCase("the position needs more digits", "0123456789abcdef".repeat(17)),
     ],
     varyText: { find: /"Hi!\\nThis is CS50\.\\n"/, original: "Hi!\nThis is CS50.\n" },
+    tools: "address",
+    files: true,
+  },
+  // Secret file
+  e15: {
+    cases: [
+      { stdin: "cs50", expect: secret("cs50") },
+      { name: "a key with one letter", stdin: "k", expect: secret("k") },
+      { name: "17 bytes don't divide evenly", stdin: "abc", expect: secret("abc") },
+      { name: "a key longer than the file", stdin: "a really very long key", expect: secret("a really very long key") },
+      scramble("the first file doesn't exist", "missing.txt", "x.bin"),
+      scramble("the second file can't be created", "letter.txt", "no-such-folder/x.bin"),
+    ],
+    functions: ["bool scramble(char *from, char *to, char *key)"],
     tools: "address",
     files: true,
   },
