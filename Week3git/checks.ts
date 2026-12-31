@@ -2,7 +2,15 @@
  * Tests for the Week 3 exercises (Algorithms). They run when you press "Check my program" on exercises.html.
  * How to describe a test: see the top of assets/ts/check.ts.
  */
-import { type Checks } from "../assets/ts/check.js";
+import { type Case, type Checks } from "../assets/ts/check.js";
+
+/** E3: one call of last_index. */
+const lastIndex = (name: string, numbers: number[], target: number): Case => ({
+  name,
+  show: `last_index(${numbers.length}, {${numbers.join(", ")}}, ${target})`,
+  call: `int a[] = {${numbers.join(", ")}}; say("%i", last_index(${numbers.length}, a, ${target}));`,
+  expect: String(numbers.lastIndexOf(target)),
+});
 
 export const checks: Checks = {
   // Bug hunt
@@ -32,6 +40,19 @@ export const checks: Checks = {
       { stdin: "100", expect: "Found after 5 steps" },
       { name: "missing: the worst case", stdin: "8", expect: "Not found after 7 steps" },
     ],
+    tools: "address",
+  },
+  // Last seen
+  e3: {
+    cases: [
+      { show: "the output of main", expect: "5 was last seen at index 6\n7 was last seen at index 3\n8 was last seen at index -1" },
+      lastIndex("only at the start", [1, 2, 3], 1),
+      lastIndex("at the very end", [1, 2, 3], 3),
+      lastIndex("everywhere", [2, 2, 2, 2], 2),
+      lastIndex("one element", [4], 4),
+      lastIndex("one element, and it's another one", [4], 5),
+    ],
+    functions: ["int last_index(int length, int array[], int target)"],
     tools: "address",
   },
 };
