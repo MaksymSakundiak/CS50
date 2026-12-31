@@ -96,4 +96,14 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Longest word
+  e8: {
+    cases: [
+      { stdin: "C\narray\nstring\nmemory", expect: "Longest: string (6)" },
+      { name: "a tie: the first one wins", stdin: "one\ntwo\nsix\nten", expect: "Longest: one (3)" },
+      { name: "the longest comes first", stdin: "pointer\nint\nchar\nbool", expect: "Longest: pointer (7)" },
+      { name: "the longest comes last", stdin: "a\nbb\nccc\ndddd", expect: "Longest: dddd (4)" },
+    ],
+    tools: "address",
+  },
 };
