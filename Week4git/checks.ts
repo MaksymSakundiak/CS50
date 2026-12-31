@@ -12,6 +12,9 @@ const rotate = (name: string, a: number, b: number, c: number): Case => ({
   expect: `${c} ${a} ${b}`,
 });
 
+/** E3: a number and its hexadecimal form. */
+const hex = (n: number, name?: string): Case => ({ name, stdin: String(n), expect: `0x${n.toString(16)}` });
+
 export const checks: Checks = {
   // Remote control
   e1: {
@@ -33,6 +36,21 @@ export const checks: Checks = {
       rotate("two are the same", 4, 4, 9),
     ],
     functions: ["void rotate(int *a, int *b, int *c)"],
+    tools: "address",
+  },
+  // To hexadecimal
+  e3: {
+    cases: [
+      hex(1000),
+      hex(0, "zero needs a digit too"),
+      hex(9),
+      hex(10, "the first letter"),
+      hex(16, "the first number with two digits"),
+      hex(255),
+      hex(2147483646, "the largest number get_int accepts"),
+      { name: "asks again if it's negative", stdin: "-5\n26", expect: "0x1a" },
+    ],
+    rules: [{ name: "no %x", never: /%[#0-9]*l*[xXp]/, strings: true }],
     tools: "address",
   },
 };
