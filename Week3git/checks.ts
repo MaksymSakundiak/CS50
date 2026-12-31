@@ -19,4 +19,19 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Count the steps
+  e2: {
+    cases: [
+      { stdin: "10", expect: "Found after 3 steps" },
+      {
+        name: "the best case",
+        stdin: "20",
+        expect: { want: "Found after 1 steps", test: (lines) => /^Found after 1 steps?$/.test(lines.join("\n")) || "It should find 20 with its first look." },
+      },
+      { name: "the last one", stdin: "50", expect: "Found after 7 steps" },
+      { stdin: "100", expect: "Found after 5 steps" },
+      { name: "missing: the worst case", stdin: "8", expect: "Not found after 7 steps" },
+    ],
+    tools: "address",
+  },
 };
