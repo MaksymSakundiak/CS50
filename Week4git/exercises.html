@@ -10,7 +10,7 @@
   <script src="../assets/ts/theme-init.js"></script>
   <script type="module" src="../assets/ts/exercises.js"></script>
 </head>
-<body data-week="4">
+<body data-week="4" data-checks>
 
 <header class="site-header">
   <div class="inner">
@@ -144,6 +144,7 @@ printf("%s\n", s + 2);</pre>
     <section class="lesson" id="problems" data-toc-title="Practice problems">
       <h2><span class="num">B</span>Practice problems</h2>
       <p>Fifteen problems about pointers, strings, <code>malloc</code>, hexadecimal and files. Each one lists what it trains and links to similar problems elsewhere.</p>
+      <p>Press <b>Edit</b>, write your program, then <b>Check my program</b>: it's compiled, run with several inputs, and compared with what should come out. You can also write it in VS Code and open the <code>.c</code> file here. Prompts and spaces at the end of a line don't matter, but the rest has to match the example.</p>
       <div class="filters" id="filters"></div>
 
       <!-- E1 -->
@@ -266,7 +267,7 @@ void rotate(int *a, int *b, int *c)
       <article class="exercise" id="e3" data-level="medium" data-tags="hexadecimal, strings">
         <div class="exercise-head"><h3><span class="id">E3</span>To hexadecimal</h3></div>
         <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">base 16</span><span class="ex-tag">% and /</span></div>
-        <p>Print a positive number in hexadecimal, <b>without</b> <code>%x</code>. Do the conversion yourself.</p>
+        <p>Print a number (0 or larger) in hexadecimal, <b>without</b> <code>%x</code>. Do the conversion yourself.</p>
         <div class="sample">
           <div><p class="sample-label">Example run</p><pre class="terminal">n: 1000
 0x3e8</pre></div>
