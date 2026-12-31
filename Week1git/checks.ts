@@ -85,4 +85,27 @@ export const checks: Checks = {
     ],
     tools: "overflow",
   },
+  // get_positive_int
+  e8: {
+    cases: [
+      { stdin: "0\n4\n-1\n5", expect: "Area: 20" },
+      { stdin: "3\n7", expect: "Area: 21" },
+      { name: "1 is allowed", stdin: "1\n1", expect: "Area: 1" },
+      { name: "several bad tries", stdin: "-5\n0\n-1\n6\n2", expect: "Area: 12" },
+      {
+        name: "asks with the prompt it's given",
+        show: 'get_positive_int("Number: ")',
+        stdin: "-3\n0\n8",
+        call: 'say("%i", get_positive_int("Number: "));',
+        expect: {
+          want: "Number: (three times)\n8",
+          test: (lines, session) => {
+            if (session.split("Number: ").length !== 4) return "It should print its own prompt before every try.";
+            return lines.at(-1) === "8" || "It should return 8, the first number that's at least 1.";
+          },
+        },
+      },
+    ],
+    functions: ["int get_positive_int(string prompt)"],
+  },
 };
