@@ -27,6 +27,14 @@ function halving(n: number): string {
   return `${seen.join(" ")}\nHalvings: ${seen.length - 1}`;
 }
 
+/** E6: the same four products with other prices. */
+const prices = (name: string, values: number[], expect: string): Case => ({
+  name,
+  show: `Notebook ${values[0]}, Pencil ${values[1]}, Backpack ${values[2]}, Eraser ${values[3]}`,
+  values,
+  expect: `Cheapest: ${expect} cents)`,
+});
+
 export const checks: Checks = {
   // Bug hunt
   e1: {
@@ -92,5 +100,16 @@ export const checks: Checks = {
       { stdin: "1000", expect: halving(1000) },
       { name: "a thousand times larger, only 10 more", stdin: "1000000", expect: halving(1000000) },
     ],
+  },
+  // Cheapest
+  e6: {
+    cases: [
+      { show: "Notebook 249, Pencil 95, Backpack 3499, Eraser 120", expect: "Cheapest: Pencil (95 cents)" },
+      prices("the first one is cheapest", [49, 95, 3499, 120], "Notebook (49"),
+      prices("the last one is cheapest", [249, 95, 3499, 20], "Eraser (20"),
+      prices("the backpack is on sale", [249, 95, 90, 120], "Backpack (90"),
+    ],
+    vary: { find: [/\b(249)\b/, /\b(95)\b/, /\b(3499)\b/, /\b(120)\b/], original: [249, 95, 3499, 120] },
+    tools: "address",
   },
 };
