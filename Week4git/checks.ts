@@ -26,6 +26,13 @@ const minMax = (name: string, numbers: number[]): Case => ({
 /** E8: the first n square numbers. */
 const squares = (n: number): string => Array.from({ length: n }, (_, i) => (i + 1) ** 2).join(" ");
 
+/** E12: types the numbers and then 0. The capacity doubles from 1. */
+function grow(name: string, numbers: number[]): Case {
+  let room = 1;
+  while (room < numbers.length) room *= 2;
+  return { name, stdin: [...numbers, 0].join("\n"), expect: `${numbers.length} numbers, room for ${room}\n${[...numbers].reverse().join(" ")}` };
+}
+
 export const checks: Checks = {
   // Remote control
   e1: {
@@ -167,6 +174,20 @@ export const checks: Checks = {
       { name: "a multiple of 8", stdin: "24", expect: "########################" },
       { name: "an empty line", stdin: "0", expect: "" },
     ],
+    tools: "memory",
+  },
+  // A list that grows
+  e12: {
+    cases: [
+      grow("", [4, 8, 15, 16, 23]),
+      grow("nothing to store", []),
+      grow("one number fits without realloc", [7]),
+      grow("two numbers", [1, 2]),
+      grow("exactly full", [1, 2, 3, 4, 5, 6, 7, 8]),
+      grow("one more than that", [1, 2, 3, 4, 5, 6, 7, 8, 9]),
+      grow("negative numbers", [-1, 5, -9]),
+    ],
+    rules: [{ name: "grows with realloc", needs: /\brealloc\s*\(/ }],
     tools: "memory",
   },
 };
