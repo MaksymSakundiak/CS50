@@ -2,7 +2,17 @@
  * Tests for the Week 1 exercises (C). They run when you press "Check my program" on exercises.html.
  * How to describe a test: see the top of assets/ts/check.ts.
  */
-import { type Checks } from "../assets/ts/check.js";
+import { type Checks, type Judge } from "../assets/ts/check.js";
+
+/** E7: the sum has to appear twice, however it's labelled. */
+const twice = (sum: string): Judge => ({
+  want: `${sum} (from the loop)\n${sum} (from the formula)`,
+  test: (lines) => {
+    const found = (lines.join(" ").match(/\d+/g) ?? []).filter((n) => n === sum).length;
+    if (found === 1) return "The right sum appears only once. Print the loop's result and the formula's result.";
+    return found > 1 || "The right sum isn't in the output.";
+  },
+});
 
 export const checks: Checks = {
   // Hello, me
@@ -64,5 +74,15 @@ export const checks: Checks = {
       { stdin: "10", expect: "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nLiftoff!" },
       { name: "asks again until it's positive", stdin: "0\n-4\n2", expect: "2\n1\nLiftoff!" },
     ],
+  },
+  // Sum 1..n
+  e7: {
+    cases: [
+      { stdin: "100", expect: twice("5050") },
+      { stdin: "10", expect: twice("55") },
+      { name: "the first sum that doesn't fit in an int", stdin: "65536", expect: twice("2147516416") },
+      { stdin: "100000", expect: twice("5000050000") },
+    ],
+    tools: "overflow",
   },
 };
