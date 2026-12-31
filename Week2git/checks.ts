@@ -2,7 +2,7 @@
  * Tests for the Week 2 exercises (Arrays). They run when you press "Check my program" on exercises.html.
  * How to describe a test: see the top of assets/ts/check.ts.
  */
-import { type Case, type Checks } from "../assets/ts/check.js";
+import { says, type Case, type Checks } from "../assets/ts/check.js";
 
 /** E3: one call of max or min. */
 const extreme = (which: "max" | "min", name: string, numbers: number[]): Case => ({
@@ -161,6 +161,16 @@ export const checks: Checks = {
       { name: "spaces at the end", stdin: "grace hopper  ", expect: "GH" },
       { name: "only one name", stdin: "cher", expect: "C" },
       { name: "capitals inside a name don't count", stdin: "ALAN mathison TURING", expect: "AMT" },
+    ],
+    tools: "address",
+  },
+  // Add them up
+  e13: {
+    cases: [
+      { args: ["10", "20", "12"], expect: "42", status: 0 },
+      { name: "one number", args: ["5"], expect: "5", status: 0 },
+      { name: "negative numbers", args: ["-3", "3", "-10"], expect: "-10", status: 0 },
+      { name: "no numbers: usage message, and return 1", args: [], expect: says(/usage/i, "Usage: ./sum number ..."), status: 1 },
     ],
     tools: "address",
   },
