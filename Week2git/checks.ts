@@ -129,4 +129,18 @@ export const checks: Checks = {
     functions: ["bool is_vowel(char c)"],
     tools: "address",
   },
+  // Palindrome
+  e10: {
+    cases: [
+      { stdin: "Level", expect: "yes" },
+      { stdin: "hello", expect: "no" },
+      { name: "an even number of letters", stdin: "abba", expect: "yes" },
+      { name: "the first and last letters match, the middle doesn't", stdin: "abca", expect: "no" },
+      { name: "only the first letters differ", stdin: "xevel", expect: "no" },
+      { name: "one letter", stdin: "a", expect: "yes" },
+      { name: "two different letters", stdin: "ab", expect: "no" },
+      { name: "mixed capitals", stdin: "RaCeCaR", expect: "yes" },
+    ],
+    tools: "address",
+  },
 };
