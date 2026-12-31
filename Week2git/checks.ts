@@ -153,4 +153,15 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Initials
+  e12: {
+    cases: [
+      { name: "spaces at the start and in the middle", stdin: "  ada  king lovelace", expect: "AKL" },
+      { stdin: "David Malan", expect: "DM" },
+      { name: "spaces at the end", stdin: "grace hopper  ", expect: "GH" },
+      { name: "only one name", stdin: "cher", expect: "C" },
+      { name: "capitals inside a name don't count", stdin: "ALAN mathison TURING", expect: "AMT" },
+    ],
+    tools: "address",
+  },
 };
