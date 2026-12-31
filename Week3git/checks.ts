@@ -54,6 +54,14 @@ const scores = (name: string, values: number[], expect: string): Case => ({
   expect,
 });
 
+/** E12: other numbers in a and b. */
+const zip = (name: string, a: number[], b: number[]): Case => ({
+  name,
+  show: `a = {${a.join(", ")}}, b = {${b.join(", ")}}`,
+  values: [...a, ...b],
+  expect: [...a, ...b].sort((x, y) => x - y).join(" "),
+});
+
 export const checks: Checks = {
   // Bug hunt
   e1: {
@@ -195,6 +203,18 @@ export const checks: Checks = {
       { name: "nine digits", stdin: "999999999", expect: "Digit sum: 81" },
     ],
     rules: [{ name: "no loops", never: /\b(for|while|do|goto)\b/ }],
+    tools: "address",
+  },
+  // Zip it up
+  e12: {
+    cases: [
+      { show: "a = {2, 3, 9}, b = {1, 4, 5, 7, 11}", expect: "1 2 3 4 5 7 9 11" },
+      zip("a runs out first", [1, 2, 3], [4, 5, 6, 7, 8]),
+      zip("b runs out first", [6, 7, 8], [1, 2, 3, 4, 5]),
+      zip("the same numbers in both", [1, 4, 4], [1, 1, 4, 4, 9]),
+      zip("negative numbers", [-9, 0, 9], [-10, -5, 0, 5, 10]),
+    ],
+    vary: { find: [/\bint\s+a\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/, /\bint\s+b\s*\[\s*\d*\s*\]\s*=\s*(\{[^{}]*\})/], original: [2, 3, 9, 1, 4, 5, 7, 11] },
     tools: "address",
   },
 };
