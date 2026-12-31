@@ -159,4 +159,14 @@ export const checks: Checks = {
     ],
     tools: "memory",
   },
+  // Three memory bugs
+  e11: {
+    cases: [
+      { stdin: "5", expect: "#####" },
+      { name: "one", stdin: "1", expect: "#" },
+      { name: "a multiple of 8", stdin: "24", expect: "########################" },
+      { name: "an empty line", stdin: "0", expect: "" },
+    ],
+    tools: "memory",
+  },
 };
