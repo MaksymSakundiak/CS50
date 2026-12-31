@@ -2,10 +2,14 @@
  * Every week's exercises page: filters for the practice problems and a
  * "pick one for me" button. Quizzes, runnable code and "Mark done"
  * come from the shared site shell.
+ *
+ * <body data-checks> means the week has tests for its exercises: checks.ts, next to the page.
  */
 import "./site.js";
 import { $, $$, el, segmented } from "./dom.js";
 import { getDone, onProgress } from "./progress.js";
+import { mountChecks } from "./check-ui.js";
+import type { Checks } from "./check.js";
 
 const WEEK = Number(document.body.dataset.week ?? "1");
 
@@ -65,4 +69,15 @@ function initFilters(): void {
   apply();
 }
 
+async function initChecks(): Promise<void> {
+  if (!document.body.hasAttribute("data-checks")) return;
+  try {
+    const module = (await import(new URL("checks.js", location.href).href)) as { checks: Checks };
+    mountChecks(module.checks, WEEK);
+  } catch (err) {
+    console.error("The exercise checks couldn't be loaded.", err); // everything else on the page still works
+  }
+}
+
 initFilters();
+void initChecks();

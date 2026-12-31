@@ -10,7 +10,7 @@
   <script src="../assets/ts/theme-init.js"></script>
   <script type="module" src="../assets/ts/exercises.js"></script>
 </head>
-<body data-week="1">
+<body data-week="1" data-checks>
 
 <header class="site-header">
   <div class="inner">
@@ -163,6 +163,7 @@ else
     <section class="lesson" id="problems" data-toc-title="Practice problems">
       <h2><span class="num">B</span>Practice problems</h2>
       <p>Fifteen problems, roughly in the order of the lecture. Each lists the concepts it trains and links to similar problems elsewhere.</p>
+      <p>Press <b>Edit</b>, write your program, then <b>Check my program</b>: it's compiled, run with several inputs, and compared with what should come out. You can also write it in VS Code and open the <code>.c</code> file here. Prompts and spaces at the end of a line don't matter, but the rest has to match the example.</p>
       <div class="filters" id="filters"></div>
 
       <!-- E1 -->
@@ -432,14 +433,14 @@ bool is_leap(int year)
       <article class="exercise" id="e6" data-level="easy" data-tags="loops, input validation">
         <div class="exercise-head"><h3><span class="id">E6</span>Countdown</h3></div>
         <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">while</span><span class="ex-tag">do-while</span><span class="ex-tag">i--</span></div>
-        <p>Ask for a positive starting number, then count down to 1, one number per line, and finish with <code>Liftoff!</code>. Write it with a <code>while</code> loop first, then rewrite it as a <code>for</code> loop.</p>
+        <p>Ask for a starting number (again, if it isn't positive), then count down to 1, one number per line, and finish with <code>Liftoff!</code>. Write it with a <code>while</code> loop first, then rewrite it as a <code>for</code> loop.</p>
         <div class="sample">
           <div><p class="sample-label">Example run</p><pre class="terminal">Start from: 3
 3
 2
 1
 Liftoff!</pre></div>
-          <div><p class="sample-label">Think about</p><p>What should happen if the user types 0 or −4? <a href="index.html#loops">Notes §10</a></p></div>
+          <div><p class="sample-label">Think about</p><p>What would the program print for 0 or −4 if it didn't ask again? <a href="index.html#loops">Notes §10</a></p></div>
         </div>
 <script type="text/x-c" data-file="countdown.c" data-run data-stdin="0\n3">
 #include <cs50.h>
@@ -597,7 +598,7 @@ int get_positive_int(string prompt)
       <article class="exercise" id="e9" data-level="medium" data-tags="nested loops, format codes">
         <div class="exercise-head"><h3><span class="id">E9</span>Multiplication table</h3></div>
         <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">nested for</span><span class="ex-tag">%4i</span></div>
-        <p>Ask for n between 1 and 12 and print an n × n multiplication table with neatly aligned columns.</p>
+        <p>Ask for n (again, if it isn't between 1 and 12) and print an n × n multiplication table with neatly aligned columns.</p>
         <div class="sample">
           <div><p class="sample-label">Example run</p><pre class="terminal">n: 4
    1   2   3   4
@@ -650,7 +651,7 @@ int main(void)
       <article class="exercise" id="e10" data-level="medium" data-tags="nested loops, conditionals">
         <div class="exercise-head"><h3><span class="id">E10</span>Hollow square</h3></div>
         <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">nested for</span><span class="ex-tag">||</span></div>
-        <p>Ask for a size n ≥ 2 and print a <b>hollow</b> square: <code>#</code> on the border, spaces inside. <b>Bonus:</b> print a checkerboard instead (alternate <code>#</code> and space).</p>
+        <p>Ask for a size n (again, if it's below 2) and print a <b>hollow</b> square: <code>#</code> on the border, spaces inside. <b>Bonus:</b> print a checkerboard instead (alternate <code>#</code> and space).</p>
         <div class="sample">
           <div><p class="sample-label">Hollow, n = 4</p><pre class="terminal">####
 #  #
@@ -714,7 +715,7 @@ int main(void)
       <article class="exercise" id="e11" data-level="medium" data-tags="loops, modulo">
         <div class="exercise-head"><h3><span class="id">E11</span>Digit sum &amp; reverse</h3></div>
         <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">% 10</span><span class="ex-tag">/ 10</span><span class="ex-tag">do-while</span></div>
-        <p>Ask for a non-negative integer. Print the <b>sum of its digits</b> and the number with its <b>digits reversed</b>, using only arithmetic (no strings!).</p>
+        <p>Ask for an integer (again, if it's negative). Print the <b>sum of its digits</b> and the number with its <b>digits reversed</b>, using only arithmetic (no strings!).</p>
         <div class="sample">
           <div><p class="sample-label">Example run</p><pre class="terminal">n: 1234
 sum of digits: 10
@@ -776,7 +777,7 @@ int main(void)
       <article class="exercise" id="e12" data-level="hard" data-tags="overflow, loops">
         <div class="exercise-head"><h3><span class="id">E12</span>Overflow hunter</h3></div>
         <div class="ex-tags"><span class="lvl hard">hard</span><span class="ex-tag">INT_MAX</span><span class="ex-tag">long</span><span class="ex-tag">break</span></div>
-        <p>The starter prints factorials 1!, 2!, … 20! using an <code>int</code>. Run it and find where the numbers go wrong. Then <b>detect overflow before it happens</b>: stop and report the first n whose factorial doesn't fit in an <code>int</code>, then do the same for a <code>long</code>.</p>
+        <p>The starter prints factorials 1!, 2!, … 20! using an <code>int</code>. Run it and find where the numbers go wrong. Then <b>detect overflow before it happens</b>: stop and report the first n whose factorial doesn't fit in an <code>int</code>, then do the same for a <code>long</code>. Report them as <code>N! does not fit in an int</code> and <code>N! does not fit in a long</code>, with the right number for N.</p>
 <script type="text/x-c" data-file="factorial.c" data-run>
 #include <stdio.h>
 
@@ -930,7 +931,7 @@ int main(void)
       <article class="exercise" id="e15" data-level="hard" data-tags="loops, conditionals">
         <div class="exercise-head"><h3><span class="id">E15</span>Collatz steps</h3></div>
         <div class="ex-tags"><span class="lvl hard">hard</span><span class="ex-tag">while</span><span class="ex-tag">%</span><span class="ex-tag">counting</span></div>
-        <p>Start from a positive n. If n is even, halve it; if it's odd, make it 3n + 1. Repeat until you reach 1. Print the sequence and how many steps it took. (Nobody has proved this always reaches 1. It's the famous <i>Collatz conjecture</i>.) <b>Bonus:</b> which starting number below 100 takes the most steps?</p>
+        <p>Ask for n (again, if it isn't positive). If n is even, halve it; if it's odd, make it 3n + 1. Repeat until you reach 1. Print the sequence and how many steps it took. (Nobody has proved this always reaches 1. It's the famous <i>Collatz conjecture</i>.) <b>Bonus:</b> which starting number below 100 takes the most steps?</p>
         <div class="sample">
           <div><p class="sample-label">Example run</p><pre class="terminal">n: 6
 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1

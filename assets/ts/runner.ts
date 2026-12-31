@@ -154,6 +154,8 @@ export function tidyReport(stderr: string): string {
   if (!/(Address|Leak)Sanitizer/.test(stderr)) return stderr;
   return stderr
     .replace(/Shadow bytes around[\s\S]*$/, "")
+    .replace(/^(?:==\d+==)?Register values:\s*\n(?:.*=.*\n)*/m, "")
+    .replace(/^AddressSanitizer:DEADLYSIGNAL\n/m, "")
     .split("\n")
     .filter((l) => !/^=+$/.test(l.trim()) && !/^HINT|^\s*\(longjmp/.test(l) && !(/^\s*#\d/.test(l) && !/\/app\/(?!output\.s)/.test(l)) && !/^\s*#\d.*cs50notes/.test(l))
     .map((l) => l
@@ -202,6 +204,14 @@ export function parseResponse(d: GbResponse): RunResult {
 
 /** Compile & run C code remotely. Throws on network failure. */
 export async function runC(code: string, file: string, stdin: string, args: string[] = [], flags = "", timeoutMs = 25000): Promise<RunResult> {
+  return send(buildRequest(code, file, stdin, args, flags), timeoutMs);
+}
+
+/** Compiler Explorer is free and limits how much one visitor may run in a short time. */
+export class TooManyRequests extends Error {}
+
+/** Send a request to Compiler Explorer, trying the fallback compiler if the first one can't be reached. */
+export async function send(request: object, timeoutMs = 25000): Promise<RunResult> {
   let lastError: unknown = null;
   for (const compiler of COMPILERS) {
     const ctrl = new AbortController();
@@ -210,12 +220,14 @@ export async function runC(code: string, file: string, stdin: string, args: stri
       const res = await fetch(API + compiler + "/compile", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(buildRequest(code, file, stdin, args, flags)),
+        body: JSON.stringify(request),
         signal: ctrl.signal,
       });
+      if (res.status === 429) throw new TooManyRequests("too many requests");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return parseResponse((await res.json()) as GbResponse);
     } catch (err) {
+      if (err instanceof TooManyRequests) throw err; // asking again right away would only make it worse
       lastError = err;
     } finally {
       clearTimeout(timer);
@@ -225,6 +237,23 @@ export async function runC(code: string, file: string, stdin: string, args: stri
 }
 
 // ───────────────────────────── UI ─────────────────────────────
+
+/** What other scripts (the exercise checker) can do with a code block. */
+export interface CodeCard {
+  file: string;
+  /** The code as it is now, including edits that aren't "Done" yet. */
+  getCode(): string;
+  setCode(code: string): void;
+  /** Called after every change: typing, setCode or Reset. */
+  onChange(callback: () => void): void;
+}
+
+const cards = new WeakMap<Element, CodeCard>();
+
+/** The code block that belongs to a .code-card element. */
+export function codeCard(root: Element): CodeCard | undefined {
+  return cards.get(root);
+}
 
 const ICON_PLAY = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>`;
 
@@ -294,6 +323,8 @@ function enhance(script: HTMLScriptElement): void {
   let stdinBox: HTMLTextAreaElement | null = null;
   let argsBox: HTMLInputElement | null = null;
   let output: HTMLElement | null = null;
+  const listeners: (() => void)[] = [];
+  const changed = () => listeners.forEach((callback) => callback());
 
   if (runnable) {
     const io = el("div", { class: "code-io" });
@@ -348,11 +379,15 @@ function enhance(script: HTMLScriptElement): void {
     }
   });
 
-  resetBtn.addEventListener("click", () => {
-    code = original;
-    editor.value = original;
-    renderCode(pre, code, hl);
-    resetBtn.hidden = true;
+  const setCode = (next: string) => {
+    editor.value = next;
+    syncFromEditor();
+    changed();
+  };
+  resetBtn.addEventListener("click", () => setCode(original));
+  editor.addEventListener("input", () => {
+    if (editor.scrollHeight > editor.clientHeight && editor.clientHeight < 600) editor.style.height = `${Math.min(600, editor.scrollHeight + 4)}px`;
+    changed();
   });
 
   editor.addEventListener("keydown", (e) => {
@@ -360,6 +395,7 @@ function enhance(script: HTMLScriptElement): void {
       e.preventDefault();
       const { selectionStart: s, selectionEnd: t } = editor;
       editor.setRangeText("    ", s, t, "end");
+      changed();
     } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       runBtn.click();
@@ -392,9 +428,11 @@ function enhance(script: HTMLScriptElement): void {
       const argLine = argsBox?.value.trim() ?? "";
       const r = await runC(code, file, stdinBox?.value ?? "", splitArgs(argLine), flags);
       output.innerHTML = renderResult(r, program, compile, argLine, script.hasAttribute("data-status"));
-    } catch {
-      output.innerHTML =
-        `<span class="err">Couldn't reach Compiler Explorer (are you offline?).</span>\n` +
+    } catch (err) {
+      const busy = err instanceof TooManyRequests;
+      output.innerHTML = busy
+        ? `<span class="err">Compiler Explorer needs a short break: too many programs in a short time. Try again in a minute.</span>`
+        : `<span class="err">Couldn't reach Compiler Explorer (are you offline?).</span>\n` +
         `<span class="meta">Copy the code into cs50.dev and run it there:\n  ${escapeText(compile)}\n  ./${escapeText(program)}</span>`;
     } finally {
       runBtn.disabled = false;
@@ -402,6 +440,12 @@ function enhance(script: HTMLScriptElement): void {
     }
   });
 
+  cards.set(card, {
+    file,
+    getCode: () => (card.classList.contains("editing") ? editor.value.replace(/\s+$/, "") : code),
+    setCode,
+    onChange: (callback) => listeners.push(callback),
+  });
   script.replaceWith(card);
 }
 

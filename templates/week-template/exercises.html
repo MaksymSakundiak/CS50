@@ -5,6 +5,7 @@
     Keep ids as e1, e2, … so progress tracking and the home-page progress bar work,
     and set "exercises" for the week in assets/ts/weeks.ts to the number of problems.
   • Wrap quizzes in <div class="quiz-set"> to get a running score.
+  • Tests for "Check my program" are in checks.ts. No tests yet? Remove data-checks from <body>.
   • Never post solutions to CS50's own problem sets here (academic honesty).
 -->
 <html lang="en">
@@ -17,7 +18,7 @@
   <script src="../assets/ts/theme-init.js"></script>
   <script type="module" src="../assets/ts/exercises.js"></script>
 </head>
-<body data-week="N">
+<body data-week="N" data-checks>
 
 <header class="site-header">
   <div class="inner">

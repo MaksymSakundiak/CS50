@@ -13,6 +13,8 @@ My notes and code for Harvard's [CS50x](https://cs50.harvard.edu/x/), plus an in
 
 Each lecture page has runnable C examples (compiled with clang and `cs50.h` through the free [Compiler Explorer](https://godbolt.org/) API), interactive demos, quick-check quizzes, and links to a practice page with hints, solutions and curated LeetCode / Exercism / HackerRank problems.
 
+On the practice pages, **Check my program** tests your solution: it's compiled once, run with a set of inputs, and compared with what should come out. It also finds endless loops, crashes, reading outside an array and forgotten `free`s. The program is sent to Compiler Explorer to be compiled and run. Your draft is kept in your own browser.
+
 ## Repository layout
 
 ```
@@ -21,13 +23,14 @@ CS50/
 ├── Week1git/            the Week 1 web pages
 │   ├── index.html       lecture notes
 │   ├── exercises.html   practice problems
+│   ├── checks.ts        the tests behind "Check my program"
 │   └── week1.ts         interactive widgets for the notes
 ├── Week 2/, Week2git/   the same for Week 2
 ├── Week 3/, Week3git/   the same for Week 3 (sorts.ts records the algorithms for the demos)
 ├── Week 4/, Week4git/   the same for Week 4 (memory.ts draws stack, heap and pointers)
 ├── assets/
 │   ├── css/style.css    the shared design system (black & white, light/dark)
-│   └── ts/              shared TypeScript: runner, highlighter, quizzes, exercise filters, …
+│   └── ts/              shared TypeScript: runner, exercise checker, highlighter, quizzes, …
 ├── templates/week-template/   starting point for a new week
 ├── index.html           home page (week cards come from assets/ts/weeks.ts)
 └── .github/workflows/pages.yml   builds the TypeScript and deploys to GitHub Pages
@@ -50,7 +53,8 @@ Compiled C programs (e.g. `Week 1/hello/main`) are ignored by `.gitignore`, so `
 1. Take notes in a new folder, e.g. `Week 2/`.
 2. Copy `templates/week-template/` to `Week2git/` and rename `weekN.ts` to `week2.ts`. Then update the `<script>` tag, the titles and `data-week="2"`.
 3. In `assets/ts/weeks.ts`, set week 2's `status` to `"live"` and `exercises` to the number of practice problems.
-4. `npm run build`, check it at `localhost:8000`, commit, push. The site redeploys automatically.
+4. Describe the tests for its exercises in `checks.ts` (typed input or arguments, and the expected output). The top of `assets/ts/check.ts` lists everything a test can do.
+5. `npm run build`, check it at `localhost:8000`, commit, push. The site redeploys automatically.
 
 The comments at the top of the template files list every building block: runnable code, widgets, callouts, quizzes, practice chips and exercises.
 
