@@ -2,7 +2,15 @@
  * Tests for the Week 4 exercises (Memory). They run when you press "Check my program" on exercises.html.
  * How to describe a test: see the top of assets/ts/check.ts.
  */
-import { type Checks } from "../assets/ts/check.js";
+import { type Case, type Checks } from "../assets/ts/check.js";
+
+/** E2: rotate other values. */
+const rotate = (name: string, a: number, b: number, c: number): Case => ({
+  name,
+  show: `rotate ${a} ${b} ${c}`,
+  call: `int a = ${a}, b = ${b}, c = ${c}; rotate(&a, &b, &c); say("%i %i %i", a, b, c);`,
+  expect: `${c} ${a} ${b}`,
+});
 
 export const checks: Checks = {
   // Remote control
@@ -14,6 +22,17 @@ export const checks: Checks = {
       { name: "another variable", show: "int x = 50; double_it(&x);", call: "int x = 50; double_it(&x); say(\"%i\", x);", expect: "100" },
     ],
     functions: ["void double_it(int *n)"],
+    tools: "address",
+  },
+  // Rotate three
+  e2: {
+    cases: [
+      { show: "the output of main", expect: "Before: 1 2 3\nAfter:  3 1 2" },
+      rotate("other numbers", 10, 20, 30),
+      rotate("negative numbers and zero", -5, 0, 8),
+      rotate("two are the same", 4, 4, 9),
+    ],
+    functions: ["void rotate(int *a, int *b, int *c)"],
     tools: "address",
   },
 };
