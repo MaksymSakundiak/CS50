@@ -130,4 +130,22 @@ export const checks: Checks = {
     rules: [{ name: "asks for memory with malloc", needs: /\b(malloc|calloc)\s*\(/ }],
     tools: "memory",
   },
+  // A real copy
+  e9: {
+    cases: [
+      { stdin: "hello", expect: "s: hello\nt: HELLO" },
+      { name: "one letter", stdin: "a", expect: "s: a\nt: A" },
+      { name: "nothing typed: the copy still needs its \\0", stdin: "", expect: "s:\nt:" },
+      { name: "two words", stdin: "Hi you 2", expect: "s: Hi you 2\nt: HI YOU 2" },
+      {
+        name: "a copy lives at its own address",
+        show: 'copy("abc")',
+        call: 'extern void free(void *); char a[] = "abc"; char *b = copy(a); if (b == 0) say("NULL"); else { say("%s, %s", b, b == a ? "at the same address" : "at a new address"); if (b != a) free(b); }',
+        expect: "abc, at a new address",
+      },
+    ],
+    functions: ["char *copy(char *s)"],
+    rules: [{ name: "no strdup", never: /\bstrn?dup\b/ }],
+    tools: "memory",
+  },
 };
