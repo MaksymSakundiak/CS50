@@ -19,4 +19,14 @@ export const checks: Checks = {
       { show: "the four lines", expect: 'She said, "C is fun!"\nPath: C:\\Users\\cs50\nName\tScore\nAda\t100%' },
     ],
   },
+  // Even or odd
+  e3: {
+    cases: [
+      { stdin: "8", expect: "8 is even" },
+      { stdin: "7", expect: "7 is odd" },
+      { name: "a negative odd number", stdin: "-3", expect: "-3 is odd" },
+      { name: "a negative even number", stdin: "-4", expect: "-4 is even" },
+      { name: "zero is even", stdin: "0", expect: "0 is even" },
+    ],
+  },
 };
