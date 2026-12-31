@@ -86,4 +86,14 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Mirror
+  e7: {
+    cases: [
+      { stdin: "stressed", expect: "desserts" },
+      { name: "one letter", stdin: "a", expect: "a" },
+      { name: "two words", stdin: "ab cd!", expect: "!dc ba" },
+      { name: "nothing typed", stdin: "", expect: "" },
+    ],
+    tools: "address",
+  },
 };
