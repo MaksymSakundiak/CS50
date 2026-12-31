@@ -53,4 +53,18 @@ export const checks: Checks = {
     rules: [{ name: "no %x", never: /%[#0-9]*l*[xXp]/, strings: true }],
     tools: "address",
   },
+  // Count with a pointer
+  e4: {
+    cases: [
+      { stdin: "hello", expect: "Length: 5" },
+      { name: "one letter", stdin: "a", expect: "Length: 1" },
+      { name: "nothing typed", stdin: "", expect: "Length: 0" },
+      { name: "spaces count", stdin: "a b c", expect: "Length: 5" },
+    ],
+    rules: [
+      { name: "no square brackets", never: /[[\]]/ },
+      { name: "no string.h", never: /#\s*include\s*<string\.h>|\bstrlen\b/ },
+    ],
+    tools: "address",
+  },
 };
