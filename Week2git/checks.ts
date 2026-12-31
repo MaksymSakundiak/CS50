@@ -106,4 +106,27 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Vowel counter
+  e9: {
+    cases: [
+      { stdin: "An Apple A Day", expect: "5 vowels" },
+      { name: "capital letters", stdin: "AEIOU aeiou", expect: "10 vowels" },
+      { name: "no vowels at all", stdin: "rhythm", expect: "0 vowels" },
+      { name: "nothing typed", stdin: "", expect: "0 vowels" },
+      {
+        name: "all ten vowels",
+        show: 'is_vowel(c) for each c in "aeiouAEIOU"',
+        call: 'for (const char *c = "aeiouAEIOU"; *c; c++) say("%s ", is_vowel(*c) ? "yes" : "no");',
+        expect: "yes yes yes yes yes yes yes yes yes yes",
+      },
+      {
+        name: "anything else",
+        show: 'is_vowel(c) for each c in "byZ 1!"',
+        call: 'for (const char *c = "byZ 1!"; *c; c++) say("%s ", is_vowel(*c) ? "yes" : "no");',
+        expect: "no no no no no no",
+      },
+    ],
+    functions: ["bool is_vowel(char c)"],
+    tools: "address",
+  },
 };
