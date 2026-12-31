@@ -46,6 +46,14 @@ function insertion(name: string, numbers: number[]): Case {
   };
 }
 
+/** E10: the same four players with other scores. */
+const scores = (name: string, values: number[], expect: string): Case => ({
+  name,
+  show: `Zoe ${values[0]}, Leo ${values[1]}, Mia ${values[2]}, Ben ${values[3]}`,
+  values,
+  expect,
+});
+
 export const checks: Checks = {
   // Bug hunt
   e1: {
@@ -164,6 +172,17 @@ export const checks: Checks = {
       insertion("one number", [7]),
     ],
     functions: ["int insertion_sort(int length, int array[])"],
+    tools: "address",
+  },
+  // Leaderboard
+  e10: {
+    cases: [
+      { show: "Zoe 80, Leo 60, Mia 95, Ben 80", expect: "1. Mia 95\n2. Ben 80\n3. Zoe 80\n4. Leo 60" },
+      scores("everyone has the same score", [50, 50, 50, 50], "1. Ben 50\n2. Leo 50\n3. Mia 50\n4. Zoe 50"),
+      scores("the wrong way round", [10, 20, 30, 40], "1. Ben 40\n2. Mia 30\n3. Leo 20\n4. Zoe 10"),
+      scores("a tie at the top", [90, 90, 10, 20], "1. Leo 90\n2. Zoe 90\n3. Ben 20\n4. Mia 10"),
+    ],
+    vary: { find: [/"Zoe"\s*,\s*(\d+)/, /"Leo"\s*,\s*(\d+)/, /"Mia"\s*,\s*(\d+)/, /"Ben"\s*,\s*(\d+)/], original: [80, 60, 95, 80] },
     tools: "address",
   },
 };
