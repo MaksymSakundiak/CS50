@@ -174,4 +174,23 @@ export const checks: Checks = {
     ],
     rules: [{ name: "only arithmetic, no strings", never: /\b(get_string|string|char|sprintf|snprintf)\b/ }],
   },
+  // Overflow hunter
+  e12: {
+    cases: [
+      {
+        show: "both limits",
+        expect: {
+          want: "…\n12! = 479001600\n13! does not fit in an int\n21! does not fit in a long",
+          test: (lines) => {
+            const text = lines.join("\n");
+            if (/\b1932053504\b/.test(text)) return "13! is wrong: it had already overflowed when it was printed.";
+            if (!/\b479001600\b/.test(text)) return "12! = 479001600 still fits in an int, so it should be printed.";
+            if (!/^13! does not fit in an int\b/m.test(text)) return "The first factorial that doesn't fit in an int isn't reported correctly.";
+            return /^21! does not fit in a long\b/m.test(text) || "The first factorial that doesn't fit in a long isn't reported correctly.";
+          },
+        },
+      },
+    ],
+    tools: "overflow", // "before it happens": nothing may really overflow
+  },
 };
