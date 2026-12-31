@@ -148,4 +148,15 @@ export const checks: Checks = {
     rules: [{ name: "no strdup", never: /\bstrn?dup\b/ }],
     tools: "memory",
   },
+  // Glue two strings
+  e10: {
+    cases: [
+      { stdin: "note\nbook", expect: "notebook" },
+      { name: "a is empty", stdin: "\nbook", expect: "book" },
+      { name: "b is empty", stdin: "note\n", expect: "note" },
+      { name: "both are empty", stdin: "\n", expect: "" },
+      { name: "with spaces", stdin: "one \n two", expect: "one  two" },
+    ],
+    tools: "memory",
+  },
 };
