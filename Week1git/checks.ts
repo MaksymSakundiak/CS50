@@ -56,4 +56,13 @@ export const checks: Checks = {
       { name: "divisible by 400 again", stdin: "2400", expect: "2400 is a leap year" },
     ],
   },
+  // Countdown
+  e6: {
+    cases: [
+      { stdin: "3", expect: "3\n2\n1\nLiftoff!" },
+      { name: "the shortest countdown", stdin: "1", expect: "1\nLiftoff!" },
+      { stdin: "10", expect: "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nLiftoff!" },
+      { name: "asks again until it's positive", stdin: "0\n-4\n2", expect: "2\n1\nLiftoff!" },
+    ],
+  },
 };

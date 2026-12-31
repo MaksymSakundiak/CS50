@@ -433,14 +433,14 @@ bool is_leap(int year)
       <article class="exercise" id="e6" data-level="easy" data-tags="loops, input validation">
         <div class="exercise-head"><h3><span class="id">E6</span>Countdown</h3></div>
         <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">while</span><span class="ex-tag">do-while</span><span class="ex-tag">i--</span></div>
-        <p>Ask for a positive starting number, then count down to 1, one number per line, and finish with <code>Liftoff!</code>. Write it with a <code>while</code> loop first, then rewrite it as a <code>for</code> loop.</p>
+        <p>Ask for a starting number (again, if it isn't positive), then count down to 1, one number per line, and finish with <code>Liftoff!</code>. Write it with a <code>while</code> loop first, then rewrite it as a <code>for</code> loop.</p>
         <div class="sample">
           <div><p class="sample-label">Example run</p><pre class="terminal">Start from: 3
 3
 2
 1
 Liftoff!</pre></div>
-          <div><p class="sample-label">Think about</p><p>What should happen if the user types 0 or −4? <a href="index.html#loops">Notes §10</a></p></div>
+          <div><p class="sample-label">Think about</p><p>What would the program print for 0 or −4 if it didn't ask again? <a href="index.html#loops">Notes §10</a></p></div>
         </div>
 <script type="text/x-c" data-file="countdown.c" data-run data-stdin="0\n3">
 #include <cs50.h>
