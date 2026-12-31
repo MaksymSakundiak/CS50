@@ -57,6 +57,13 @@ const nearly = (name: string, a: string, b: string, expect: boolean): Case => ({
   expect: String(expect),
 });
 
+/** E15: the sequence and its length. */
+function collatz(n: number): string {
+  const seen = [n];
+  while (n !== 1) seen.push((n = n % 2 ? 3 * n + 1 : n / 2));
+  return `${seen.join(" -> ")}\n${seen.length - 1} steps`;
+}
+
 export const checks: Checks = {
   // Hello, me
   e1: {
@@ -235,6 +242,17 @@ export const checks: Checks = {
       { name: "body temperature", stdin: "37", expect: includes("Fahrenheit: 98.6") },
       { name: "a decimal", stdin: "20.5", expect: includes("Fahrenheit: 68.9") },
       { name: "the same in both units", stdin: "-40", expect: includes("Fahrenheit: -40.0") },
+    ],
+  },
+  // Collatz steps
+  e15: {
+    cases: [
+      { stdin: "6", expect: collatz(6) },
+      { name: "already there", stdin: "1", expect: collatz(1) },
+      { name: "a power of two", stdin: "16", expect: collatz(16) },
+      { stdin: "7", expect: collatz(7) },
+      { name: "a long one: 111 steps", stdin: "27", expect: collatz(27) },
+      { name: "asks again if it isn't positive", stdin: "0\n-6\n3", expect: collatz(3) },
     ],
   },
 };
