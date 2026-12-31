@@ -57,4 +57,13 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Secret numbers
+  e5: {
+    cases: [
+      { stdin: "HI!", expect: "72 73 33\nSum: 178" },
+      { name: "one letter", stdin: "a", expect: "97\nSum: 97" },
+      { name: "a space has a code too", stdin: "C S", expect: "67 32 83\nSum: 182" },
+    ],
+    tools: "address",
+  },
 };
