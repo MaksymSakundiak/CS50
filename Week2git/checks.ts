@@ -66,4 +66,24 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // First & last
+  e6: {
+    cases: [
+      { stdin: "Harvard", expect: "First: H\nLast: d" },
+      { name: "one letter is both", stdin: "x", expect: "First: x\nLast: x" },
+      { name: "two words", stdin: "hello world", expect: "First: h\nLast: d" },
+      {
+        name: "nothing typed",
+        stdin: "",
+        expect: {
+          want: "(a short message)",
+          test: (lines) => {
+            if (!lines.length) return "Your program printed nothing. It should say that there's nothing to show.";
+            return !lines.some((l) => /^(First|Last):/.test(l)) || "An empty string has no first or last character.";
+          },
+        },
+      },
+    ],
+    tools: "address",
+  },
 };
