@@ -237,4 +237,15 @@ export const checks: Checks = {
     functions: ["int first_index(int length, int array[], int target)"],
     tools: "address",
   },
+  // Sorted letters
+  e14: {
+    cases: [
+      { stdin: "listen", expect: "eilnst" },
+      { name: "an anagram of listen", stdin: "silent", expect: "eilnst" },
+      { name: "letters that repeat", stdin: "banana", expect: "aaabnn" },
+      { name: "the first and the last letter", stdin: "zebra", expect: "aberz" },
+      { name: "one letter", stdin: "q", expect: "q" },
+    ],
+    tools: "address",
+  },
 };
