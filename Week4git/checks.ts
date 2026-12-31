@@ -80,4 +80,19 @@ export const checks: Checks = {
     rules: [{ name: "no second array", never: /\b(malloc|calloc|strdup|strcpy)\b|\bchar\s+\w+\s*\[/ }],
     tools: "address",
   },
+  // Same or not?
+  e6: {
+    cases: [
+      { name: "t goes on longer", stdin: "car\ncart", expect: "Different" },
+      { name: "s goes on longer", stdin: "cart\ncar", expect: "Different" },
+      { stdin: "hello\nhello", expect: "Same" },
+      { name: "only the last letter differs", stdin: "hello\nhellx", expect: "Different" },
+      { name: "only the first letter differs", stdin: "cat\nbat", expect: "Different" },
+      { name: "a capital letter is a different char", stdin: "Hi\nhi", expect: "Different" },
+      { name: "two empty strings", stdin: "\n", expect: "Same" },
+      { name: "one empty string", stdin: "\na", expect: "Different" },
+    ],
+    rules: [{ name: "no strcmp", never: /\b(strcmp|strncmp|strcasecmp|memcmp)\b/ }],
+    tools: "address",
+  },
 };
