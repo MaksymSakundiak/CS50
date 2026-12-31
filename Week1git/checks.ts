@@ -2,7 +2,7 @@
  * Tests for the Week 1 exercises (C). They run when you press "Check my program" on exercises.html.
  * How to describe a test: see the top of assets/ts/check.ts.
  */
-import { type Case, type Checks, type Judge } from "../assets/ts/check.js";
+import { includes, type Case, type Checks, type Judge } from "../assets/ts/check.js";
 
 /** E7: the sum has to appear twice, however it's labelled. */
 const twice = (sum: string): Judge => ({
@@ -226,5 +226,15 @@ export const checks: Checks = {
       nearly("same distance from 0", "-2", "2", false),
     ],
     functions: ["bool nearly_equal(double a, double b)"],
+  },
+  // Temperature converter
+  e14: {
+    cases: [
+      { name: "boiling", stdin: "100", expect: includes("Fahrenheit: 212.0") },
+      { name: "freezing", stdin: "0", expect: includes("Fahrenheit: 32.0") },
+      { name: "body temperature", stdin: "37", expect: includes("Fahrenheit: 98.6") },
+      { name: "a decimal", stdin: "20.5", expect: includes("Fahrenheit: 68.9") },
+      { name: "the same in both units", stdin: "-40", expect: includes("Fahrenheit: -40.0") },
+    ],
   },
 };
