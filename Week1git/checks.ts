@@ -162,4 +162,16 @@ export const checks: Checks = {
       { name: "asks again below 2", stdin: "1\n-2\n5", expect: square(5) },
     ],
   },
+  // Digit sum & reverse
+  e11: {
+    cases: [
+      { stdin: "1234", expect: "sum of digits: 10\nreversed: 4321" },
+      { name: "zero has a digit too", stdin: "0", expect: "sum of digits: 0\nreversed: 0" },
+      { name: "a single digit", stdin: "7", expect: "sum of digits: 7\nreversed: 7" },
+      { name: "zeros at the end disappear", stdin: "1200", expect: "sum of digits: 3\nreversed: 21" },
+      { name: "a zero in the middle", stdin: "9081", expect: "sum of digits: 18\nreversed: 1809" },
+      { name: "asks again if it's negative", stdin: "-5\n42", expect: "sum of digits: 6\nreversed: 24" },
+    ],
+    rules: [{ name: "only arithmetic, no strings", never: /\b(get_string|string|char|sprintf|snprintf)\b/ }],
+  },
 };
