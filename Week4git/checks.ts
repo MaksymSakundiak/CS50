@@ -67,4 +67,17 @@ export const checks: Checks = {
     ],
     tools: "address",
   },
+  // Backwards
+  e5: {
+    cases: [
+      { name: "an even number of letters", stdin: "stressed", expect: "desserts" },
+      { name: "an odd number of letters", stdin: "drawer", expect: "reward" },
+      { name: "two letters", stdin: "ab", expect: "ba" },
+      { name: "one letter", stdin: "a", expect: "a" },
+      { name: "two words", stdin: "ab cd!", expect: "!dc ba" },
+      { name: "nothing typed", stdin: "", expect: "" },
+    ],
+    rules: [{ name: "no second array", never: /\b(malloc|calloc|strdup|strcpy)\b|\bchar\s+\w+\s*\[/ }],
+    tools: "address",
+  },
 };
