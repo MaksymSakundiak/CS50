@@ -92,6 +92,12 @@ function levels(name: string, numbers: number[], show?: string): Case {
   return { name, show, stdin: typed(numbers), expect: rows.map((r) => r.join(" ")).join("\n") };
 }
 
+/** E14: how many times each number has been there so far. */
+function often(name: string, numbers: number[]): Case {
+  const expect = numbers.map((n, i) => numbers.slice(0, i + 1).filter((x) => x === n).length);
+  return { name, stdin: typed(numbers), expect: expect.map((k) => `${k} ${k === 1 ? "time" : "times"}`).join("\n") };
+}
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -330,5 +336,29 @@ export const checks: Checks = {
     ],
     functions: ["int hash(card c)"],
     tools: "address",
+  },
+  // How often?
+  e14: {
+    cases: [
+      often("", [7, -3, 7, 2000000000, 7]),
+      often("different numbers, the same bucket", [5, 1005, 2005, 1005, 5, 5]),
+      often("a number and its negative twin", [5, -5, 5, -5, -5]),
+      often("no numbers", []),
+      {
+        name: "the smallest int of all",
+        show: "add(table, -2147483648)",
+        call: 'static node *all[20000]; node **table = &all[10000]; int times = add(table, -2147483647 - 1), before = 0; for (int i = 0; i < 10000; i++) if (all[i]) before = 10000 - i; if (before) say("It\'s in table[-%i]", before); else say("%i", times); free_table(table);',
+        expect: "1",
+      },
+      {
+        name: "60,000 different numbers, twice",
+        show: "add(table, 1) … add(table, 60000)",
+        call: 'static node *table[20000]; int once = 0, twice = 0; for (int i = 1; i <= 60000; i++) once += add(table, i) == 1; for (int i = 1; i <= 60000; i++) twice += add(table, i) == 2; free_table(table); say("%i %i", once, twice);',
+        expect: "60000 60000",
+        slow: "This took longer than 1 second. Does your hash function use all the buckets?",
+      },
+    ],
+    functions: ["int add(node *table[], int number)", "void free_table(node *table[])"],
+    tools: "memory",
   },
 };
