@@ -293,6 +293,9 @@ function finalLines(out: string, want: string): string[] | null {
   return outputLines(out.slice(last + 1));
 }
 
+/** Prompts on a line of their own, such as "Name:", right before the input they ask for. */
+const withoutPromptLines = (out: string): string => out.replace(/(^|[\n\x02])[^\n\x01\x02]*[:?][ \t]*\n(?=\x01)/g, "$1");
+
 // ───────────────────────────── judging ─────────────────────────────
 
 const MEMORY_ERRORS: [RegExp, string][] = [
@@ -358,6 +361,7 @@ function judge(c: Case, run: Run, file: string): { problem: string; report?: str
     const lines = finalLines(run.out, typeof expect === "string" ? expect : expect.want);
     if (lines && !problemWith(lines)) verdict = "";
   }
+  if (verdict && !problemWith(outputLines(withoutPromptLines(run.out)))) verdict = "";
   if (verdict) return { problem: askedTooMuch ? `${extraInput} ${verdict}` : verdict };
   const leaked = /LeakSanitizer/.test(run.err); // then the exit status is the memory checker's own
   if (c.status !== undefined && !leaked && run.exit !== c.status) {

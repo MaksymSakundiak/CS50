@@ -7,6 +7,18 @@ import { type Case, type Checks } from "../assets/ts/check.js";
 /** E2: one text. */
 const brackets = (name: string, stdin: string, balanced: boolean, show?: string): Case => ({ name, stdin, show, expect: balanced ? "Balanced" : "Not balanced" });
 
+/** E3: people come in, and "next" calls one of them. There are five chairs. */
+function room(name: string, ...lines: string[]): Case {
+  const waiting: string[] = [];
+  const expect: string[] = [];
+  for (const line of lines) {
+    if (line === "next") expect.push(waiting.length ? `${waiting.shift()}, please!` : "Nobody is waiting");
+    else if (waiting.length < 5) waiting.push(line);
+    else expect.push(`No chair for ${line}`);
+  }
+  return { name, stdin: [...lines, ""].join("\n"), expect: expect.join("\n") };
+}
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -50,6 +62,25 @@ export const checks: Checks = {
       brackets("nothing typed", "", true),
       brackets("300 brackets inside each other", `${"(".repeat(300)}${")".repeat(300)}`, true, "((( … )))"),
     ],
+    tools: "address",
+  },
+  // Waiting room
+  e3: {
+    cases: [
+      room("", "Ann", "Ben", "next", "Cleo", "next", "next", "next"),
+      room("nobody has come yet", "next", "Ann", "next"),
+      room("a sixth person", "Ann", "Ben", "Cleo", "Dan", "Eva", "Finn", "next"),
+      room("around the corner", "Ann", "Ben", "Cleo", "Dan", "Eva", "next", "next", "next", "Finn", "Gus", "Hana", "next", "next", "next", "next", "next", "next"),
+      room("full again after a while", "Ann", "Ben", "Cleo", "next", "next", "Dan", "Eva", "Finn", "Gus", "Hana", "next"),
+      room("three times around", ...Array.from({ length: 16 }, (_, i) => [`P${i + 1}`, "next"]).flat()),
+      {
+        name: "nobody has to change chairs",
+        show: "Ann, Ben and Cleo come in, then next: who's on chairs 1 and 2?",
+        call: 'queue q = {.front = 0, .size = 0}; enqueue(&q, "Ann"); enqueue(&q, "Ben"); enqueue(&q, "Cleo"); dequeue(&q); say("%s %s", q.people[1], q.people[2]);',
+        expect: "Ben Cleo",
+      },
+    ],
+    functions: ["bool enqueue(queue *q, const char *person)", "const char *dequeue(queue *q)"],
     tools: "address",
   },
 };
