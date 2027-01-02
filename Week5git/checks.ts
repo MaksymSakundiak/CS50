@@ -311,4 +311,24 @@ export const checks: Checks = {
     ],
     tools: "memory",
   },
+  // 52 cards, 52 buckets
+  e13: {
+    cases: [
+      { show: "the output of main", expect: "Cards in the wrong place: 0\nCollisions: 0" },
+      {
+        name: "all 52 cards",
+        show: "how many of the buckets 0 to 51 are used?",
+        call: 'int used[52] = {0}, n = 0; for (int i = 0; i < 52; i++) { card c = {.value = i % 13 + 1, .suit = "CDHS"[i / 13]}; int b = hash(c); if (b >= 0 && b < 52 && !used[b]++) n++; } say("%i", n);',
+        expect: "52",
+      },
+      {
+        name: "the same card always gets the same bucket",
+        show: "the ace of spades, three times",
+        call: 'card c = {.value = 1, .suit = \'S\'}; int x = hash(c), y = hash(c), z = hash(c); say("%s", x == y && y == z ? "always the same" : "different ones");',
+        expect: "always the same",
+      },
+    ],
+    functions: ["int hash(card c)"],
+    tools: "address",
+  },
 };
