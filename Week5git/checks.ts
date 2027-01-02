@@ -53,6 +53,9 @@ const reverse = (name: string, numbers: number[]): Case => ({
   expect: `prepended: ${[...numbers].reverse().join(" ")}\nreversed:  ${numbers.join(" ")}`,
 });
 
+/** E9: how many nodes there are, and where the last one points to. */
+const circle = (name: string, nodes: number, back: number): Case => ({ name, stdin: `${nodes}\n${back}`, expect: back ? "It goes in circles" : "It has an end" });
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -200,5 +203,32 @@ export const checks: Checks = {
     ],
     functions: ["node *reverse(node *list)"],
     tools: "memory",
+  },
+  // Does it ever end?
+  e9: {
+    cases: [
+      circle("", 6, 3),
+      circle("no circle, even number of nodes", 6, 0),
+      circle("no circle, odd number of nodes", 7, 0),
+      circle("back to the first one", 5, 1),
+      circle("the last one points to itself", 5, 5),
+      circle("only one node", 1, 0),
+      circle("one node that points to itself", 1, 1),
+      { name: "an empty list", show: "has_circle(NULL)", call: 'say("%s", has_circle(0) ? "true" : "false");', expect: "false" },
+      {
+        name: "equal numbers, scattered in memory",
+        show: "5 -> 5 -> 5 -> 5 -> NULL",
+        call: 'node n[4] = {{5, 0}, {5, 0}, {5, 0}, {5, 0}}; n[2].next = &n[0]; n[0].next = &n[3]; n[3].next = &n[1]; say("%s", has_circle(&n[2]) ? "true" : "false");',
+        expect: "false",
+      },
+      {
+        name: "the list doesn't change",
+        show: "a -> b -> c -> b -> …, two calls",
+        call: 'node a = {1, 0}, b = {2, 0}, c = {3, 0}; a.next = &b; b.next = &c; c.next = &b; int x = has_circle(&a), y = has_circle(&a); say("%s", !x || !y ? "no circle found" : a.next == &b && b.next == &c && c.next == &b && a.number == 1 && b.number == 2 && c.number == 3 ? "the same as before" : "it has changed");',
+        expect: "the same as before",
+      },
+    ],
+    functions: ["bool has_circle(node *list)"],
+    tools: "address",
   },
 };
