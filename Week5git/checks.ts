@@ -7,6 +7,9 @@ import { type Case, type Checks } from "../assets/ts/check.js";
 /** What you type for a list of numbers: the 0 at the end stops. */
 const typed = (numbers: number[]): string => [...numbers, 0].join("\n");
 
+/** For `call`: free, even if the program doesn't include stdlib.h. */
+const FREE = "extern void free(void *);";
+
 /** For `call`: follows the arrows from `list` and prints which of the nodes a, b and c it meets. */
 const follow = (list: string): string =>
   `node *p = ${list}; for (int i = 0; i < 4 && p; i++, p = p->next) say("%s -> ", p == &a ? "a" : p == &b ? "b" : p == &c ? "c" : "a new node"); say("%s", p ? "..." : "NULL");`;
@@ -32,6 +35,9 @@ const count = (name: string, numbers: number[], n: number): Case => ({
   stdin: `${typed(numbers)}\n${n}`,
   expect: `sum: ${numbers.reduce((a, b) => a + b, 0)}\n${n} is there ${numbers.filter((x) => x === n).length} times`,
 });
+
+/** E6: comes out as it was typed. */
+const append = (name: string, numbers: number[]): Case => ({ name, stdin: typed(numbers), expect: numbers.join(" ") });
 
 export const checks: Checks = {
   // Stack of plates
@@ -129,5 +135,23 @@ export const checks: Checks = {
       count("all of them", [2, 2, 2, 2, 2, 2], 2),
     ],
     tools: "address",
+  },
+  // Join the end
+  e6: {
+    cases: [
+      append("", [4, 8, 15]),
+      append("only one number", [7]),
+      append("no numbers", []),
+      append("equal numbers", [5, 5, 1, 5]),
+      append("more numbers", Array.from({ length: 20 }, (_, i) => i + 1)),
+      {
+        name: "the first node stays the first one",
+        show: "append(&a, 2), append(&a, 3)",
+        call: `${FREE} node a = {1, 0}; node *x = append(&a, 2); node *y = append(&a, 3); say("%s", x == &a && y == &a ? "both return &a" : "one of them doesn't return &a"); for (node *p = a.next, *next; p; p = next) { next = p->next; free(p); }`,
+        expect: "both return &a",
+      },
+    ],
+    functions: ["node *append(node *list, int number)"],
+    tools: "memory",
   },
 };
