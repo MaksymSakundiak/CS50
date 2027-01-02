@@ -78,6 +78,20 @@ const searchTree = (name: string, levels: Levels, yes: boolean): Case => ({
   expect: String(yes),
 });
 
+/** E12: builds the same search tree and reads it level by level. */
+function levels(name: string, numbers: number[], show?: string): Case {
+  const rows: number[][] = [];
+  const place = (sorted: number[], depth: number): void => {
+    if (!sorted.length) return;
+    const root = sorted[0]; // the first one that was inserted
+    (rows[depth] ??= []).push(root);
+    place(sorted.filter((n) => n < root), depth + 1);
+    place(sorted.filter((n) => n > root), depth + 1);
+  };
+  place(numbers, 0);
+  return { name, show, stdin: typed(numbers), expect: rows.map((r) => r.join(" ")).join("\n") };
+}
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -283,5 +297,18 @@ export const checks: Checks = {
     ],
     functions: ["bool is_search_tree(node *root)"],
     tools: "address",
+  },
+  // Level by level
+  e12: {
+    cases: [
+      levels("", [4, 2, 6, 1, 3, 7]),
+      levels("only a root", [5]),
+      levels("an empty tree", []),
+      levels("one node per level", [1, 2, 3, 4]),
+      levels("with gaps", [10, 5, 20, 7, 15, 6, 16]),
+      levels("the widest level isn't the last one", [8, 4, 12, 2, 6, 10, 14, 1]),
+      levels("100 numbers", Array.from({ length: 100 }, (_, i) => ((i * 37) % 101) + 1), "1 ↵ 38 ↵ 75 ↵ … 100 numbers"),
+    ],
+    tools: "memory",
   },
 };
