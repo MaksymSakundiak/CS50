@@ -39,6 +39,13 @@ const count = (name: string, numbers: number[], n: number): Case => ({
 /** E6: comes out as it was typed. */
 const append = (name: string, numbers: number[]): Case => ({ name, stdin: typed(numbers), expect: numbers.join(" ") });
 
+/** E7: main prepends the numbers, so the last one is the first node. */
+const remove = (name: string, numbers: number[], n: number): Case => ({
+  name,
+  stdin: `${typed(numbers)}\n${n}`,
+  expect: [...numbers].reverse().filter((x) => x !== n).join(" "),
+});
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -152,6 +159,21 @@ export const checks: Checks = {
       },
     ],
     functions: ["node *append(node *list, int number)"],
+    tools: "memory",
+  },
+  // Remove them all
+  e7: {
+    cases: [
+      remove("", [3, 1, 3, 3, 2], 3),
+      remove("the first node", [1, 2, 3], 3),
+      remove("the last node", [1, 2, 3], 1),
+      remove("between two others", [1, 2, 3], 2),
+      remove("several at the beginning", [1, 5, 5, 5], 5),
+      remove("several at the end", [5, 5, 5, 1], 5),
+      remove("nothing is left", [4, 4, 4], 4),
+      remove("a number that isn't there", [1, 2, 3], 9),
+      remove("an empty list", [], 5),
+    ],
     tools: "memory",
   },
 };
