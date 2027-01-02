@@ -46,6 +46,13 @@ const remove = (name: string, numbers: number[], n: number): Case => ({
   expect: [...numbers].reverse().filter((x) => x !== n).join(" "),
 });
 
+/** E8: the list before and after. */
+const reverse = (name: string, numbers: number[]): Case => ({
+  name,
+  stdin: typed(numbers),
+  expect: `prepended: ${[...numbers].reverse().join(" ")}\nreversed:  ${numbers.join(" ")}`,
+});
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -174,6 +181,24 @@ export const checks: Checks = {
       remove("a number that isn't there", [1, 2, 3], 9),
       remove("an empty list", [], 5),
     ],
+    tools: "memory",
+  },
+  // Turn it around
+  e8: {
+    cases: [
+      reverse("", [1, 2, 3]),
+      reverse("two nodes", [1, 2]),
+      reverse("only one node", [5]),
+      reverse("an empty list", []),
+      reverse("more nodes", Array.from({ length: 20 }, (_, i) => i + 1)),
+      {
+        name: "the same nodes, only the arrows change",
+        show: "reverse(&a), when a -> b -> c -> NULL",
+        call: `node a = {1, 0}, b = {2, 0}, c = {3, 0}; a.next = &b; b.next = &c; ${follow("reverse(&a)")}`,
+        expect: "c -> b -> a -> NULL",
+      },
+    ],
+    functions: ["node *reverse(node *list)"],
     tools: "memory",
   },
 };
