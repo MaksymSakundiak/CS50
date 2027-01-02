@@ -10,6 +10,7 @@ My notes and code for Harvard's [CS50x](https://cs50.harvard.edu/x/), plus an in
 | 2 | Arrays | [Week2git](https://maksymsakundiak.github.io/CS50/Week2git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week2git/exercises.html) | [`Week 2/`](Week%202/) |
 | 3 | Algorithms | [Week3git](https://maksymsakundiak.github.io/CS50/Week3git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week3git/exercises.html) | [`Week 3/`](Week%203/) |
 | 4 | Memory | [Week4git](https://maksymsakundiak.github.io/CS50/Week4git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week4git/exercises.html) | [`Week 4/`](Week%204/) |
+| 5 | Data Structures | [Week5git](https://maksymsakundiak.github.io/CS50/Week5git/) | [exercises](https://maksymsakundiak.github.io/CS50/Week5git/exercises.html) | [`Week 5/`](Week%205/) |
 
 Each lecture page has runnable C examples (compiled with clang and `cs50.h` through the free [Compiler Explorer](https://godbolt.org/) API), interactive demos, quick-check quizzes, and links to a practice page with hints, solutions and curated LeetCode / Exercism / HackerRank problems.
 
@@ -27,10 +28,12 @@ CS50/
 │   └── week1.ts         interactive widgets for the notes
 ├── Week 2/, Week2git/   the same for Week 2
 ├── Week 3/, Week3git/   the same for Week 3 (sorts.ts records the algorithms for the demos)
-├── Week 4/, Week4git/   the same for Week 4 (memory.ts draws stack, heap and pointers)
+├── Week 4/, Week4git/   the same for Week 4
+├── Week 5/, Week5git/   the same for Week 5 (structures.ts records the steps, graph.ts draws nodes and arrows)
 ├── assets/
 │   ├── css/style.css    the shared design system (black & white, light/dark)
 │   └── ts/              shared TypeScript: runner, exercise checker, highlighter, quizzes, …
+│                        (memory.ts draws stack, heap and pointers, story.ts shows code line by line)
 ├── templates/week-template/   starting point for a new week
 ├── index.html           home page (week cards come from assets/ts/weeks.ts)
 └── .github/workflows/pages.yml   builds the TypeScript and deploys to GitHub Pages

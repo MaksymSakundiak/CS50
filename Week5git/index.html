@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 5 · Data Structures · CS50 Notes</title>
+  <meta name="description" content="Interactive notes for CS50x Week 5 (Data Structures): queues, stacks, growing arrays, linked lists, binary search trees, hash tables and tries, with step-by-step pictures of every pointer.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="week5.js"></script>
+</head>
+<body data-week="5">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../Week1git/index.html">Week 1</a>
+      <a href="../Week2git/index.html">Week 2</a>
+      <a href="../Week3git/index.html">Week 3</a>
+      <a href="../Week4git/index.html">Week 4</a>
+      <a href="index.html" aria-current="page">Week 5</a>
+      <a href="exercises.html">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/MaksymSakundiak/CS50" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week 5 · Data Structures</p>
+    <ol></ol>
+    <div class="toc-extra">
+      <a href="exercises.html">→ Exercises for this week</a>
+      <a href="https://cs50.harvard.edu/x/notes/5/">↗ Official CS50 notes</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week 5 · Lecture notes</div>
+      <h1>Data Structures</h1>
+      <p class="lead">You know how to ask for memory. Now you'll build things out of it: lists that are never full, trees that find one number in a million with 20 steps, and tables that need only one or two.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="exercises.html">Practice problems <span class="arrow">→</span></a>
+        <a class="pill-link" href="#linked-lists">Straight to linked lists <span class="arrow">↓</span></a>
+        <a class="pill-link" href="https://youtu.be/PmAI76OGE_E">Lecture video <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/5/lecture5.pdf">Slides <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cdn.cs50.net/2025/fall/lectures/5/src5/">David's source code <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/psets/5/">Problem Set 5 <span class="arrow">↗</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>22</b><span>sections</span></div>
+        <div class="stat"><b>22</b><span>interactive demos</span></div>
+        <div class="stat"><b>18</b><span>runnable examples</span></div>
+        <div class="stat"><b>15</b><span>practice problems</span></div>
+      </div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <div class="callout tip">
+      <div class="callout-title">How to read this week</div>
+      <p>Ask every structure the same three questions: how do I <b>find</b> something, how do I <b>add</b> something, and how much <b>memory</b> does it cost? None of them wins all three. In the demos, try to say what happens next before you press Step.</p>
+    </div>
+
+    <!-- ═════════════════════════════════════════ 01 ═════════════════════════════════════════ -->
+    <section class="lesson" id="adt" data-toc-title="What, not how">
+      <h2><span class="num">01</span>Abstract data types: what, not how</h2>
+      <p>A <b>data structure</b> is a way to arrange data in memory. You know two already: the array (many values of the same type, one next to the other) and the struct (different values that belong together). With pointers, you can now invent your own.</p>
+      <p>But another question comes first: what should it be able to <b>do</b>? An <b>abstract data type</b>, or ADT, answers only that. It's like driving a car: you need the steering wheel and the pedals. Whether the motor runs on petrol or electricity is somebody else's business.</p>
+      <div data-widget="adt"></div>
+      <p>From the outside, you can't tell if there's an array in it or a linked list. That's the whole point: you can replace the inside with something better, and the rest of the program doesn't even notice.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ADT</th><th>what you can do</th><th>the rule</th></tr></thead>
+          <tbody>
+            <tr><td><b>queue</b></td><td><code>enqueue</code>, <code>dequeue</code></td><td>first in, first out</td></tr>
+            <tr><td><b>stack</b></td><td><code>push</code>, <code>pop</code></td><td>last in, first out</td></tr>
+            <tr><td><b>dictionary</b></td><td><code>set</code>, <code>get</code>, <code>delete</code></td><td>each key has one value</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/ADT.c</span></div>
+        <p>"We really care about what functionality they have to offer, rather than caring much about how they are implemented under the hood." The rest of this week is about the hood. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/ADT.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">Which of these is an <b>abstract</b> data type?</p>
+        <ul class="quiz-options"><li>An array</li><li>A linked list</li><li>A stack</li><li>A hash table</li></ul>
+        <div class="quiz-explain"><p>"Stack" only says what you can do with it: push and pop. The other three say how the data is arranged in memory.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 02 ═════════════════════════════════════════ -->
+    <section class="lesson" id="queues" data-toc-title="Queues">
+      <h2><span class="num">02</span>Queues: first in, first out</h2>
+      <p>A <b>queue</b> is the line in a store. Whoever comes first is served first: <b>FIFO</b>, First In First Out. Printers and hotlines work like this, because it's fair. There are two operations:</p>
+      <ul>
+        <li><b>enqueue:</b> join the line at its <b>end</b></li>
+        <li><b>dequeue:</b> leave it from the <b>front</b>, because it's your turn</li>
+      </ul>
+      <h3>With an array</h3>
+      <p>The simplest inside is an array, plus a number that says how many people are waiting:</p>
+      <pre class="terminal">#define CAPACITY 100
+
+typedef struct
+{
+    person people[CAPACITY];
+    int size;
+} queue;</pre>
+      <p>There's a catch. When the first person leaves, everybody else has to move one place forward, and that's O(n) for every single customer. It's better if all of them stay where they are, and we remember <b>who's next</b> in a third field, <code>front</code>.</p>
+      <p>Now the free places pile up at the beginning of the array. So behind the last place we simply continue at 0, with the <code>%</code> from Week 1. The line goes around in a circle:</p>
+      <div data-widget="ring"></div>
+<script type="text/x-c" data-file="queue.c" data-run data-hl="38,51">
+#include <stdbool.h>
+#include <stdio.h>
+
+#define CAPACITY 4
+
+typedef struct
+{
+    const char *people[CAPACITY];
+    int front; // the index of the person who's next
+    int size;  // how many people are waiting
+} queue;
+
+bool enqueue(queue *q, const char *person);
+const char *dequeue(queue *q);
+
+int main(void)
+{
+    queue line = {.front = 0, .size = 0};
+
+    enqueue(&line, "Ann");
+    enqueue(&line, "Ben");
+    printf("%s is served\n", dequeue(&line));
+    enqueue(&line, "Cleo");
+
+    while (line.size > 0)
+    {
+        printf("%s is served\n", dequeue(&line));
+    }
+}
+
+// Returns false if the queue is full
+bool enqueue(queue *q, const char *person)
+{
+    if (q->size == CAPACITY)
+    {
+        return false;
+    }
+    q->people[(q->front + q->size) % CAPACITY] = person;
+    q->size++;
+    return true;
+}
+
+// Returns NULL if nobody is waiting
+const char *dequeue(queue *q)
+{
+    if (q->size == 0)
+    {
+        return NULL;
+    }
+    const char *person = q->people[q->front];
+    q->front = (q->front + 1) % CAPACITY;
+    q->size--;
+    return person;
+}
+</script>
+      <p>Two things are new. The functions get the <b>address</b> of the queue, because they have to change it, just like <code>swap</code> last week. And <code>q-&gt;size</code> means: go to the address <code>q</code> and take the field <code>size</code>. You'll get to know this arrow in <a href="#arrow">section 06</a>.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">const isn't constant enough</div>
+        <p>The lecture writes <code>const int CAPACITY = 50;</code>. In C that's still a variable, one you promise not to change. For an array inside a struct, clang lets it through with a warning, but gcc refuses to compile it. <code>#define CAPACITY 50</code> always works, because the word is replaced by the number before the compiler even starts.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/ADT.c</span></div>
+        <p>I first wrote that enqueue means "getting in front of a line". That's how you lose friends: you join at the <b>end</b>. And I noticed the big downside of this version: the number of places is fixed. Too few is bad, and far too many "to be safe" is bad as well. Sections <a href="#growing">05</a> and <a href="#linked-lists">07</a> solve that. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/ADT.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/extra/queue.c">extra/queue.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q"><code>CAPACITY</code> is 5, <code>front</code> is 3 and <code>size</code> is 4. Which place does the next person get?</p>
+        <ul class="quiz-options"><li>2</li><li>3</li><li>4</li><li>7</li></ul>
+        <div class="quiz-explain"><p>(3 + 4) % 5 = 2. The places 3, 4, 0 and 1 are taken, so 2 is the last free one.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e3">E3 · Waiting room</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/queues/"><span class="src">CS50 short</span> Queues</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 03 ═════════════════════════════════════════ -->
+    <section class="lesson" id="stacks" data-toc-title="Stacks">
+      <h2><span class="num">03</span>Stacks: last in, first out</h2>
+      <p>A <b>stack</b> is a pile of clothes: you put something on top, and you take the top one away again. <b>LIFO</b>, Last In First Out. The two operations are called <b>push</b> and <b>pop</b>.</p>
+      <p>Is that fair? No, but often it's exactly what you need. Undo takes back your <b>last</b> change, and the back button goes to the <b>last</b> page. You also know the most important stack already: the one for function calls. The function that was called last is the first one to finish.</p>
+      <p>With an array it's even simpler than a queue. The bottom never moves, so <code>size</code> is all you need: <code>pages[size]</code> is the next free place, and <code>pages[size - 1]</code> is the one on top.</p>
+<script type="text/x-c" data-file="back.c" data-run data-hl="36-37,47-48">
+#include <stdbool.h>
+#include <stdio.h>
+
+#define CAPACITY 50
+
+typedef struct
+{
+    const char *pages[CAPACITY];
+    int size;
+} stack;
+
+bool push(stack *s, const char *page);
+const char *pop(stack *s);
+
+int main(void)
+{
+    stack history = {.size = 0};
+
+    push(&history, "cs50.harvard.edu");
+    push(&history, "cs50.harvard.edu/x/weeks/5");
+    push(&history, "youtube.com");
+
+    // The back button: the last page comes first
+    while (history.size > 0)
+    {
+        printf("%s\n", pop(&history));
+    }
+}
+
+bool push(stack *s, const char *page)
+{
+    if (s->size == CAPACITY)
+    {
+        return false; // full
+    }
+    s->pages[s->size] = page;
+    s->size++;
+    return true;
+}
+
+const char *pop(stack *s)
+{
+    if (s->size == 0)
+    {
+        return NULL; // nothing there
+    }
+    s->size--;
+    return s->pages[s->size];
+}
+</script>
+      <h3>What else is it good for?</h3>
+      <p>The editor in which you write your programs marks brackets that don't match. It uses a stack for that, because whatever was opened <b>last</b> has to be closed <b>first</b>:</p>
+      <div data-widget="brackets"></div>
+      <p>This stack has a fixed number of places as well. With a linked list inside, it's never full: pushing is <a href="#prepend">prepending</a>, and popping removes the first node. Once you've read section 11, have a look at <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/extra/stack.c">extra/stack.c ↗</a>.</p>
+      <div class="callout world">
+        <div class="callout-title">Jack learns the facts</div>
+        <p>In the cartoon from the lecture, Jack always wears the same clothes: he puts the clean ones on top of the pile, and next morning he takes them from the top again. His friend Lou's advice: put them in from one side and take them out from the other. A queue!</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/ADT.c</span></div>
+        <p>My example was a mailbox: the latest message is on top, and that's the one you usually open first. "Maybe stacks don't give us that fairness consequence as the queues do", but which one is better "depends on the problem". <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/ADT.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q"><code>push(1); push(2); pop(); push(3); pop(); pop();</code> In which order do the numbers come out?</p>
+        <ul class="quiz-options"><li>1, 2, 3</li><li>2, 3, 1</li><li>3, 2, 1</li><li>2, 1, 3</li></ul>
+        <div class="quiz-explain"><p>The first <code>pop</code> gives you the 2. Then the 3 lands on top of the 1, so it comes out before it.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e1">E1 · Stack of plates</a>
+        <a class="chip" href="exercises.html#e2">E2 · Balanced brackets</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/stacks/"><span class="src">CS50 short</span> Stacks</a>
+        <a class="chip ext" href="https://www.youtube.com/watch?v=ItAG3s6KIEI"><span class="src">Video</span> Jack Learns the Facts</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 04 ═════════════════════════════════════════ -->
+    <section class="lesson" id="dictionaries" data-toc-title="Dictionaries">
+      <h2><span class="num">04</span>Dictionaries: keys and values</h2>
+      <p>The third ADT is the one you'll use most. A <b>dictionary</b> connects a <b>key</b> with a <b>value</b>: a word with its definition, a username with a profile, or a name with a number:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>key</th><th>value</th></tr></thead>
+          <tbody>
+            <tr><td>Mario</td><td><code>+1-617-555-0100</code></td></tr>
+            <tr><td>Luigi</td><td><code>+1-617-555-0101</code></td></tr>
+            <tr><td>Peach</td><td><code>+1-617-555-0102</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You want to <b>set</b> the value for a key, <b>get</b> it back, and <b>delete</b> a key. In Week 3 you built exactly that, a phone book: an array of structs and a linear search. It works, but it can be much faster. The rest of this page is the way there:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>what's inside</th><th>how do you find a key?</th><th>steps</th></tr></thead>
+          <tbody>
+            <tr><td>array or <a href="#linked-lists">linked list</a></td><td>look at one after the other</td><td>O(n)</td></tr>
+            <tr><td>sorted array</td><td>binary search, but adding a key means moving many others</td><td>O(log n)</td></tr>
+            <tr><td><a href="#bst">binary search tree</a></td><td>left or right at every node</td><td>O(log n), if it's balanced</td></tr>
+            <tr><td><a href="#hash-tables">hash table</a></td><td>calculate where it is</td><td>O(1) on average</td></tr>
+            <tr><td><a href="#tries">trie</a></td><td>follow its letters</td><td>one per letter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">Next week it's one line</div>
+        <p>Python has dictionaries built in: <code>numbers["Mario"] = "+1-617-555-0100"</code>. By the end of this page you'll know what has to happen behind that line.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/ADT.c</span></div>
+        <p>"If we want to associate some value with another, a dictionary would be our go-to type." I'd also noted that some implementations are faster, and others are better when new data keeps coming in. All of them are on this page now. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/ADT.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">You set the key "Mario" twice, with two different numbers. What does <code>get("Mario")</code> return?</p>
+        <ul class="quiz-options"><li>The first number</li><li>The second number</li><li>Both of them</li><li>An error</li></ul>
+        <div class="quiz-explain"><p>Each key exists only once, so the new value replaces the old one. Different keys may have the same value, though.</p></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 05 ═════════════════════════════════════════ -->
+    <section class="lesson" id="growing" data-toc-title="Arrays that grow">
+      <h2><span class="num">05</span>An array that has to grow</h2>
+      <p>Back to the problem with the fixed size. Your array has room for three numbers, and then a fourth one comes along. Can't you just put it behind the third? No, because that memory may belong to something else:</p>
+      <div data-widget="grow"></div>
+      <p>So everything has to move to a larger block. You can do that by hand, or let <code>realloc</code> do all three steps: find a larger block, copy the numbers, free the old block.</p>
+<script type="text/x-c" data-file="list.c" data-run data-hl="18-25">
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    // room for 3 numbers
+    int *list = malloc(3 * sizeof(int));
+    if (list == NULL)
+    {
+        return 1;
+    }
+    list[0] = 1;
+    list[1] = 2;
+    list[2] = 3;
+
+    // Time passes ... and now we need room for 4, while the program is running
+
+    int *tmp = realloc(list, 4 * sizeof(int));
+    if (tmp == NULL)
+    {
+        free(list); // it didn't work, but the old block is still ours
+        return 1;
+    }
+    list = tmp; // no free here! realloc has done that already
+    list[3] = 4;
+
+    for (int i = 0; i < 4; i++)
+    {
+        printf("%i\n", list[i]);
+    }
+    free(list);
+}
+</script>
+      <div class="callout pitfall">
+        <div class="callout-title">Why not list = realloc(list, …)?</div>
+        <p>If there isn't enough memory, <code>realloc</code> returns <code>NULL</code> and leaves the old block alone. Without <code>tmp</code>, you'd overwrite the only pointer to that block with <code>NULL</code>. All your numbers would be lost, and the memory with them.</p>
+      </div>
+      <h3>Larger, but by how much?</h3>
+      <p>If you make room for one more number each time, you copy 1, then 2, then 3, … numbers. You know that sum from selection sort: about n²/2. Is there a better way?</p>
+      <div data-widget="doubling"></div>
+      <p>Yes: <b>double</b> it whenever it's full. Here's how often a number is copied on the way to 1,000,000 numbers, if the block has to move each time:</p>
+      <div class="table-wrap">
+        <table class="sort-table">
+          <thead><tr><th>when it's full, make room for …</th><th>copies</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>1 more</td><td>499,999,500,000</td><td>O(n²)</td></tr>
+            <tr><td>100 more</td><td>4,999,510,000</td><td>still O(n²)</td></tr>
+            <tr><td><b>twice as many</b></td><td><b>1,048,575</b></td><td>O(n)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>With doubling, adding a number costs fewer than 2 copies on average, no matter how many there are. Most additions cost nothing, and a few are expensive. That's called <b>amortized O(1)</b>. The price is some empty space: in the worst case, half of the array.</p>
+      <div class="callout world">
+        <div class="callout-title">Python's list isn't a linked list</div>
+        <p>It sounds like one, but inside there's exactly this: an array that grows by a percentage whenever it's full. Java's <code>ArrayList</code> is more honest about it.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/list.c</span></div>
+        <p>My program printed the right numbers, and then it crashed. After <code>realloc</code> I had called <code>free(listp)</code>, to be a good citizen. But <code>realloc</code> frees the old block by itself, so that was a <b>double free</b>. The repair was to delete one line. (You can watch it in the demo above: "my double free".) <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/list.c">Open file ↗</a> · <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/extra/growing.c">extra/growing.c ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">An array starts with room for 1 number and doubles whenever it's full. How much room does it have after 100 numbers?</p>
+        <ul class="quiz-options"><li>100</li><li>101</li><li>128</li><li>200</li></ul>
+        <div class="quiz-explain"><p>1, 2, 4, 8, 16, 32, 64, 128. It had to grow only 7 times.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="../Week4git/exercises.html#e12">Week 4, E12 · A list that grows</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 06 ═════════════════════════════════════════ -->
+    <section class="lesson" id="arrow" data-toc-title="Nodes and the arrow">
+      <h2><span class="num">06</span>A node, and the arrow</h2>
+      <p>What if the fourth number could go <b>anywhere</b>, wherever there's a free spot? Then the other numbers could stay where they are. But how do you find it again? Each number has to come with a note that says where the next one is: its <b>address</b>. Two values that belong together, that's a job for a struct:</p>
+      <pre class="terminal">typedef struct node
+{
+    int number;
+    struct node *next;
+} node;</pre>
+      <p>Such a struct is called a <b>node</b>. One thing looks odd: why does it say <code>struct node *next</code> and not just <code>node *next</code>? Because the compiler reads from top to bottom. The short name <code>node</code> doesn't exist before the last line. <code>struct node</code> exists from the first line on.</p>
+      <h3>Dot and arrow</h3>
+      <p>You get to the field of a struct with a dot. But what <code>malloc</code> gives you isn't a node, it's the <b>address</b> of a node. So you first have to go there and then take the field: <code>(*list).number</code>. That's something you do all the time, so C has a shorter way to write it: <code>list-&gt;number</code>.</p>
+      <div data-widget="arrows"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>you write</th><th>when</th></tr></thead>
+          <tbody>
+            <tr><td><code>n.number</code></td><td><code>n</code> is a node</td></tr>
+            <tr><td><code>(*p).number</code></td><td><code>p</code> is a <b>pointer</b> to a node</td></tr>
+            <tr><td><code>p-&gt;number</code></td><td>exactly the same as the line above</td></tr>
+          </tbody>
+        </table>
+      </div>
+<script type="text/x-c" data-file="node.c" data-run data-hl="18-20">
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+int main(void)
+{
+    node *list = malloc(sizeof(node));
+    if (list == NULL)
+    {
+        return 1;
+    }
+
+    (*list).number = 1; // go there, then take the field number
+    list->number = 2;   // the same, but easier to read
+    list->next = NULL;  // there's no second node yet
+
+    printf("number: %i\n", list->number);
+    printf("int: %zu bytes, pointer: %zu bytes\n", sizeof(int), sizeof(node *));
+    printf("node: %zu bytes\n", sizeof(node));
+    free(list);
+}
+</script>
+      <div class="callout note">
+        <div class="callout-title">4 + 8 = 16</div>
+        <p>The computer wants a pointer to start at an address that can be divided by 8. So the compiler leaves 4 empty bytes between the two fields, the <b>padding</b>. That's a good reason to always write <code>sizeof(node)</code> and never count the bytes yourself.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/struct.c</span></div>
+        <p>Why is <code>*tmp.number</code> wrong? "Because we need to dereference tmp and THEN go inside of it." The dot is stronger than the star, so C would look for the field first. I'd also written that a node holds "the size of the list". It doesn't: it only knows its own number and where the next node is. No node knows how long the list is. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/struct.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q"><code>p</code> is a pointer to a node. What's the same as <code>(*p).next</code>?</p>
+        <ul class="quiz-options"><li><code>*p.next</code></li><li><code>p.next</code></li><li><code>p-&gt;next</code></li><li><code>&amp;p-&gt;next</code></li></ul>
+        <div class="quiz-explain"><p>The arrow does two things at once: go to the address, then take the field. The first two don't even compile.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e4">E4 · Wire it up</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/structures/"><span class="src">CS50 short</span> Structures</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 07 ═════════════════════════════════════════ -->
+    <section class="lesson" id="linked-lists" data-toc-title="Linked lists">
+      <h2><span class="num">07</span>Linked lists</h2>
+      <p>Connect the nodes like the wagons of a train, and you have a <b>linked list</b>. The list itself is nothing but a pointer to the first node, its <b>head</b>. From there you follow the addresses, until one of them is <code>NULL</code>. That means: no more wagons.</p>
+      <p>Why is that so useful? Add a few numbers to both:</p>
+      <div data-widget="room"></div>
+      <p>The array needs a gap that's large enough for <b>all</b> of its numbers. The list is happy with any gap for a single node. Of course that isn't free: now each number takes 16 bytes instead of 4.</p>
+<script type="text/x-c" data-file="train.c" data-run data-hl="12-15">
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+int main(void)
+{
+    // A node doesn't have to come from malloc. What makes it a list are the addresses
+    node c = {3, NULL};
+    node b = {2, &c};
+    node a = {1, &b};
+    node *list = &a;
+
+    printf("%i is at %p, the next one at %p\n", a.number, &a, a.next);
+    printf("%i is at %p, the next one at %p\n", b.number, &b, b.next);
+    printf("%i is at %p, the next one at %p\n", c.number, &c, c.next);
+
+    // Only list is needed to get to all of them
+    printf("%i %i %i\n", list->number, list->next->number, list->next->next->number);
+}
+</script>
+      <p>Run it and compare the addresses: the second one in each line is the first one of the next line. (<code>(nil)</code> is how Linux prints <code>NULL</code>.)</p>
+      <div class="callout world">
+        <div class="callout-title">Lists you've already used</div>
+        <p>Git stores the history of this website as a linked list. Each commit knows the one before it, and <code>git commit</code> puts a new node at the beginning. Linux keeps all running programs in a linked list, and even <code>malloc</code> uses lists to remember which blocks are free.</p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">How does a program notice that it has reached the last node?</p>
+        <ul class="quiz-options"><li>The number is 0</li><li>The list stores its length</li><li>The next address is smaller</li><li><code>next</code> is <code>NULL</code></li></ul>
+        <div class="quiz-explain"><p>It's the same idea as the <code>\0</code> at the end of a string. If you forget to set it, there's a garbage address in <code>next</code>, and your program walks off into nowhere.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/singly_linked_lists/"><span class="src">CS50 short</span> Singly-Linked Lists</a>
+        <a class="chip ext" href="https://visualgo.net/en/list"><span class="src">VisuAlgo</span> Linked List</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 08 ═════════════════════════════════════════ -->
+    <section class="lesson" id="prepend" data-toc-title="Prepending, step by step">
+      <h2><span class="num">08</span>Prepending, step by step</h2>
+      <p>How do you add a node? The easiest place is the <b>beginning</b>. Every line in this demo changes exactly one value, so take your time. If you only play with one demo on this page, take this one:</p>
+      <div data-widget="prepend"></div>
+      <p>Two lines do the real work:</p>
+      <pre class="terminal">tmp-&gt;next = list;   // the new node points to the old first one
+list = tmp;         // now the list starts at the new node</pre>
+      <p>The order matters! The other way round, you overwrite the only address of the old nodes before you've copied it. That's "the wrong order" in the demo.</p>
+<script type="text/x-c" data-file="struct.c" data-run data-stdin="1\n2\n3" data-hl="26-27">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+int main(void)
+{
+    node *list = NULL;
+
+    for (int i = 0; i < 3; i++)
+    {
+        node *tmp = malloc(sizeof(node));
+        if (tmp == NULL)
+        {
+            return 1;
+        }
+        tmp->number = get_int("n: ");
+        tmp->next = NULL;
+
+        // Prepend the node
+        tmp->next = list;
+        list = tmp;
+
+        // Print the list as it is now
+        for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+        {
+            printf("%i ", ptr->number);
+        }
+        printf("\n");
+    }
+
+    // Give all the nodes back
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+      <p>It doesn't matter how long the list is, prepending is always the same few steps: <b>O(1)</b>. But the numbers come out in <b>reverse</b> order, because the last one is at the front. Just like a stack!</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/struct.c</span></div>
+        <p>In this file I'd left a "TODO: add visual step-by-step representation of the reassignment of the pointer variable values to the website". That's the demo above. The program also needed <code>#include &lt;stdlib.h&gt;</code>, because <code>malloc</code> comes from there, and now it frees its nodes at the end. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/struct.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">You prepend 1, 2, 3 and 4 to an empty list. What do you see when you print it?</p>
+        <ul class="quiz-options"><li>1 2 3 4</li><li>4 3 2 1</li><li>4 1 2 3</li><li>1</li></ul>
+        <div class="quiz-explain"><p>Each new number moves in front of all the others.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e8">E8 · Turn it around</a>
+        <a class="chip ext" href="https://leetcode.com/problems/design-linked-list/"><span class="src">LeetCode 707</span> Design Linked List</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 09 ═════════════════════════════════════════ -->
+    <section class="lesson" id="traverse" data-toc-title="Walking and searching">
+      <h2><span class="num">09</span>Walking through a list</h2>
+      <p>There's no <code>list[2]</code>. The only way to the third node leads through the first two. So you need a pointer that walks from node to node:</p>
+      <div data-widget="walk"></div>
+      <p>You'll often see the same loop written as a <code>for</code>. It says everything in one line: start at the first node, stop at <code>NULL</code>, go to the next one.</p>
+<script type="text/x-c" data-file="walk.c" data-run data-hl="38-44">
+#include <stdbool.h>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+bool search(node *list, int number);
+int length(node *list);
+
+int main(void)
+{
+    node c = {3, NULL};
+    node b = {2, &c};
+    node a = {1, &b};
+    node *list = &a;
+
+    printf("length: %i\n", length(list));
+    printf("3: %s\n", search(list, 3) ? "found" : "not found");
+    printf("9: %s\n", search(list, 9) ? "found" : "not found");
+}
+
+int length(node *list)
+{
+    int n = 0;
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        n++;
+    }
+    return n;
+}
+
+// Linear search, as in Week 3
+bool search(node *list, int number)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        if (ptr->number == number)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+</script>
+      <h3>Searching is O(n), even if the list is sorted</h3>
+      <p>In the worst case, the number is at the very end or not there at all. Binary search doesn't help, because it has to jump to the middle first, and in a list you can't jump.</p>
+      <h3>A list with a list inside</h3>
+      <p>Take the first node away, and what's left is a list again, only a shorter one. So recursion works here as well:</p>
+      <pre class="terminal">int length(node *list)
+{
+    if (list == NULL)
+    {
+        return 0;
+    }
+    return 1 + length(list-&gt;next);
+}</pre>
+      <p>For a long list the loop is better, because every call needs its own place on the stack. But keep the idea in mind. It will save you a lot of work with trees.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/struct.c</span></div>
+        <p>"We create a pointer, and point it to whatever list points to", and then "to the next element, and so on until we reach the NULL pointer". I'd also noted that insertion is O(1). That's only true at the <b>beginning</b>. For any other place, you have to walk there first, and walking is O(n). <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/struct.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">Your linked list is sorted. Why can't you use binary search?</p>
+        <ul class="quiz-options"><li>You can't jump to the middle</li><li>Binary search only works with strings</li><li>The nodes have different sizes</li><li>You can, and it's O(log n)</li></ul>
+        <div class="quiz-explain"><p>To get to the middle, you'd have to walk through half of the list. By then you could have looked at all those numbers anyway.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e5">E5 · Count and add up</a>
+        <a class="chip" href="exercises.html#e9">E9 · Does it ever end?</a>
+        <a class="chip ext" href="https://leetcode.com/problems/middle-of-the-linked-list/"><span class="src">LeetCode 876</span> Middle of the Linked List</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 10 ═════════════════════════════════════════ -->
+    <section class="lesson" id="sorted" data-toc-title="At the end, or in order">
+      <h2><span class="num">10</span>At the end, or in the right place</h2>
+      <p>Do you want to keep the numbers in the order in which they were typed? Then <b>append</b> them: walk to the last node and let it point to the new one. That's O(n) for each number. If you remember the last node in a second pointer, you're there at once, and it's O(1).</p>
+      <p>Or should the list be <b>sorted</b> at all times? Then there are four cases:</p>
+      <ol>
+        <li>The list is <b>empty</b>: the new node is the whole list.</li>
+        <li>The number belongs at the <b>beginning</b>: prepend it.</li>
+        <li>The number belongs at the <b>end</b>: append it.</li>
+        <li>The number belongs <b>between</b> two nodes.</li>
+      </ol>
+      <div data-widget="sorted"></div>
+      <p>Notice that the loop always looks one node <b>ahead</b>, at <code>pt-&gt;next-&gt;number</code>. To squeeze something in, we have to change the node <b>before</b> that place. Once we've walked past it, there's no way back.</p>
+<script type="text/x-c" data-file="linkedl.c" data-run data-stdin="3\n1\n4\n2" data-hl="27,33-34,45,52-53">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+int main(void)
+{
+    node *list = NULL;
+    for (int i = 0; i < 4; i++)
+    {
+        node *p = malloc(sizeof(node));
+        if (p == NULL)
+        {
+            return 1;
+        }
+        p->number = get_int("number: ");
+        p->next = NULL;
+
+        // 1. The list is empty
+        if (list == NULL)
+        {
+            list = p;
+        }
+
+        // 2. It belongs at the beginning
+        else if (p->number < list->number)
+        {
+            p->next = list;
+            list = p;
+        }
+
+        // It belongs somewhere later
+        else
+        {
+            for (node *pt = list; pt != NULL; pt = pt->next)
+            {
+                // 3. At the end
+                if (pt->next == NULL)
+                {
+                    pt->next = p;
+                    break;
+                }
+
+                // 4. Between pt and the node after it
+                else if (p->number < pt->next->number)
+                {
+                    p->next = pt->next;
+                    pt->next = p;
+                    break;
+                }
+            }
+        }
+    }
+
+    for (node *pt = list; pt != NULL; pt = pt->next)
+    {
+        printf("%i ", pt->number);
+    }
+    printf("\n");
+
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+      <p>One number takes up to n steps, so all of them together are O(n²). You've seen this algorithm before: it's <b>insertion sort</b> from Week 3. The only difference is that nothing has to be shifted.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/linkedl.c</span></div>
+        <p>The line with my <code>for</code> loop was inside of the comment by accident. So the program only asked for <b>one</b> number, and since it never printed the list, I didn't notice. Now it asks for four, one for each case. Try <code>3 1 4 2</code>. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/linkedl.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">You insert a 5 between 2 and 8. Which pointer do you have to set <b>first</b>?</p>
+        <ul class="quiz-options"><li>The <code>next</code> of the 5</li><li>The <code>next</code> of the 2</li><li>The <code>next</code> of the 8</li><li>It doesn't matter</li></ul>
+        <div class="quiz-explain"><p>The address of the 8 is only stored in the 2. Copy it into the 5 before you overwrite it. It's the same rule as with prepending: first connect the new node.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e6">E6 · Join the end</a>
+        <a class="chip ext" href="https://leetcode.com/problems/merge-two-sorted-lists/"><span class="src">LeetCode 21</span> Merge Two Sorted Lists</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 11 ═════════════════════════════════════════ -->
+    <section class="lesson" id="delete" data-toc-title="Deleting and cleaning up">
+      <h2><span class="num">11</span>Deleting and cleaning up</h2>
+      <p>To delete a number, find its node, lead the chain <b>around</b> it, and give its memory back:</p>
+      <div data-widget="remove"></div>
+      <p>Again you need the node before. This time it's remembered in <code>before</code>. If there is none, the first node is the one to go, and <code>list</code> itself has to change.</p>
+      <h3>Giving everything back</h3>
+      <p>Every node had its own <code>malloc</code>, so every node needs its own <code>free</code>. That means walking through the list once more, and there's a trap on the way:</p>
+      <div data-widget="unload"></div>
+      <h3>Functions that change a list</h3>
+      <p>After prepending or deleting, a different node may be the first one. But a function only gets a <b>copy</b> of <code>list</code>, as you know from <code>swap</code>. The easiest way out: it <b>returns</b> the new first node, and the caller stores it.</p>
+<script type="text/x-c" data-file="functions.c" data-run data-args="1 2 3 4" data-flags="-g -fsanitize=address" data-hl="20,24-26">
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *prepend(node *list, int number);
+node *delete(node *list, int number);
+void print(node *list);
+void free_list(node *list);
+
+int main(int argc, char *argv[])
+{
+    node *list = NULL;
+    for (int i = 1; i < argc; i++)
+    {
+        list = prepend(list, atoi(argv[i])); // atoi makes an int out of a string
+    }
+    print(list);
+
+    list = delete(list, 3); // in the middle
+    list = delete(list, 4); // the first one
+    list = delete(list, 9); // not there at all
+    print(list);
+    free_list(list);
+}
+
+// Returns the new first node
+node *prepend(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        return list; // no memory left, so the list stays as it is
+    }
+    n->number = number;
+    n->next = list;
+    return n;
+}
+
+// Returns the first node, which may be a different one than before
+node *delete(node *list, int number)
+{
+    node *before = NULL;
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        if (ptr->number == number)
+        {
+            if (before == NULL)
+            {
+                list = ptr->next;
+            }
+            else
+            {
+                before->next = ptr->next;
+            }
+            free(ptr);
+            return list;
+        }
+        before = ptr;
+    }
+    return list;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next; // remember it before the node is gone
+        free(list);
+        list = next;
+    }
+}
+</script>
+      <p>This one runs with AddressSanitizer from Week 4. Press <b>Edit</b>, remove the line <code>free_list(list);</code>, run it again, and it tells you exactly how many bytes are lost.</p>
+      <div class="callout note">
+        <div class="callout-title">The other way: node **</div>
+        <p>You can also pass the <b>address</b> of <code>list</code>, like <code>swap(&amp;x, &amp;y)</code>. Since <code>list</code> is a pointer already, you get a pointer to a pointer: <code>void delete(node **list, int number)</code>. It looks scary, but it's the same idea. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/extra/stack.c">extra/stack.c</a> does it that way.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/list.c, struct.c</span></div>
+        <p>In <code>list.c</code> I'd noted that it's "good practice" to free everything, even though the system takes the memory back when the program quits. And then I forgot it in <code>struct.c</code>. AddressSanitizer found it at once: <code>48 byte(s) leaked in 3 allocation(s)</code>, three nodes with 16 bytes each. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/struct.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">What's wrong with <code>for (node *p = list; p != NULL; p = p-&gt;next) { free(p); }</code>?</p>
+        <ul class="quiz-options"><li>It frees only the first node</li><li>It never ends</li><li><code>p-&gt;next</code> is read after the node has been freed</li><li>Nothing</li></ul>
+        <div class="quiz-explain"><p>After <code>free(p)</code> the node isn't yours any more, but the loop still wants to know its <code>next</code>. It may even work, until one day it doesn't.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e7">E7 · Remove them all</a>
+        <a class="chip ext" href="https://leetcode.com/problems/remove-linked-list-elements/"><span class="src">LeetCode 203</span> Remove Linked List Elements</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 12 ═════════════════════════════════════════ -->
+    <section class="lesson" id="array-or-list" data-toc-title="Array or linked list?">
+      <h2><span class="num">12</span>Array or linked list?</h2>
+      <p>Neither of them is better. Each is good at what the other one is bad at:</p>
+      <div data-widget="versus"></div>
+      <p>The last line is the real strength of a linked list. But read the small print, "when you're already there". Getting there takes O(n).</p>
+      <h3>The same O, and 160 times slower</h3>
+      <p>Adding up all numbers takes n steps with both of them. Does it also take the same time? I measured it on my Mac with 5,000,000 numbers:</p>
+      <div class="table-wrap">
+        <table class="sort-table">
+          <thead><tr><th>adding up 5,000,000 numbers</th><th>time</th></tr></thead>
+          <tbody>
+            <tr><td>array</td><td><b>2.6 ms</b></td></tr>
+            <tr><td>linked list, nodes next to each other in memory</td><td>12.8 ms</td></tr>
+            <tr><td>linked list, nodes all over the place</td><td><b>428.7 ms</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The processor never fetches a single number from memory, it fetches a whole piece of 64 or 128 bytes and keeps it in its <b>cache</b>. In an array, the next numbers are in that piece as well. In a scattered list, it has to wait for memory at nearly every node. So in practice, take an array first, and a linked list when you have a reason.</p>
+      <h3>Doubly linked lists</h3>
+      <p>If every node also knows the one <b>before</b> it, you can walk in both directions. And if you have a pointer to a node, you can take it out at once, without searching for its neighbours:</p>
+<script type="text/x-c" data-file="player.c" data-run data-hl="32-33">
+#include <stdio.h>
+
+typedef struct node
+{
+    const char *song;
+    struct node *previous;
+    struct node *next;
+} node;
+
+int main(void)
+{
+    node a = {"Here Comes the Sun", NULL, NULL};
+    node b = {"Never Gonna Give You Up", NULL, NULL};
+    node c = {"Bohemian Rhapsody", NULL, NULL};
+    a.next = &b;
+    b.previous = &a;
+    b.next = &c;
+    c.previous = &b;
+
+    node *now = &a;
+    printf("playing:  %s\n", now->song);
+
+    now = now->next;
+    printf("next:     %s\n", now->song);
+    now = now->next;
+    printf("next:     %s\n", now->song);
+    now = now->previous;
+    printf("previous: %s\n", now->song);
+
+    // Take the song that's playing out of the list. It's in the middle,
+    // so its two neighbours become neighbours of each other
+    now->previous->next = now->next;
+    now->next->previous = now->previous;
+
+    printf("\nthe playlist is now:\n");
+    for (node *ptr = &a; ptr != NULL; ptr = ptr->next)
+    {
+        printf("- %s\n", ptr->song);
+    }
+}
+</script>
+      <p>The price: 8 more bytes per node, and every change has to update more pointers. The full version, which also works at both ends, is in <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/extra/doubly.c">extra/doubly.c ↗</a>.</p>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">You store the temperature of every day of the year, and you want to look it up by the number of the day. What do you take?</p>
+        <ul class="quiz-options"><li>A linked list</li><li>An array</li><li>A doubly linked list</li><li>A stack</li></ul>
+        <div class="quiz-explain"><p>The number of days is known, nothing is inserted in the middle, and <code>temperature[day]</code> is O(1).</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/doubly_linked_lists/"><span class="src">CS50 short</span> Doubly-Linked Lists</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 13 ═════════════════════════════════════════ -->
+    <section class="lesson" id="trees" data-toc-title="Trees">
+      <h2><span class="num">13</span>Trees</h2>
+      <p>A sorted array is quick to search, but it's hard to add something in the middle. In a linked list it's the other way round. Can you have both? Yes, if each node gets a <b>second pointer</b>.</p>
+      <p>Think of binary search in the numbers 1 to 7. First you look at the 4 in the middle. Then it's either the 2 or the 6, the middle of one half. Now draw a line from each middle to the two that may come next:</p>
+      <pre class="terminal">              4
+            /   \
+           2     6
+          / \   / \
+         1   3 5   7</pre>
+      <p>That's a <b>tree</b>. (In computer science they grow downwards.) The words for its parts come from family trees:</p>
+      <div data-widget="tree"></div>
+      <ul>
+        <li><b>root:</b> the node at the top. Like the head of a list, it's all you need to keep the whole tree.</li>
+        <li><b>child, parent:</b> a node below another one, and the one above it</li>
+        <li><b>leaf:</b> a node without children</li>
+        <li><b>subtree:</b> a node together with everything below it</li>
+        <li><b>height:</b> how many levels there are</li>
+      </ul>
+      <p>If no node has more than two children, it's a <b>binary tree</b>. In C, that's a linked list with two different ways to go on:</p>
+      <pre class="terminal">typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;</pre>
+      <h3>Recursion feels at home here</h3>
+      <p>Each child is the root of a smaller tree. So a function for trees only has to take care of <b>one</b> node, and it leaves the two subtrees to recursion. The base case is the empty tree, <code>NULL</code>:</p>
+<script type="text/x-c" data-file="tree.c" data-run data-hl="48,60">
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+node *create(int number, node *left, node *right);
+int count(node *root);
+int height(node *root);
+void free_tree(node *root);
+
+int main(void)
+{
+    // First the children, then their parent
+    node *two = create(2, create(1, NULL, NULL), create(3, NULL, NULL));
+    node *six = create(6, create(5, NULL, NULL), create(7, NULL, NULL));
+    node *root = create(4, two, six);
+
+    printf("nodes:  %i\n", count(root));
+    printf("height: %i\n", height(root));
+    free_tree(root);
+}
+
+node *create(int number, node *left, node *right)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1); // ends the program, whatever function we're in
+    }
+    n->number = number;
+    n->left = left;
+    n->right = right;
+    return n;
+}
+
+// This node, plus everything on the left, plus everything on the right
+int count(node *root)
+{
+    if (root == NULL)
+    {
+        return 0;
+    }
+    return 1 + count(root->left) + count(root->right);
+}
+
+// This level, plus the higher one of the two subtrees
+int height(node *root)
+{
+    if (root == NULL)
+    {
+        return 0;
+    }
+    int left = height(root->left);
+    int right = height(root->right);
+    return 1 + (left > right ? left : right);
+}
+
+// The children first, because we need the node to find them
+void free_tree(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    free_tree(root->left);
+    free_tree(root->right);
+    free(root);
+}
+</script>
+      <div class="callout world">
+        <div class="callout-title">Trees on your computer</div>
+        <p>Folders contain folders, so your hard disk is a tree. This web page is one too: the browser builds a tree out of its HTML. And in Problem Set 5, you'll build a real family tree.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/tree.c</span></div>
+        <p>This file used to be one line: "TODO: implement a tree data structure for the website". Now it builds the tree from the picture, counts its nodes, measures its height, prints it in four different orders, and even draws it: the tree lies on its side, with the root on the left. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/tree.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">How many nodes can a binary tree with 4 levels have at most?</p>
+        <ul class="quiz-options"><li>8</li><li>15</li><li>16</li><li>4</li></ul>
+        <div class="quiz-explain"><p>1 + 2 + 4 + 8 = 15. Every new level doubles the tree (and adds one). With 20 levels, there's room for more than a million.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e10">E10 · Count the leaves</a>
+        <a class="chip ext" href="https://leetcode.com/problems/maximum-depth-of-binary-tree/"><span class="src">LeetCode 104</span> Maximum Depth of Binary Tree</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 14 ═════════════════════════════════════════ -->
+    <section class="lesson" id="traversals" data-toc-title="Visiting every node">
+      <h2><span class="num">14</span>Visiting every node</h2>
+      <p>You can walk through a list in only one way. In a tree there are several, and the difference is tiny: <b>when</b> do you do something with the node itself? Before its subtrees, between them, or after them?</p>
+      <div data-widget="visit"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>order</th><th>rule</th><th>result</th><th>good for</th></tr></thead>
+          <tbody>
+            <tr><td><b>pre&#8209;order</b></td><td>node, left, right</td><td>4&nbsp;2&nbsp;1&nbsp;3&nbsp;6&nbsp;5&nbsp;7</td><td>copying a tree, printing folders and what's in them</td></tr>
+            <tr><td><b>in&#8209;order</b></td><td>left, node, right</td><td>1&nbsp;2&nbsp;3&nbsp;4&nbsp;5&nbsp;6&nbsp;7</td><td>printing a search tree: it's sorted!</td></tr>
+            <tr><td><b>post&#8209;order</b></td><td>left, right, node</td><td>1&nbsp;3&nbsp;2&nbsp;5&nbsp;7&nbsp;6&nbsp;4</td><td>freeing a tree, adding up the sizes of folders</td></tr>
+            <tr><td><b>level&#8209;order</b></td><td>one level after the other</td><td>4&nbsp;2&nbsp;6&nbsp;1&nbsp;3&nbsp;5&nbsp;7</td><td>finding the nearest node first</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The first three functions have the same three lines, only in a different order. The fourth one doesn't use recursion at all. It needs a <b>queue</b>: whoever is at the front gets printed, and then sends their children to the end of the line.</p>
+<script type="text/x-c" data-file="orders.c" data-run data-hl="38-40,49-51,60-62">
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+void preorder(node *root);
+void inorder(node *root);
+void postorder(node *root);
+
+int main(void)
+{
+    node one = {1, NULL, NULL};
+    node three = {3, NULL, NULL};
+    node five = {5, NULL, NULL};
+    node seven = {7, NULL, NULL};
+    node two = {2, &one, &three};
+    node six = {6, &five, &seven};
+    node four = {4, &two, &six};
+
+    preorder(&four);
+    printf("\n");
+    inorder(&four);
+    printf("\n");
+    postorder(&four);
+    printf("\n");
+}
+
+void preorder(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    printf("%i ", root->number);
+    preorder(root->left);
+    preorder(root->right);
+}
+
+void inorder(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    inorder(root->left);
+    printf("%i ", root->number);
+    inorder(root->right);
+}
+
+void postorder(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    postorder(root->left);
+    postorder(root->right);
+    printf("%i ", root->number);
+}
+</script>
+      <p>Each node is visited exactly once, so all four are Θ(n). The level-order version with its queue is in <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/tree.c">tree.c ↗</a>.</p>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">You want to free all the nodes of a tree. Which order is the right one?</p>
+        <ul class="quiz-options"><li>pre-order</li><li>in-order</li><li>post-order</li><li>It doesn't matter</li></ul>
+        <div class="quiz-explain"><p>The children have to go first. After <code>free(root)</code>, you may not look at <code>root-&gt;left</code> or <code>root-&gt;right</code> any more.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e12">E12 · Level by level</a>
+        <a class="chip ext" href="https://leetcode.com/problems/binary-tree-inorder-traversal/"><span class="src">LeetCode 94</span> Binary Tree Inorder Traversal</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 15 ═════════════════════════════════════════ -->
+    <section class="lesson" id="bst" data-toc-title="Binary search trees">
+      <h2><span class="num">15</span>Binary search trees</h2>
+      <p>Now add one rule: for <b>every</b> node, everything in its left subtree is smaller, and everything in its right subtree is larger. That's a <b>binary search tree</b>, or BST for short. Look how little of it you need to see to find a number:</p>
+      <div data-widget="bst"></div>
+      <p>Each comparison gets rid of a whole subtree. In a well-built tree that's half of what's left, like tearing the phone book in half in Week 0. And adding a number is easy as well: search for it, and where you fall off the tree, there's its place. Nothing has to be moved.</p>
+      <div class="table-wrap">
+        <table class="sort-table">
+          <thead><tr><th>numbers in the tree</th><th>levels, if it's perfect</th></tr></thead>
+          <tbody>
+            <tr><td>7</td><td>3</td></tr>
+            <tr><td>1,000</td><td>10</td></tr>
+            <tr><td>1,000,000</td><td>20</td></tr>
+            <tr><td>1,000,000,000</td><td>30</td></tr>
+          </tbody>
+        </table>
+      </div>
+<script type="text/x-c" data-file="bst.c" data-run data-hl="47,51,64,68">
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+node *insert(node *root, int number);
+bool search(node *root, int number);
+void print_sorted(node *root);
+void free_tree(node *root);
+
+int main(void)
+{
+    int numbers[] = {4, 2, 6, 1, 3, 5, 7};
+    node *tree = NULL;
+    for (int i = 0; i < 7; i++)
+    {
+        tree = insert(tree, numbers[i]);
+    }
+
+    print_sorted(tree);
+    printf("\n5: %s\n", search(tree, 5) ? "found" : "not found");
+    printf("8: %s\n", search(tree, 8) ? "found" : "not found");
+    free_tree(tree);
+}
+
+// Returns the root of the tree with the new number in it
+node *insert(node *root, int number)
+{
+    if (root == NULL)
+    {
+        // we've fallen off the tree: here's the right place
+        node *n = calloc(1, sizeof(node)); // calloc sets both pointers to NULL
+        if (n != NULL)
+        {
+            n->number = number;
+        }
+        return n;
+    }
+    if (number < root->number)
+    {
+        root->left = insert(root->left, number);
+    }
+    else if (number > root->number)
+    {
+        root->right = insert(root->right, number);
+    }
+    return root; // the same root as before
+}
+
+bool search(node *root, int number)
+{
+    if (root == NULL)
+    {
+        return false;
+    }
+    else if (number < root->number)
+    {
+        return search(root->left, number);
+    }
+    else if (number > root->number)
+    {
+        return search(root->right, number);
+    }
+    else
+    {
+        return true;
+    }
+}
+
+void print_sorted(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    print_sorted(root->left);
+    printf("%i ", root->number);
+    print_sorted(root->right);
+}
+
+void free_tree(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    free_tree(root->left);
+    free_tree(root->right);
+    free(root);
+}
+</script>
+      <h3>Deleting has three cases</h3>
+      <ol>
+        <li>The node is a <b>leaf</b>: simply remove it.</li>
+        <li>It has <b>one child</b>: the child moves up and takes its place.</li>
+        <li>It has <b>two children</b>: overwrite its number with the next larger one, and delete that one further down. Where's the next larger one? One step to the right, then to the left as far as possible.</li>
+      </ol>
+      <p>Press "4 2 6 1 3 5 7" in the demo and delete first 1, then 2, then 4. That's one of each.</p>
+      <div class="callout pitfall">
+        <div class="callout-title">The rule is about the whole subtree</div>
+        <pre class="terminal">      4
+     / \
+    2   6
+   / \
+  1   5</pre>
+        <p>2 is smaller than 5, and 2 is smaller than 4, so every child is on the correct side of its parent. It's still <b>not</b> a search tree: the 5 is in the left subtree of 4, where everything has to be smaller than 4. If you search for 5, you turn right at the root and never find it.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/bst.c</span></div>
+        <p>Another "TODO: implement a binary search tree" that's done. The file can insert, search, delete (all three cases) and print the numbers in order. It also shows what goes wrong with 1, 2, 3, and that's the next section. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/bst.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">You search for 5 in the tree from the demo (4 2 6 1 3 5 7). Which nodes do you look at?</p>
+        <ul class="quiz-options"><li>1, 2, 3, 4, 5</li><li>5</li><li>4, 2, 6, 5</li><li>4, 6, 5</li></ul>
+        <div class="quiz-explain"><p>5 is larger than 4, so go right. It's smaller than 6, so go left. There it is.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e11">E11 · Is it a search tree?</a>
+        <a class="chip ext" href="https://leetcode.com/problems/search-in-a-binary-search-tree/"><span class="src">LeetCode 700</span> Search in a Binary Search Tree</a>
+        <a class="chip ext" href="https://visualgo.net/en/bst"><span class="src">VisuAlgo</span> Binary Search Tree</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 16 ═════════════════════════════════════════ -->
+    <section class="lesson" id="balance" data-toc-title="Keep your balance">
+      <h2><span class="num">16</span>Keep your balance</h2>
+      <p>"O(log n)" comes with a condition: the tree mustn't get too deep. And nobody promises that. Insert 1, 2, 3, 4, … in this order, and every number goes to the right of the one before. Can you repair this tree?</p>
+      <div data-widget="balance"></div>
+      <p>The trick is called <b>rotation</b>: a child moves up, its parent moves down. From left to right, the order stays the same, so it's still a search tree. In code it's just two pointers:</p>
+<script type="text/x-c" data-file="rotate.c" data-run data-hl="30-32">
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+node *rotate_left(node *root);
+void draw(node *root, int level);
+
+int main(void)
+{
+    // What you get when you insert 1, 2, 3 in this order
+    node three = {3, NULL, NULL};
+    node two = {2, NULL, &three};
+    node one = {1, NULL, &two};
+    node *root = &one;
+    draw(root, 0);
+
+    root = rotate_left(root);
+    printf("\nafter the rotation:\n");
+    draw(root, 0);
+}
+
+// Lifts the right child up and returns it as the new root
+node *rotate_left(node *root)
+{
+    node *up = root->right;
+    root->right = up->left; // whatever was between the two changes sides
+    up->left = root;
+    return up;
+}
+
+// Draws the tree lying on its side: tilt your head to the left
+void draw(node *root, int level)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    draw(root->right, level + 1);
+    for (int i = 0; i < level; i++)
+    {
+        printf("    ");
+    }
+    printf("%i\n", root->number);
+    draw(root->left, level + 1);
+}
+</script>
+      <p>Nobody does that by hand, of course. <b>AVL trees</b> and <b>red-black trees</b> check their balance after every change and rotate when it's necessary. So they never get deeper than O(log n), no matter what you insert.</p>
+      <div class="callout world">
+        <div class="callout-title">Who uses them?</div>
+        <p>Java's <code>TreeMap</code> and usually C++'s <code>std::map</code> are red-black trees. Databases use <b>B-trees</b>, where a node can have hundreds of children instead of two. They're so flat that a few steps are enough for millions of rows. You'll meet them again in Week 7.</p>
+      </div>
+      <div class="quiz" data-answer="3">
+        <p class="quiz-q">You insert the numbers 1 to 1,000 in this order, without any balancing. At how many nodes do you look when you search for 1,000?</p>
+        <ul class="quiz-options"><li>10</li><li>500</li><li>1</li><li>1,000</li></ul>
+        <div class="quiz-explain"><p>There's only a right child at each node, so the tree has turned into a linked list. Balanced, it would be at most 10.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/"><span class="src">LeetCode 108</span> Convert Sorted Array to Binary Search Tree</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 17 ═════════════════════════════════════════ -->
+    <section class="lesson" id="hashing" data-toc-title="Hash functions">
+      <h2><span class="num">17</span>Hashing: calculate, don't search</h2>
+      <p>O(log n) is great. Can we get down to O(1)? Then there's no time for searching. We have to <b>know</b> where something is.</p>
+      <p>Imagine sorting a deck of cards into four buckets, one for each suit. You look at a card and know its bucket, without comparing it to any other card. That's <b>hashing</b>: a <b>hash function</b> turns a key into a number, and the remainder tells you the bucket:</p>
+      <pre class="terminal">bucket = hash(key) % number_of_buckets</pre>
+      <p>For the names in the lecture, the first letter decides: <code>toupper(name[0]) - 'A'</code> is 12 for Mario and 11 for Luigi. That's one way to do it. Here are six:</p>
+      <div data-widget="hash"></div>
+      <h3>What makes a good hash function?</h3>
+      <ul>
+        <li>The same key <b>always</b> gives the same number. Otherwise you'd never find it again.</li>
+        <li>It's <b>fast</b>, because you need it every single time.</li>
+        <li>It <b>spreads</b> the keys evenly over all buckets. For that it has to look at the whole key, not just the beginning.</li>
+      </ul>
+      <p>Choose "player1 to player100" and then "first letter" in the demo to see how badly it can go.</p>
+<script type="text/x-c" data-file="hash.c" data-run data-stdin="Mario" data-hl="22,31,42">
+#include <cs50.h>
+#include <ctype.h>
+#include <stdio.h>
+
+#define BUCKETS 32
+
+unsigned int first_letter(const char *key);
+unsigned int sum_of_letters(const char *key);
+unsigned int times_31(const char *key);
+
+int main(void)
+{
+    const char *key = get_string("Key: ");
+    printf("first letter:    bucket %u\n", first_letter(key) % BUCKETS);
+    printf("sum of letters:  bucket %u\n", sum_of_letters(key) % BUCKETS);
+    printf("times 31:        bucket %u\n", times_31(key) % BUCKETS);
+}
+
+// (unsigned char), because the chars of é, for example, are negative
+unsigned int first_letter(const char *key)
+{
+    return toupper((unsigned char) key[0]) - 'A';
+}
+
+// "listen" and "silent" get the same number
+unsigned int sum_of_letters(const char *key)
+{
+    unsigned int hash = 0;
+    for (int i = 0; key[i] != '\0'; i++)
+    {
+        hash += (unsigned char) key[i];
+    }
+    return hash;
+}
+
+// Now the order matters as well
+unsigned int times_31(const char *key)
+{
+    unsigned int hash = 0;
+    for (int i = 0; key[i] != '\0'; i++)
+    {
+        hash = hash * 31 + (unsigned char) key[i];
+    }
+    return hash;
+}
+</script>
+      <p>Two words in there deserve a closer look:</p>
+      <ul>
+        <li><code>unsigned int</code> has no negative numbers, so there's never a negative bucket. If a hash gets too large, it starts again at 0. That doesn't hurt, because it happens in the same way every time.</li>
+        <li><code>const char *</code> is a promise: this function only reads the string and won't change it.</li>
+      </ul>
+      <div class="callout pitfall">
+        <div class="callout-title">For Speller, write your own</div>
+        <p>CS50 is clear about it: "The hash function you write should ultimately be your own, not one you search for online." These six are here so that you understand what makes one good or bad. Then close this page and invent one yourself.</p>
+      </div>
+      <div class="callout world">
+        <div class="callout-title">The big brothers</div>
+        <p><b>Cryptographic</b> hash functions such as SHA-256 do something similar, but nobody can calculate the key back from the number. Websites use special ones to store passwords, and with SHA-256 you can check whether a download has arrived unchanged. For a hash table they'd be far too slow.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/hashmap.c</span></div>
+        <p>My TODO was to show "different ways that we can implement the hashing function". The file compares the six from the demo. With 24 names, nearly all of them do fine: a search takes 1.2 to 1.6 steps on average (only "length" needs 3.9). But with <code>player1</code> to <code>player100</code> in 128 buckets, "first letter" and "three letters" need 50.5 steps, and "times 31" only 1.3. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/hashmap.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">Somebody suggests <code>return rand();</code> as a hash function, because it spreads the keys so nicely. What's the problem?</p>
+        <ul class="quiz-options"><li>It's too slow</li><li>You won't find anything again</li><li><code>rand</code> can be negative</li><li>There isn't one</li></ul>
+        <div class="quiz-explain"><p>When you store Mario, you get one number, and when you search for him, you get a different one. A hash may <b>look</b> random, but it has to be the same each time.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e13">E13 · 52 cards, 52 buckets</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/hash_tables/"><span class="src">CS50 short</span> Hash Tables</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 18 ═════════════════════════════════════════ -->
+    <section class="lesson" id="hash-tables" data-toc-title="Hash tables">
+      <h2><span class="num">18</span>Hash tables</h2>
+      <p>Now everything comes together. A <b>hash table</b> is an <b>array</b> of buckets, and each bucket is a <b>linked list</b>. The array takes you to the right list in a single step, and the list always has room for one more.</p>
+      <div data-widget="table"></div>
+      <p>Two keys in one bucket are called a <b>collision</b>. That's not a disaster: you walk through a short list, and that's it. It's also impossible to avoid. With 26 buckets and only 7 names, the chance that two of them meet is already 59%, even if the hash function is perfect. It's the same surprise as with birthdays: in a group of 23 people, two probably have the same one.</p>
+      <h3>So how fast is it?</h3>
+      <p>With n keys in k buckets, there are about n/k keys in each list. That's the <b>load factor</b>. With 26 buckets and a million names it would be 38,000, and strictly speaking that's O(n) again. So the table has to <b>grow</b>, like the array in <a href="#growing">section 05</a>: as soon as there are as many keys as buckets, double the buckets and put every key into its new place. Then the lists stay short, and a search is <b>O(1) on average</b>.</p>
+      <p>The worst case is still there: if all keys land in the same bucket, you have one long linked list, and that's O(n).</p>
+<script type="text/x-c" data-file="phonebook.c" data-run data-flags="-g -fsanitize=address" data-hl="41,61-62,69">
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define BUCKETS 8
+
+typedef struct node
+{
+    const char *name;   // the key
+    const char *number; // the value
+    struct node *next;
+} node;
+
+unsigned int hash(const char *name);
+bool set(node *table[], const char *name, const char *number);
+const char *get(node *table[], const char *name);
+void free_table(node *table[]);
+
+int main(void)
+{
+    node *table[BUCKETS] = {NULL}; // 8 empty linked lists
+
+    set(table, "Mario", "+1-617-555-0100");
+    set(table, "Luigi", "+1-617-555-0101");
+    set(table, "Peach", "+1-617-555-0102");
+    set(table, "Mario", "+1-617-555-0199"); // he has a new number
+
+    const char *names[] = {"Mario", "Peach", "Bowser"};
+    for (int i = 0; i < 3; i++)
+    {
+        const char *number = get(table, names[i]);
+        printf("%s: %s\n", names[i], number != NULL ? number : "not found");
+    }
+    free_table(table);
+}
+
+// Returns false if there's no memory left
+bool set(node *table[], const char *name, const char *number)
+{
+    unsigned int bucket = hash(name) % BUCKETS;
+
+    // Is the name there already? Then only its number changes
+    for (node *ptr = table[bucket]; ptr != NULL; ptr = ptr->next)
+    {
+        if (strcmp(ptr->name, name) == 0)
+        {
+            ptr->number = number;
+            return true;
+        }
+    }
+
+    // Otherwise prepend a new node
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        return false;
+    }
+    n->name = name;
+    n->number = number;
+    n->next = table[bucket];
+    table[bucket] = n;
+    return true;
+}
+
+// Returns the number, or NULL if the name isn't in the table
+const char *get(node *table[], const char *name)
+{
+    for (node *ptr = table[hash(name) % BUCKETS]; ptr != NULL; ptr = ptr->next)
+    {
+        if (strcmp(ptr->name, name) == 0)
+        {
+            return ptr->number;
+        }
+    }
+    return NULL;
+}
+
+unsigned int hash(const char *name)
+{
+    unsigned int hash = 0;
+    for (int i = 0; name[i] != '\0'; i++)
+    {
+        hash = hash * 31 + (unsigned char) name[i];
+    }
+    return hash;
+}
+
+void free_table(node *table[])
+{
+    for (int i = 0; i < BUCKETS; i++)
+    {
+        while (table[i] != NULL)
+        {
+            node *next = table[i]->next;
+            free(table[i]);
+            table[i] = next;
+        }
+    }
+}
+</script>
+      <div class="callout world">
+        <div class="callout-title">When somebody wants the worst case</div>
+        <p>In 2011, two researchers showed how to paralyse a web server with surprisingly little data. They sent it thousands of keys that all land in the <b>same</b> bucket. That's why Python mixes a secret random number into the hashes of strings, a new one each time it starts. And Java's <code>HashMap</code> turns a list that gets too long into a balanced tree.</p>
+      </div>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/hashmap.c</span></div>
+        <p>My version is a complete dictionary: <code>set</code>, <code>get</code> and <code>delete</code>, its own copies of all strings, and a table that doubles when it's full. It even takes the hash function as an argument (a pointer to a <b>function</b>!), so that I could compare them. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/hashmap.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">3,000 names are spread evenly over 1,000 buckets. How many names do you have to look at, at most, to find one?</p>
+        <ul class="quiz-options"><li>1</li><li>1,000</li><li>3</li><li>3,000</li></ul>
+        <div class="quiz-explain"><p>The hash function takes you to one list, and it has 3,000 / 1,000 = 3 names. The other 2,997 don't matter.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e14">E14 · How often?</a>
+        <a class="chip ext" href="https://leetcode.com/problems/design-hashmap/"><span class="src">LeetCode 706</span> Design HashMap</a>
+        <a class="chip ext" href="https://leetcode.com/problems/valid-anagram/"><span class="src">LeetCode 242</span> Valid Anagram</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 19 ═════════════════════════════════════════ -->
+    <section class="lesson" id="probing" data-toc-title="Without lists: probing">
+      <h2><span class="num">19</span>Without lists: linear probing</h2>
+      <p>There's another way to deal with collisions, and it doesn't need any pointers. Everything goes into the array itself. If a place is taken, you try the <b>next</b> one, until there's a free one:</p>
+      <div data-widget="probing"></div>
+      <p>Searching works in the same way: start at <code>number % 11</code> and go on until you find the number, or until you get to an <b>empty</b> place. Then you can stop, because if the number were in the table, it would have been put here.</p>
+      <p>That makes deleting tricky. If the 26 left an empty place behind, the search for 37 would stop too early. So the place gets a mark, "deleted": a search walks past it, but a new number may use it.</p>
+<script type="text/x-c" data-file="probing.c" data-run data-hl="28-32">
+#include <stdio.h>
+
+#define CAPACITY 11
+#define EMPTY -1
+
+void insert(int table[], int number);
+
+int main(void)
+{
+    int table[CAPACITY];
+    for (int i = 0; i < CAPACITY; i++)
+    {
+        table[i] = EMPTY;
+    }
+
+    int numbers[] = {15, 26, 37, 8, 20}; // 15, 26 and 37 all want place 4
+    for (int i = 0; i < 5; i++)
+    {
+        insert(table, numbers[i]);
+    }
+    printf("\n");
+}
+
+// Only for numbers from 0 on, and only as long as the table isn't full
+void insert(int table[], int number)
+{
+    int place = number % CAPACITY;
+    while (table[place] != EMPTY)
+    {
+        printf("%i: place %i is taken\n", number, place);
+        place = (place + 1) % CAPACITY; // after the last place comes 0
+    }
+    table[place] = number;
+    printf("%i goes to place %i\n", number, place);
+}
+</script>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>linked lists ("chaining")</th><th>linear probing</th></tr></thead>
+          <tbody>
+            <tr><td><b>extra memory</b></td><td>a pointer for every key</td><td>none, but some places have to stay empty</td></tr>
+            <tr><td><b>can it be full?</b></td><td>no, the lists just get longer</td><td>yes, so it should grow when it's about 70% full</td></tr>
+            <tr><td><b>deleting</b></td><td>as in any linked list</td><td>needs the mark "deleted"</td></tr>
+            <tr><td><b>cache</b></td><td>the nodes are scattered</td><td>neighbours in memory: often faster</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Python's <code>dict</code> works without lists, too. But it doesn't take the <i>next</i> place, it jumps around, so that no long blocks (<b>clusters</b>) build up. My version with searching and deleting is in <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/extra/probing.c">extra/probing.c ↗</a>.</p>
+      <div class="quiz" data-answer="1">
+        <p class="quiz-q">A table has 11 places. Only the places 4, 5 and 7 are taken. Where does 37 go?</p>
+        <ul class="quiz-options"><li>Place 4</li><li>Place 6</li><li>Place 8</li><li>Place 0</li></ul>
+        <div class="quiz-explain"><p>37 % 11 = 4. That's taken, 5 is taken as well, and 6 is free.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip ext" href="https://leetcode.com/problems/design-hashset/"><span class="src">LeetCode 705</span> Design HashSet</a>
+        <a class="chip ext" href="https://visualgo.net/en/hashtable"><span class="src">VisuAlgo</span> Hash Table</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 20 ═════════════════════════════════════════ -->
+    <section class="lesson" id="tries" data-toc-title="Tries">
+      <h2><span class="num">20</span>Tries: a tree of letters</h2>
+      <p>One last idea: what if the word itself was the way? In a <b>trie</b> (from re<b>trie</b>val, but most people say "try"), every node is an <b>array with 26 pointers</b>, one for each letter. To find a word, you follow its letters:</p>
+      <div data-widget="trie"></div>
+      <pre class="terminal">typedef struct node
+{
+    bool is_word;              // does a word end here?
+    struct node *children[26]; // children[0] is A, children[1] is B, …
+} node;</pre>
+      <p>The words aren't stored anywhere, they <b>are</b> the paths. That's why each node has to remember if a word ends there. Otherwise you couldn't tell TOAD, which was inserted, from TOA, which is only on the way.</p>
+<script type="text/x-c" data-file="trie.c" data-run data-hl="48,50,59,65">
+#include <ctype.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    bool is_word;
+    struct node *children[26];
+} node;
+
+bool insert(node *root, const char *word);
+bool search(node *root, const char *word);
+void free_trie(node *root);
+
+int main(void)
+{
+    node *root = calloc(1, sizeof(node)); // all 26 pointers are NULL, is_word is false
+    if (root == NULL)
+    {
+        return 1;
+    }
+    insert(root, "Tom");
+    insert(root, "Toad");
+    insert(root, "Toadette");
+
+    printf("Toad: %s\n", search(root, "Toad") ? "found" : "not found");
+    printf("Toa:  %s\n", search(root, "Toa") ? "found" : "not found");
+    printf("Max:  %s\n", search(root, "Max") ? "found" : "not found");
+    free_trie(root);
+}
+
+// Only for the letters A to Z
+bool insert(node *root, const char *word)
+{
+    node *n = root;
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        int letter = toupper(word[i]) - 'A';
+        if (n->children[letter] == NULL)
+        {
+            n->children[letter] = calloc(1, sizeof(node));
+            if (n->children[letter] == NULL)
+            {
+                return false;
+            }
+        }
+        n = n->children[letter]; // one level down
+    }
+    n->is_word = true;
+    return true;
+}
+
+bool search(node *root, const char *word)
+{
+    node *n = root;
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        n = n->children[toupper(word[i]) - 'A'];
+        if (n == NULL)
+        {
+            return false; // no word goes on like this
+        }
+    }
+    return n->is_word;
+}
+
+void free_trie(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    for (int i = 0; i < 26; i++)
+    {
+        free_trie(root->children[i]);
+    }
+    free(root);
+}
+</script>
+      <h3>O(1)? Really?</h3>
+      <p>Finding TOADETTE takes 8 steps, with 4 words in the trie or with 4 million. It only depends on the length of the word, and words don't get longer when there are more of them. The longest one in English dictionaries has 45 letters. So when you look at n, the number of words, it's constant.</p>
+      <h3>And where's the catch?</h3>
+      <p>The memory. 26 pointers with 8 bytes each, plus the bool and its padding, that's <b>216 bytes for every node</b>, and nearly all of it is <code>NULL</code>. So use a trie for what only a trie can do: finding all words that <b>begin</b> with the same letters. That's how autocomplete works. And if you walk through it from left to right, the words are in alphabetical order.</p>
+      <div class="callout mine">
+        <div class="callout-title">From my notes <span class="file">Week 5/trie.c</span></div>
+        <p>The last TODO, "implement a trie data structure". Mine can also delete words, complete a beginning (<code>to</code> gives you TOAD, TOADETTE, TOM) and count its own nodes: 4 short words need 13 of them, and that's 2,808 bytes. <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/trie.c">Open file ↗</a></p>
+      </div>
+      <div class="quiz" data-answer="0">
+        <p class="quiz-q">The trie contains TOM and TOAD. What happens when you search for TOA?</p>
+        <ul class="quiz-options"><li>The path exists, but no word ends there: not found</li><li>Found, because TOAD contains it</li><li>The program crashes</li><li>You get TOAD</li></ul>
+        <div class="quiz-explain"><p>All three letters lead to a node, but its <code>is_word</code> is <code>false</code>.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Practice</span>
+        <a class="chip" href="exercises.html#e15">E15 · Autocomplete</a>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/tries/"><span class="src">CS50 short</span> Tries</a>
+        <a class="chip ext" href="https://leetcode.com/problems/implement-trie-prefix-tree/"><span class="src">LeetCode 208</span> Implement Trie</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 21 ═════════════════════════════════════════ -->
+    <section class="lesson" id="which" data-toc-title="Which one is the best?">
+      <h2><span class="num">21</span>Which one is the best?</h2>
+      <p>First the theory. How many steps does it take to find one name?</p>
+      <div data-widget="steps"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>search</th><th>insert</th><th>sorted?</th><th>extra memory</th></tr></thead>
+          <tbody>
+            <tr><td><b>array</b></td><td>O(n)</td><td>O(1) at the end</td><td>no</td><td>none</td></tr>
+            <tr><td><b>sorted array</b></td><td>O(log n)</td><td>O(n)</td><td>yes</td><td>none</td></tr>
+            <tr><td><b>linked list</b></td><td>O(n)</td><td>O(1) at the beginning</td><td>no</td><td>1 pointer each</td></tr>
+            <tr><td><b>balanced search tree</b></td><td>O(log n)</td><td>O(log n)</td><td>yes</td><td>2 pointers each</td></tr>
+            <tr><td><b>hash table</b></td><td>O(1) on average</td><td>O(1) on average</td><td>no</td><td>1 pointer each, and the buckets</td></tr>
+            <tr><td><b>trie</b></td><td>O(length of the word)</td><td>O(length of the word)</td><td>yes</td><td>up to 216 bytes per letter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>And in real life?</h3>
+      <p>I let all six race against each other on my Mac, with random words and <a href="https://github.com/MaksymSakundiak/CS50/blob/main/Week%205/extra/race.c">extra/race.c ↗</a>. This is the average time for <b>one</b> search, in nanoseconds (billionths of a second):</p>
+      <div class="table-wrap">
+        <table class="sort-table">
+          <thead><tr><th></th><th>1,000 words</th><th>100,000 words</th><th>bytes per word</th></tr></thead>
+          <tbody>
+            <tr><td>linked list</td><td>1,159 ns</td><td>112,903 ns</td><td>24</td></tr>
+            <tr><td>array</td><td>1,042 ns</td><td>101,090 ns</td><td>11</td></tr>
+            <tr><td>binary search tree</td><td>87 ns</td><td>204 ns</td><td>32</td></tr>
+            <tr><td>sorted array</td><td>82 ns</td><td>175 ns</td><td>11</td></tr>
+            <tr><td>trie</td><td>24 ns</td><td>85 ns</td><td><b>989</b></td></tr>
+            <tr><td>hash table</td><td>37 ns</td><td><b>45 ns</b></td><td>32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>With 100 times as many words, the array and the list needed about 97 times as long. The hash table hardly noticed. The trie got slower although it takes no more steps, because so much memory doesn't fit into the cache. And look at the first column: with only 1,000 words, even the slowest one needs just a thousandth of a <b>millisecond</b>. For small amounts of data, take the simplest one.</p>
+      <h3>My cheat sheet for choosing</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>you want to …</th><th>take a …</th></tr></thead>
+          <tbody>
+            <tr><td>get to number i, or walk through everything</td><td><b>array</b></td></tr>
+            <tr><td>find something by its name, fast</td><td><b>hash table</b></td></tr>
+            <tr><td>keep everything sorted, or get all values from a to b</td><td><b>balanced search tree</b></td></tr>
+            <tr><td>insert and delete right where you are</td><td><b>doubly linked list</b></td></tr>
+            <tr><td>serve whoever came first</td><td><b>queue</b></td></tr>
+            <tr><td>go back to the last thing</td><td><b>stack</b></td></tr>
+            <tr><td>find all words that begin with …</td><td><b>trie</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="quiz" data-answer="2">
+        <p class="quiz-q">An online shop wants to show all products between 10 and 20 dollars, sorted by price, and new ones arrive all the time. What fits best?</p>
+        <ul class="quiz-options"><li>A hash table</li><li>A stack</li><li>A balanced search tree</li><li>A linked list</li></ul>
+        <div class="quiz-explain"><p>In a hash table, 10.99 and 11.00 are in completely different buckets. In a search tree, everything from 10 to 20 is close together, and in-order gives you the right order.</p></div>
+      </div>
+      <div class="practice">
+        <span class="practice-label">⊕ Watch</span>
+        <a class="chip ext" href="https://cs50.harvard.edu/x/shorts/data_structures/"><span class="src">CS50 short</span> Data Structures</a>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════ 22 ═════════════════════════════════════════ -->
+    <section class="lesson" id="summary" data-toc-title="Summing up">
+      <h2><span class="num">22</span>Summing up: cheat sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>concept</th><th>in short</th></tr></thead>
+          <tbody>
+            <tr><td>queue · stack</td><td>first in, first out · last in, first out</td></tr>
+            <tr><td>grow an array</td><td><code>int *tmp = realloc(list, …);</code> check for NULL, then <code>list = tmp;</code> Double the size</td></tr>
+            <tr><td>a node</td><td><code>typedef struct node { int number; struct node *next; } node;</code></td></tr>
+            <tr><td>a field through a pointer</td><td><code>p-&gt;number</code>, the same as <code>(*p).number</code></td></tr>
+            <tr><td>prepend, O(1)</td><td><code>n-&gt;next = list; list = n;</code> in this order</td></tr>
+            <tr><td>walk through a list</td><td><code>for (node *p = list; p != NULL; p = p-&gt;next)</code></td></tr>
+            <tr><td>delete a node</td><td><code>before-&gt;next = p-&gt;next; free(p);</code> The first node is a special case</td></tr>
+            <tr><td>free a list</td><td><code>node *next = list-&gt;next; free(list); list = next;</code></td></tr>
+            <tr><td>functions for trees</td><td><code>if (root == NULL)</code> is the base case, then recursion for left and right</td></tr>
+            <tr><td>free a tree</td><td>post-order: both subtrees first, then the node</td></tr>
+            <tr><td>binary search tree</td><td>smaller on the left, larger on the right. O(log n) if it's balanced</td></tr>
+            <tr><td>hash table</td><td><code>table[hash(key) % buckets]</code> is a linked list. O(1) on average, O(n) at worst</td></tr>
+            <tr><td>trie</td><td>26 pointers per node, one step per letter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>That was the last week with C as the only language. Next week it's <b>Python</b>, where lists that grow and dictionaries are simply there: <code>numbers = {}</code> is a whole hash table. But now you know what's going on behind those two brackets, and what it costs.</p>
+      <div class="meta-links" style="margin-top:20px">
+        <a class="pill-link solid" href="exercises.html">Go to the Week 5 exercises <span class="arrow">→</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/notes/5/">Official notes <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/sections/5/">Section <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://cs50.harvard.edu/x/weeks/5/">All Week 5 shorts <span class="arrow">↗</span></a>
+        <a class="pill-link" href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html">More visualizations <span class="arrow">↗</span></a>
+      </div>
+      <div data-progress-summary data-total="15" class="progress-summary"></div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="../Week4git/index.html"><small>← Back</small>Week 4 notes</a>
+        <a class="next" href="exercises.html"><small>Next →</small>Week 5 exercises</a>
+      </nav>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a> · <a href="https://github.com/MaksymSakundiak/CS50">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -25,7 +25,10 @@ export const WEEKS: Week[] = [
     n: 4, title: "Memory", status: "live", exercises: 15,
     topics: ["Pixels & hexadecimal", "Pointers", "Strings as char *", "malloc & free", "Finding memory bugs", "Stack & heap", "File I/O", "Inside a file"],
   },
-  { n: 5, title: "Data Structures", status: "soon", topics: ["Linked lists", "Trees", "Hash tables", "Tries", "Stacks & queues"] },
+  {
+    n: 5, title: "Data Structures", status: "live", exercises: 15,
+    topics: ["Queues & stacks", "Growing arrays", "Linked lists", "Binary search trees", "Balancing trees", "Hash functions", "Hash tables", "Tries"],
+  },
   { n: 6, title: "Python", status: "soon", topics: ["Syntax", "Libraries", "Exceptions", "Dictionaries", "Scripts"] },
   { n: 7, title: "SQL", status: "soon", topics: ["Databases", "Queries", "Joins", "Indexes", "SQL injection"] },
   { n: 8, title: "HTML, CSS, JavaScript", status: "soon", topics: ["The internet", "HTTP", "HTML", "CSS", "JavaScript & the DOM"] },

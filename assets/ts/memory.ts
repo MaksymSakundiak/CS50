@@ -1,9 +1,10 @@
 /*
  * Pictures of memory: stack frames on the left, blocks from malloc on the right,
- * and an arrow for every pointer. Used by the step-by-step stories and some widgets of Week 4.
+ * and an arrow for every pointer. Used by the step-by-step stories and some widgets of Weeks 4 and 5.
  */
-import { el, segmented } from "../assets/ts/dom.js";
-import { CodeView, panel, Player, term } from "../assets/ts/widgets.js";
+import { el } from "./dom.js";
+import { storyDemo } from "./story.js";
+import type { Step, StoryOf, View } from "./story.js";
 
 /** junk = garbage value, new = just written, read = being read, nul = '\0', bad = an error happens here */
 export type CellState = "" | "junk" | "new" | "read" | "nul" | "bad";
@@ -28,7 +29,7 @@ export interface Scene { stack: Zone[]; heap?: Zone[] }
 
 const hex = (n: number) => `0x${n.toString(16)}`;
 
-export class MemoryView {
+export class MemoryView implements View<Scene> {
   readonly root = el("div", { class: "scene" });
   private readonly left = el("div", { class: "scene-col" });
   private readonly right = el("div", { class: "scene-col" });
@@ -107,62 +108,8 @@ export class MemoryView {
   }
 }
 
-// ───────────────────────────── stories: code + picture, step by step ─────────────────────────────
+export type Moment = Scene & Step;
+export type Story = StoryOf<Scene>;
 
-export interface Moment extends Scene {
-  /** the line that has just run (0 = none) */
-  line: number;
-  note: string;
-  /** what the terminal shows so far */
-  out?: string;
-}
-export interface Story { label: string; code: string; moments: Moment[] }
-
-/** A widget that plays one or more stories. */
-export function storyDemo(stories: Story[]): (body: HTMLElement) => void {
-  return (body) => {
-    let story = stories[0];
-    const view = new MemoryView();
-    const code = new CodeView(story.code);
-    const note = el("div", { class: "explain-box", style: "margin-top:0" });
-    const out = term();
-    const outPanel = panel("Terminal", out);
-    const show = (k: number) => {
-      const m = story.moments[k];
-      view.set(m);
-      code.mark(m.line ? [m.line] : []);
-      note.innerHTML = m.note;
-      out.textContent = m.out ?? "";
-    };
-    const player = new Player(show, 1900);
-    // Reserve room for the tallest step, so that the page doesn't jump while the story plays.
-    const reserve = () => {
-      [view.root, note].forEach((e) => (e.style.minHeight = ""));
-      const tallest = [0, 0];
-      story.moments.forEach((_, k) => {
-        show(k);
-        tallest[0] = Math.max(tallest[0], view.root.offsetHeight);
-        tallest[1] = Math.max(tallest[1], note.offsetHeight);
-      });
-      view.root.style.minHeight = `${tallest[0]}px`;
-      note.style.minHeight = `${tallest[1]}px`;
-      show(player.position);
-    };
-    const load = (s: Story) => {
-      story = s;
-      code.set(s.code);
-      outPanel.hidden = !s.moments.some((m) => m.out);
-      player.load(s.moments.length);
-      reserve();
-    };
-    if (stories.length > 1) body.append(el("div", { class: "controls" }, segmented(stories.map((s, i) => ({ value: String(i), label: s.label })), "0", (v) => load(stories[Number(v)]))));
-    body.append(view.root, player.root, el("div", { class: "widget-grid" }, code.root, el("div", { style: "display:grid;gap:12px" }, panel("What's happening", note), outPanel)));
-    load(story);
-    let width = body.clientWidth;
-    new ResizeObserver(() => {
-      if (body.clientWidth === width) return;
-      width = body.clientWidth;
-      reserve();
-    }).observe(body);
-  };
-}
+/** A widget that plays one or more stories with pictures of memory. */
+export const memoryDemo = (stories: Story[]): ((body: HTMLElement) => void) => storyDemo(stories, () => new MemoryView());

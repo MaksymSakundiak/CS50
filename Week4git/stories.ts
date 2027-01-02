@@ -1,5 +1,5 @@
 /* The step-by-step stories of Week 4: each moment is one line of code and what memory looks like after it. */
-import type { Block, Cell, CellState, Moment, Scene, Story, Zone } from "./memory.js";
+import type { Block, Cell, CellState, Moment, Scene, Story, Zone } from "../assets/ts/memory.js";
 
 const JUNK: Cell = { v: "?", state: "junk" };
 const c = (v: string, state: CellState = ""): Cell => ({ v, state });

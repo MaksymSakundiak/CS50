@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 5 Exercises · CS50 Notes</title>
+  <meta name="description" content="Practice problems for CS50x Week 5 (Data Structures): a concept check, 15 runnable exercises with hints and solutions, and curated problems from LeetCode, Exercism and HackerRank.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/ts/theme-init.js"></script>
+  <script type="module" src="../assets/ts/exercises.js"></script>
+</head>
+<body data-week="5">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">{ }</span><span>CS50 Notes</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../Week1git/index.html">Week 1</a>
+      <a href="../Week2git/index.html">Week 2</a>
+      <a href="../Week3git/index.html">Week 3</a>
+      <a href="../Week4git/index.html">Week 4</a>
+      <a href="index.html">Week 5</a>
+      <a href="exercises.html" aria-current="page">Exercises</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/MaksymSakundiak/CS50" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">Week 5 · Exercises</p>
+    <ol></ol>
+    <div class="toc-extra">
+      <a href="index.html">← Back to the notes</a>
+      <a href="https://cs50.harvard.edu/x/psets/5/">↗ Problem Set 5</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="kicker"><span class="dot"></span> Week 5 · Practice</div>
+      <h1>Exercises</h1>
+      <p class="lead">Lists, trees and hash tables are only boxes and arrows, until you have to write the code for them. Start with the concept check, solve the problems right here on the page, then take on the official problem set.</p>
+      <div class="meta-links">
+        <a class="pill-link solid" href="#problems">Jump to the problems <span class="arrow">↓</span></a>
+        <a class="pill-link" href="index.html">Re-read the notes <span class="arrow">←</span></a>
+      </div>
+      <div data-progress-summary data-total="15" class="progress-summary"></div>
+    </header>
+
+    <details class="toc-mobile"><summary>On this page</summary><ol></ol></details>
+
+    <div class="callout tip">
+      <div class="callout-title">Stuck?</div>
+      <ul>
+        <li>Draw the list or the tree, and change the arrows one line of code at a time. Is there always still somebody who knows where the rest is?</li>
+        <li>Test the odd cases too: the empty list, a single node, the first one, the last one.</li>
+        <li>Open a <b>hint</b> before the <b>solution</b>, and press <b>Mark done</b> to track your progress. It's saved in this browser.</li>
+      </ul>
+    </div>
+
+    <!-- ═════════════════════════════ A. concept check ═════════════════════════════ -->
+    <section class="lesson" id="check" data-toc-title="Concept check">
+      <h2><span class="num">A</span>Concept check</h2>
+      <p>Twelve quick questions covering the whole week.</p>
+      <div class="quiz-set">
+        <div class="quiz" data-answer="2" data-label="Q1 · queues and stacks">
+          <p class="quiz-q">Which of these is a <b>queue</b>?</p>
+          <ul class="quiz-options"><li>The "undo" of a text editor</li><li>A pile of clean plates</li><li>Documents waiting for the printer</li><li>The functions that are running right now</li></ul>
+          <div class="quiz-explain"><p>The first document that was sent gets printed first. The other three are stacks: whatever came last goes first.</p></div>
+        </div>
+        <div class="quiz" data-answer="3" data-label="Q2 · growing arrays">
+          <p class="quiz-q">An array grows by <b>one</b> place for each new number, and every time all the old ones are copied. Roughly how many copies does it take to store 1,000 numbers?</p>
+          <ul class="quiz-options"><li>1,000</li><li>2,000</li><li>10,000</li><li>500,000</li></ul>
+          <div class="quiz-explain"><p>0 + 1 + 2 + … + 999 = 499,500. That's O(n²). If you double the size instead, it's only about 1,000.</p></div>
+        </div>
+        <div class="quiz" data-answer="0" data-label="Q3 · nodes">
+          <p class="quiz-q">In <code>typedef struct node { int number; struct node *next; } node;</code> why isn't <code>node *next</code> enough?</p>
+          <ul class="quiz-options"><li>The short name <code>node</code> only exists after the last line</li><li>Because <code>next</code> is a pointer</li><li>It would be enough, both are the same</li><li>A struct may only contain other structs</li></ul>
+          <div class="quiz-explain"><p>The compiler reads from top to bottom. Inside the braces, it only knows <code>struct node</code> so far.</p></div>
+        </div>
+        <div class="quiz" data-answer="1" data-label="Q4 · the arrow">
+          <p class="quiz-q">What does this print?</p>
+          <pre>node b = {2, NULL};
+node a = {1, &amp;b};
+node *p = &amp;a;
+printf("%i\n", p-&gt;next-&gt;number);</pre>
+          <ul class="quiz-options"><li>1</li><li>2</li><li>An address</li><li>It crashes</li></ul>
+          <div class="quiz-explain"><p><code>p</code> leads to <code>a</code>, its <code>next</code> leads to <code>b</code>, and there's the 2.</p></div>
+        </div>
+        <div class="quiz" data-answer="2" data-label="Q5 · prepending">
+          <p class="quiz-q">Somebody swaps the two lines when prepending the node <code>n</code>. What happens?</p>
+          <pre>list = n;
+n-&gt;next = list;</pre>
+          <ul class="quiz-options"><li>Nothing, the order doesn't matter</li><li>The new node ends up at the end of the list</li><li>The new node points to itself, and the old nodes are lost</li><li>It doesn't compile</li></ul>
+          <div class="quiz-explain"><p>After the first line, <code>list</code> is already the new node. Nobody knows the address of the old first node any more.</p></div>
+        </div>
+        <div class="quiz" data-answer="0" data-label="Q6 · linked lists">
+          <p class="quiz-q">You only have a pointer to the first node of a linked list. What's O(1)?</p>
+          <ul class="quiz-options"><li>Inserting at the beginning</li><li>Inserting at the end</li><li>Finding a number</li><li>Getting the last number</li></ul>
+          <div class="quiz-explain"><p>For everything else, you have to walk through the list first. With a second pointer to the last node, the end would be O(1) as well.</p></div>
+        </div>
+        <div class="quiz" data-answer="3" data-label="Q7 · search trees">
+          <p class="quiz-q">Where's the smallest number of a binary search tree?</p>
+          <ul class="quiz-options"><li>At the root</li><li>Always on the lowest level</li><li>You have to look at every node</li><li>Go left until you can't go any further</li></ul>
+          <div class="quiz-explain"><p>Everything on the left is smaller. The node you end up at may have a right child, so it's not always on the lowest level.</p></div>
+        </div>
+        <div class="quiz" data-answer="1" data-label="Q8 · traversals">
+          <p class="quiz-q">In which order do you visit the nodes of a search tree, so that the numbers come out sorted?</p>
+          <ul class="quiz-options"><li>The node, then left, then right</li><li>Left, then the node, then right</li><li>Left, then right, then the node</li><li>Level by level</li></ul>
+          <div class="quiz-explain"><p>That's in-order: first everything that's smaller, then the node itself, then everything that's larger.</p></div>
+        </div>
+        <div class="quiz" data-answer="2" data-label="Q9 · balance">
+          <p class="quiz-q">You insert 1, 2 and 3 into an empty search tree. Which order gives you only two levels?</p>
+          <ul class="quiz-options"><li>1, 2, 3</li><li>3, 1, 2</li><li>2, 3, 1</li><li>It's always two levels</li></ul>
+          <div class="quiz-explain"><p>The first number becomes the root, and it stays there. Only with the 2 at the top is there something on both sides.</p></div>
+        </div>
+        <div class="quiz" data-answer="0" data-label="Q10 · hashing">
+          <p class="quiz-q">Two different names get the same bucket. What now?</p>
+          <ul class="quiz-options"><li>That's a collision: both go into the same linked list</li><li>The second one replaces the first one</li><li>The hash function is wrong and has to be rewritten</li><li>The program has to stop</li></ul>
+          <div class="quiz-explain"><p>Collisions are normal. That's why each node stores the name itself, so that you can still tell them apart.</p></div>
+        </div>
+        <div class="quiz" data-answer="3" data-label="Q11 · hash tables">
+          <p class="quiz-q">A hash table has 1,000 buckets, but its hash function always returns 5. What's the running time of a search?</p>
+          <ul class="quiz-options"><li>O(1)</li><li>O(log n)</li><li>It can't find anything</li><li>O(n)</li></ul>
+          <div class="quiz-explain"><p>It still works. But everything is in bucket 5, so it's one long linked list, and the other 999 are empty.</p></div>
+        </div>
+        <div class="quiz" data-answer="1" data-label="Q12 · tries">
+          <p class="quiz-q">Which question can a trie answer easily, but a hash table can't?</p>
+          <ul class="quiz-options"><li>Is TOAD in there?</li><li>Which words begin with TO?</li><li>How many words are there?</li><li>What's the phone number of Mario?</li></ul>
+          <div class="quiz-explain"><p>In a trie, all those words are below the same node. In a hash table, they're spread over all buckets.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════ B. practice problems ═════════════════════════════ -->
+    <section class="lesson" id="problems" data-toc-title="Practice problems">
+      <h2><span class="num">B</span>Practice problems</h2>
+      <p>Fifteen problems about stacks, queues, linked lists, trees, hash tables and tries. Each one lists what it trains and links to similar problems elsewhere.</p>
+      <div class="filters" id="filters"></div>
+
+      <!-- E1 -->
+      <article class="exercise" id="e1" data-level="easy" data-tags="stacks">
+        <div class="exercise-head"><h3><span class="id">E1</span>Stack of plates</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">array</span><span class="ex-tag">push, pop</span></div>
+        <p>Write <code>push</code> and <code>pop</code> for a stack of plates. Each plate has a number, and there's room for three. <code>push</code> returns <code>false</code> if the stack is full (and doesn't change it). <code>pop</code> returns the plate on top, or <code>-1</code> if there's none.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Plate: 10
+Plate: 20
+Plate: 30
+Plate: 40
+No room for 40
+30 20 10</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Last in, first out, and what <code>size</code> tells you. <a href="index.html#stacks">Notes §03</a></p></div>
+        </div>
+<script type="text/x-c" data-file="plates.c" data-run data-stdin="10\n20\n30\n40">
+#include <cs50.h>
+#include <stdio.h>
+
+#define CAPACITY 3
+
+typedef struct
+{
+    int plates[CAPACITY];
+    int size; // how many plates there are
+} stack;
+
+bool push(stack *s, int plate);
+int pop(stack *s);
+
+int main(void)
+{
+    stack s = {.size = 0};
+    for (int i = 0; i < 4; i++)
+    {
+        int plate = get_int("Plate: ");
+        if (!push(&s, plate))
+        {
+            printf("No room for %i\n", plate);
+        }
+    }
+
+    // Take all of them away again
+    int plate = pop(&s);
+    while (plate != -1)
+    {
+        printf("%i ", plate);
+        plate = pop(&s);
+    }
+    printf("\n");
+}
+
+// Puts a plate on top. Returns false if the stack is full
+bool push(stack *s, int plate)
+{
+    // TODO
+    return false;
+}
+
+// Takes the top plate away and returns its number, or -1 if there's none
+int pop(stack *s)
+{
+    // TODO
+    return -1;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">push</span></summary><div class="reveal-body"><p>With 0 plates, the next one goes to <code>plates[0]</code>. With 1 plate, it goes to <code>plates[1]</code>. So with <code>size</code> plates …</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">pop</span></summary><div class="reveal-body"><p>If there are 3 plates, the one on top is at index 2. Make <code>size</code> smaller first, then you can use it as the index. Nothing has to be erased.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="plates.c" data-run data-stdin="10\n20\n30\n40">
+#include <cs50.h>
+#include <stdio.h>
+
+#define CAPACITY 3
+
+typedef struct
+{
+    int plates[CAPACITY];
+    int size; // how many plates there are
+} stack;
+
+bool push(stack *s, int plate);
+int pop(stack *s);
+
+int main(void)
+{
+    stack s = {.size = 0};
+    for (int i = 0; i < 4; i++)
+    {
+        int plate = get_int("Plate: ");
+        if (!push(&s, plate))
+        {
+            printf("No room for %i\n", plate);
+        }
+    }
+
+    // Take all of them away again
+    int plate = pop(&s);
+    while (plate != -1)
+    {
+        printf("%i ", plate);
+        plate = pop(&s);
+    }
+    printf("\n");
+}
+
+// Puts a plate on top. Returns false if the stack is full
+bool push(stack *s, int plate)
+{
+    if (s->size == CAPACITY)
+    {
+        return false;
+    }
+    s->plates[s->size] = plate;
+    s->size++;
+    return true;
+}
+
+// Takes the top plate away and returns its number, or -1 if there's none
+int pop(stack *s)
+{
+    if (s->size == 0)
+    {
+        return -1;
+    }
+    s->size--;
+    return s->plates[s->size];
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/min-stack/"><span class="src">LeetCode 155</span> Min Stack</a>
+        </div>
+      </article>
+
+      <!-- E2 -->
+      <article class="exercise" id="e2" data-level="medium" data-tags="stacks, strings">
+        <div class="exercise-head"><h3><span class="id">E2</span>Balanced brackets</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">stack of chars</span><span class="ex-tag">strings</span></div>
+        <p>Do the brackets <code>( )</code>, <code>[ ]</code> and <code>{ }</code> in a text match? Each one has to be closed by its partner, and whatever was opened last has to be closed first. All other characters don't matter.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Text: {[a + b] * (c - d)}
+Balanced</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>The classic job for a stack. <a href="index.html#stacks">Notes §03</a> has a demo of it.</p></div>
+        </div>
+<script type="text/x-c" data-file="brackets.c" data-run data-stdin="{[a + b] * (c - d)}">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+bool balanced(const char *text);
+
+int main(void)
+{
+    const char *text = get_string("Text: ");
+    printf("%s\n", balanced(text) ? "Balanced" : "Not balanced");
+}
+
+bool balanced(const char *text)
+{
+    // There are never more open brackets than characters
+    // (+ 1, because an array can't have 0 elements)
+    char stack[strlen(text) + 1];
+    int size = 0;
+
+    // TODO: push every opening bracket. For every closing one, look at the top
+    return size == 0;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">three mistakes</span></summary><div class="reveal-body"><p>A text can be wrong in three ways: a closing bracket when nothing is open, a closing bracket that doesn't fit the last one that was opened, and brackets that are still open at the end.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">the partner</span></summary><div class="reveal-body"><p>For each closing bracket, work out which opening one it needs. Then compare that with <code>stack[size - 1]</code>, but only if <code>size</code> isn't 0!</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="brackets.c" data-run data-stdin="{[a + b] * (c - d)}">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+bool balanced(const char *text);
+
+int main(void)
+{
+    const char *text = get_string("Text: ");
+    printf("%s\n", balanced(text) ? "Balanced" : "Not balanced");
+}
+
+bool balanced(const char *text)
+{
+    // There are never more open brackets than characters
+    // (+ 1, because an array can't have 0 elements)
+    char stack[strlen(text) + 1];
+    int size = 0;
+
+    for (int i = 0; text[i] != '\0'; i++)
+    {
+        char c = text[i];
+        if (c == '(' || c == '[' || c == '{')
+        {
+            stack[size] = c;
+            size++;
+        }
+        else if (c == ')' || c == ']' || c == '}')
+        {
+            char partner = c == ')' ? '(' : c == ']' ? '[' : '{';
+            if (size == 0 || stack[size - 1] != partner)
+            {
+                return false; // nothing is open, or the wrong one
+            }
+            size--;
+        }
+    }
+    return size == 0; // is something still open?
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/valid-parentheses/"><span class="src">LeetCode 20</span> Valid Parentheses</a>
+          <a class="chip ext" href="https://exercism.org/tracks/c/exercises/matching-brackets"><span class="src">Exercism</span> Matching Brackets</a>
+        </div>
+      </article>
+
+      <!-- E3 -->
+      <article class="exercise" id="e3" data-level="medium" data-tags="queues">
+        <div class="exercise-head"><h3><span class="id">E3</span>Waiting room</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">circular queue</span><span class="ex-tag">modulo</span></div>
+        <p>A doctor's waiting room has five chairs. Write <code>enqueue</code> and <code>dequeue</code> for a queue that goes in circles, so that nobody ever has to change chairs. <code>enqueue</code> returns <code>false</code> if all chairs are taken. <code>dequeue</code> returns <code>NULL</code> if nobody is there.</p><p><code>main</code> is finished: type a name to sit down, <code>next</code> to call the next patient, and nothing to stop.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Name: Ann
+Name: Ben
+Name: next
+Ann, please!
+Name: Cleo
+Name: next
+Ben, please!
+Name: next
+Cleo, please!
+Name: next
+Nobody is waiting
+Name:</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Two numbers, <code>front</code> and <code>size</code>, and one <code>%</code>. <a href="index.html#queues">Notes §02</a></p></div>
+        </div>
+<script type="text/x-c" data-file="waiting.c" data-run data-stdin="Ann\nBen\nnext\nCleo\nnext\nnext\nnext">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+#define CHAIRS 5
+
+typedef struct
+{
+    const char *people[CHAIRS];
+    int front; // the chair of the person who's next
+    int size;  // how many people are waiting
+} queue;
+
+bool enqueue(queue *q, const char *person);
+const char *dequeue(queue *q);
+
+int main(void)
+{
+    queue room = {.front = 0, .size = 0};
+    char *name = get_string("Name: ");
+    while (name != NULL && strlen(name) > 0)
+    {
+        if (strcmp(name, "next") == 0)
+        {
+            const char *person = dequeue(&room);
+            if (person == NULL)
+            {
+                printf("Nobody is waiting\n");
+            }
+            else
+            {
+                printf("%s, please!\n", person);
+            }
+        }
+        else if (!enqueue(&room, name))
+        {
+            printf("No chair for %s\n", name);
+        }
+        name = get_string("Name: ");
+    }
+}
+
+// Returns false if all chairs are taken
+bool enqueue(queue *q, const char *person)
+{
+    // TODO
+    return false;
+}
+
+// Returns the person who's next, or NULL if nobody is waiting
+const char *dequeue(queue *q)
+{
+    // TODO
+    return NULL;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">which chair is free?</span></summary><div class="reveal-body"><p>The people sit on <code>size</code> chairs, starting at <code>front</code>. So the next free one is <code>front + size</code>. What if that's 5 or more, although there are only the chairs 0 to 4?</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">test the circle</span></summary><div class="reveal-body"><p>Your queue has to survive this: five people sit down, three are called, three new ones sit down, and then everybody is called.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="waiting.c" data-run data-stdin="Ann\nBen\nnext\nCleo\nnext\nnext\nnext">
+#include <cs50.h>
+#include <stdio.h>
+#include <string.h>
+
+#define CHAIRS 5
+
+typedef struct
+{
+    const char *people[CHAIRS];
+    int front; // the chair of the person who's next
+    int size;  // how many people are waiting
+} queue;
+
+bool enqueue(queue *q, const char *person);
+const char *dequeue(queue *q);
+
+int main(void)
+{
+    queue room = {.front = 0, .size = 0};
+    char *name = get_string("Name: ");
+    while (name != NULL && strlen(name) > 0)
+    {
+        if (strcmp(name, "next") == 0)
+        {
+            const char *person = dequeue(&room);
+            if (person == NULL)
+            {
+                printf("Nobody is waiting\n");
+            }
+            else
+            {
+                printf("%s, please!\n", person);
+            }
+        }
+        else if (!enqueue(&room, name))
+        {
+            printf("No chair for %s\n", name);
+        }
+        name = get_string("Name: ");
+    }
+}
+
+// Returns false if all chairs are taken
+bool enqueue(queue *q, const char *person)
+{
+    if (q->size == CHAIRS)
+    {
+        return false;
+    }
+    int chair = (q->front + q->size) % CHAIRS;
+    q->people[chair] = person;
+    q->size++;
+    return true;
+}
+
+// Returns the person who's next, or NULL if nobody is waiting
+const char *dequeue(queue *q)
+{
+    if (q->size == 0)
+    {
+        return NULL;
+    }
+    const char *person = q->people[q->front];
+    q->front = (q->front + 1) % CHAIRS; // behind the last chair comes the first one
+    q->size--;
+    return person;
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/design-circular-queue/"><span class="src">LeetCode 622</span> Design Circular Queue</a>
+          <a class="chip ext" href="https://exercism.org/tracks/c/exercises/circular-buffer"><span class="src">Exercism</span> Circular Buffer</a>
+        </div>
+      </article>
+
+      <!-- E4 -->
+      <article class="exercise" id="e4" data-level="easy" data-tags="linked lists">
+        <div class="exercise-head"><h3><span class="id">E4</span>Wire it up</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">struct node</span><span class="ex-tag">-&gt;</span></div>
+        <p>Three nodes exist already, but nobody has connected them yet: there's garbage in their <code>next</code>. Write <code>connect</code>, which turns them into the list a → b → c and returns its first node. You don't need <code>malloc</code> for that.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">1 2 3
+3 1 2</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Fields of a struct that you reach through a pointer. <a href="index.html#arrow">Notes §06</a></p></div>
+        </div>
+<script type="text/x-c" data-file="wire.c" data-run>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *connect(node *a, node *b, node *c);
+void print(node *list);
+
+int main(void)
+{
+    node x;
+    node y;
+    node z;
+    x.number = 1;
+    y.number = 2;
+    z.number = 3;
+
+    print(connect(&x, &y, &z));
+    print(connect(&z, &x, &y)); // the same nodes in a different order
+}
+
+// Makes a list out of three nodes and returns the first one
+node *connect(node *a, node *b, node *c)
+{
+    // TODO
+    return NULL;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">dot or arrow?</span></summary><div class="reveal-body"><p><code>a</code> is a pointer to a node, not a node. And <code>b</code> is exactly what belongs into <code>a</code>'s <code>next</code>: an address.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">it crashes, or it never stops</span></summary><div class="reveal-body"><p>Then nobody has said where the list ends. The last node's <code>next</code> still contains garbage, or an address from the first call.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="wire.c" data-run>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *connect(node *a, node *b, node *c);
+void print(node *list);
+
+int main(void)
+{
+    node x;
+    node y;
+    node z;
+    x.number = 1;
+    y.number = 2;
+    z.number = 3;
+
+    print(connect(&x, &y, &z));
+    print(connect(&z, &x, &y)); // the same nodes in a different order
+}
+
+// Makes a list out of three nodes and returns the first one
+node *connect(node *a, node *b, node *c)
+{
+    a->next = b;
+    b->next = c;
+    c->next = NULL; // the end of the list
+    return a;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/print-the-elements-of-a-linked-list/problem"><span class="src">HackerRank</span> Print the Elements of a Linked List</a>
+        </div>
+      </article>
+
+      <!-- E5 -->
+      <article class="exercise" id="e5" data-level="easy" data-tags="linked lists">
+        <div class="exercise-head"><h3><span class="id">E5</span>Count and add up</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">for loop</span><span class="ex-tag">NULL</span></div>
+        <p>Write two functions for a linked list: <code>sum</code> adds up all the numbers, and <code>count</code> tells you how many times one of them is in there. Both have to work for an empty list as well.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 7
+Number: 3
+Number: 7
+Number: 0
+sum: 17
+Count: 7
+7 is there 2 times</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Walking through a list with a pointer. <a href="index.html#traverse">Notes §09</a></p></div>
+        </div>
+<script type="text/x-c" data-file="sum.c" data-run data-stdin="7\n3\n7\n0\n7">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+int sum(node *list);
+int count(node *list, int number);
+node *prepend(node *list, int number);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = prepend(list, n);
+        n = get_int("Number: ");
+    }
+    printf("sum: %i\n", sum(list));
+
+    n = get_int("Count: ");
+    printf("%i is there %i times\n", n, count(list, n));
+    free_list(list);
+}
+
+// Adds up all the numbers in the list
+int sum(node *list)
+{
+    // TODO
+    return 0;
+}
+
+// How many nodes have this number?
+int count(node *list, int number)
+{
+    // TODO
+    return 0;
+}
+
+node *prepend(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    n->number = number;
+    n->next = list;
+    return n;
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">the loop</span></summary><div class="reveal-body"><p><code>for (node *ptr = list; ptr != NULL; ptr = ptr-&gt;next)</code> visits every node once. If the list is empty, it stops before the first round.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">without a loop</span></summary><div class="reveal-body"><p>It works with recursion too: the sum of a list is its first number plus the sum of the rest. And the sum of an empty list?</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="sum.c" data-run data-stdin="7\n3\n7\n0\n7">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+int sum(node *list);
+int count(node *list, int number);
+node *prepend(node *list, int number);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = prepend(list, n);
+        n = get_int("Number: ");
+    }
+    printf("sum: %i\n", sum(list));
+
+    n = get_int("Count: ");
+    printf("%i is there %i times\n", n, count(list, n));
+    free_list(list);
+}
+
+// Adds up all the numbers in the list
+int sum(node *list)
+{
+    int total = 0;
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        total += ptr->number;
+    }
+    return total;
+}
+
+// How many nodes have this number?
+int count(node *list, int number)
+{
+    int times = 0;
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        if (ptr->number == number)
+        {
+            times++;
+        }
+    }
+    return times;
+}
+
+node *prepend(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    n->number = number;
+    n->next = list;
+    return n;
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/"><span class="src">LeetCode 1290</span> Convert Binary Number in a Linked List to Integer</a>
+        </div>
+      </article>
+
+      <!-- E6 -->
+      <article class="exercise" id="e6" data-level="medium" data-tags="linked lists, malloc">
+        <div class="exercise-head"><h3><span class="id">E6</span>Join the end</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">append</span><span class="ex-tag">malloc</span></div>
+        <p>Prepending turns the order around. Write <code>append</code>: it puts a new node at the <b>end</b> of the list and returns the first node, so that the numbers come out as they were typed. If there's no memory left, return the list as it was.</p><p class="muted">This one runs with AddressSanitizer, so it tells you if a node gets lost.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 4
+Number: 8
+Number: 15
+Number: 0
+4 8 15</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Finding the last node, and the special case of the empty list. <a href="index.html#sorted">Notes §10</a></p></div>
+        </div>
+<script type="text/x-c" data-file="append.c" data-run data-stdin="4\n8\n15\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *append(node *list, int number);
+void print(node *list);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = append(list, n);
+        n = get_int("Number: ");
+    }
+    print(list);
+    free_list(list);
+}
+
+// Adds a number at the end and returns the first node
+node *append(node *list, int number)
+{
+    // TODO
+    return list;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">find the last node</span></summary><div class="reveal-body"><p>It's the one whose <code>next</code> is <code>NULL</code>. So the loop has to stop <b>before</b> your pointer becomes <code>NULL</code>: as long as <code>last-&gt;next != NULL</code>, go on.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">the empty list</span></summary><div class="reveal-body"><p>With an empty list there's no last node, and <code>list-&gt;next</code> would crash. Which node is the first one then?</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="append.c" data-run data-stdin="4\n8\n15\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *append(node *list, int number);
+void print(node *list);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = append(list, n);
+        n = get_int("Number: ");
+    }
+    print(list);
+    free_list(list);
+}
+
+// Adds a number at the end and returns the first node
+node *append(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        return list;
+    }
+    n->number = number;
+    n->next = NULL; // it will be the last one
+
+    if (list == NULL)
+    {
+        return n; // the only node is the first node
+    }
+
+    node *last = list;
+    while (last->next != NULL)
+    {
+        last = last->next;
+    }
+    last->next = n;
+    return list;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/merge-two-sorted-lists/"><span class="src">LeetCode 21</span> Merge Two Sorted Lists</a>
+          <a class="chip ext" href="https://www.hackerrank.com/challenges/insert-a-node-at-the-tail-of-a-linked-list/problem"><span class="src">HackerRank</span> Insert a Node at the Tail of a Linked List</a>
+        </div>
+      </article>
+
+      <!-- E7 -->
+      <article class="exercise" id="e7" data-level="medium" data-tags="linked lists, malloc">
+        <div class="exercise-head"><h3><span class="id">E7</span>Remove them all</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">delete</span><span class="ex-tag">free</span></div>
+        <p>Write <code>remove_all</code>: it deletes <b>every</b> node with a certain number, gives its memory back, and returns the first node of what's left. The number may be at the beginning, several times in a row, or not there at all.</p><p class="muted">This one runs with AddressSanitizer, so it tells you if you forget <code>free</code>, or look at a node that's gone.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 3
+Number: 1
+Number: 3
+Number: 3
+Number: 2
+Number: 0
+Remove: 3
+2 1</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Two pointers that walk one behind the other. <a href="index.html#delete">Notes §11</a></p></div>
+        </div>
+<script type="text/x-c" data-file="remove.c" data-run data-stdin="3\n1\n3\n3\n2\n0\n3" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *remove_all(node *list, int number);
+node *prepend(node *list, int number);
+void print(node *list);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = prepend(list, n);
+        n = get_int("Number: ");
+    }
+    list = remove_all(list, get_int("Remove: "));
+    print(list);
+    free_list(list);
+}
+
+// Deletes all nodes with this number and returns the first one of the others
+node *remove_all(node *list, int number)
+{
+    // TODO
+    return list;
+}
+
+node *prepend(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    n->number = number;
+    n->next = list;
+    return n;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">one is easy</span></summary><div class="reveal-body"><p>First write it for a single node, like in the notes: <code>before-&gt;next = ptr-&gt;next</code>. Then don't stop after the first one.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">several in a row</span></summary><div class="reveal-body"><p>After deleting a node, <code>before</code> has to stay where it is. It's always the last node that wasn't deleted.</p></div></details>
+        <details class="reveal"><summary>Hint 3 <span class="sub">use after free</span></summary><div class="reveal-body"><p>You need <code>ptr-&gt;next</code> to go on, but after <code>free(ptr)</code> you can't read it any more. So store it first.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="remove.c" data-run data-stdin="3\n1\n3\n3\n2\n0\n3" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *remove_all(node *list, int number);
+node *prepend(node *list, int number);
+void print(node *list);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = prepend(list, n);
+        n = get_int("Number: ");
+    }
+    list = remove_all(list, get_int("Remove: "));
+    print(list);
+    free_list(list);
+}
+
+// Deletes all nodes with this number and returns the first one of the others
+node *remove_all(node *list, int number)
+{
+    node *before = NULL; // the last node that stays
+    node *ptr = list;
+    while (ptr != NULL)
+    {
+        node *next = ptr->next; // remember it, because ptr may be gone soon
+        if (ptr->number == number)
+        {
+            if (before == NULL)
+            {
+                list = next;
+            }
+            else
+            {
+                before->next = next;
+            }
+            free(ptr);
+        }
+        else
+        {
+            before = ptr;
+        }
+        ptr = next;
+    }
+    return list;
+}
+
+node *prepend(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    n->number = number;
+    n->next = list;
+    return n;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/remove-linked-list-elements/"><span class="src">LeetCode 203</span> Remove Linked List Elements</a>
+          <a class="chip ext" href="https://leetcode.com/problems/remove-duplicates-from-sorted-list/"><span class="src">LeetCode 83</span> Remove Duplicates from Sorted List</a>
+        </div>
+      </article>
+
+      <!-- E8 -->
+      <article class="exercise" id="e8" data-level="medium" data-tags="linked lists">
+        <div class="exercise-head"><h3><span class="id">E8</span>Turn it around</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">three pointers</span><span class="ex-tag">in place</span></div>
+        <p>Reverse a linked list <b>without creating a single new node</b>. Only the <code>next</code> pointers may change. Return the new first node, which was the last one before.</p><p class="muted">This one runs with AddressSanitizer, so it tells you if a node gets lost.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 1
+Number: 2
+Number: 3
+Number: 0
+prepended: 3 2 1
+reversed:  1 2 3</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Changing pointers without losing the rest of the list. <a href="index.html#prepend">Notes §08</a></p></div>
+        </div>
+<script type="text/x-c" data-file="reverse.c" data-run data-stdin="1\n2\n3\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *reverse(node *list);
+node *prepend(node *list, int number);
+void print(node *list);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = prepend(list, n);
+        n = get_int("Number: ");
+    }
+    printf("prepended: ");
+    print(list);
+
+    list = reverse(list);
+    printf("reversed:  ");
+    print(list);
+    free_list(list);
+}
+
+// Turns all the arrows around and returns the new first node
+node *reverse(node *list)
+{
+    // TODO
+    return list;
+}
+
+node *prepend(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    n->number = number;
+    n->next = list;
+    return n;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">draw it</span></summary><div class="reveal-body"><p>Draw 1 → 2 → 3 and turn the arrow of the 2 around. Now nothing points to the 3 any more! So which address do you need to save first?</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">another way to see it</span></summary><div class="reveal-body"><p>Take the nodes off the old list one by one, always the first one, and prepend each of them to a new list that's empty at the beginning. Prepending reverses the order, remember?</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="reverse.c" data-run data-stdin="1\n2\n3\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+node *reverse(node *list);
+node *prepend(node *list, int number);
+void print(node *list);
+void free_list(node *list);
+
+int main(void)
+{
+    node *list = NULL;
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        list = prepend(list, n);
+        n = get_int("Number: ");
+    }
+    printf("prepended: ");
+    print(list);
+
+    list = reverse(list);
+    printf("reversed:  ");
+    print(list);
+    free_list(list);
+}
+
+// Turns all the arrows around and returns the new first node
+node *reverse(node *list)
+{
+    node *before = NULL;
+    node *ptr = list;
+    while (ptr != NULL)
+    {
+        node *next = ptr->next; // 1. remember the rest of the list
+        ptr->next = before;     // 2. turn the arrow around
+        before = ptr;           // 3. both go one step further
+        ptr = next;
+    }
+    return before; // ptr is NULL now, so before is the last node
+}
+
+node *prepend(node *list, int number)
+{
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    n->number = number;
+    n->next = list;
+    return n;
+}
+
+void print(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%i ", ptr->number);
+    }
+    printf("\n");
+}
+
+void free_list(node *list)
+{
+    while (list != NULL)
+    {
+        node *next = list->next;
+        free(list);
+        list = next;
+    }
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/reverse-linked-list/"><span class="src">LeetCode 206</span> Reverse Linked List</a>
+          <a class="chip ext" href="https://leetcode.com/problems/palindrome-linked-list/"><span class="src">LeetCode 234</span> Palindrome Linked List</a>
+        </div>
+      </article>
+
+      <!-- E9 -->
+      <article class="exercise" id="e9" data-level="medium" data-tags="linked lists">
+        <div class="exercise-head"><h3><span class="id">E9</span>Does it ever end?</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">two pointers</span><span class="ex-tag">slow and fast</span></div>
+        <p>If the last node points back to an earlier one, every loop over this list runs forever. Write <code>has_circle</code>, which finds out. It may not change the list, and it doesn't need an array: two pointers are enough.</p><p><code>main</code> is finished. It builds a list with the numbers 1, 2, 3, … and lets the last node point to any other one, or to <code>NULL</code> if you enter 0.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Nodes: 6
+The last one points to: 3
+It goes in circles</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>A classic from job interviews, and two pointers with different speeds. <a href="index.html#traverse">Notes §09</a></p></div>
+        </div>
+<script type="text/x-c" data-file="circle.c" data-run data-stdin="6\n3">
+#include <cs50.h>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+bool has_circle(node *list);
+
+int main(void)
+{
+    int n;
+    do
+    {
+        n = get_int("Nodes: ");
+    }
+    while (n < 1);
+
+    int back;
+    do
+    {
+        back = get_int("The last one points to: "); // 0 means NULL
+    }
+    while (back < 0 || back > n);
+
+    node nodes[n];
+    for (int i = 0; i < n; i++)
+    {
+        nodes[i].number = i + 1;
+        nodes[i].next = i < n - 1 ? &nodes[i + 1] : NULL;
+    }
+    if (back > 0)
+    {
+        nodes[n - 1].next = &nodes[back - 1];
+    }
+    printf("%s\n", has_circle(nodes) ? "It goes in circles" : "It has an end");
+}
+
+// Does the list run in circles?
+bool has_circle(node *list)
+{
+    // TODO
+    return false;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">two runners</span></summary><div class="reveal-body"><p>Two people run on a track, and one of them is twice as fast. If the track is a circle, what happens sooner or later? And if it isn't?</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">don't crash</span></summary><div class="reveal-body"><p>The fast pointer makes two steps at once. Before <code>fast-&gt;next-&gt;next</code>, both <code>fast</code> and <code>fast-&gt;next</code> have to be different from <code>NULL</code>.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="circle.c" data-run data-stdin="6\n3">
+#include <cs50.h>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *next;
+} node;
+
+bool has_circle(node *list);
+
+int main(void)
+{
+    int n;
+    do
+    {
+        n = get_int("Nodes: ");
+    }
+    while (n < 1);
+
+    int back;
+    do
+    {
+        back = get_int("The last one points to: "); // 0 means NULL
+    }
+    while (back < 0 || back > n);
+
+    node nodes[n];
+    for (int i = 0; i < n; i++)
+    {
+        nodes[i].number = i + 1;
+        nodes[i].next = i < n - 1 ? &nodes[i + 1] : NULL;
+    }
+    if (back > 0)
+    {
+        nodes[n - 1].next = &nodes[back - 1];
+    }
+    printf("%s\n", has_circle(nodes) ? "It goes in circles" : "It has an end");
+}
+
+// Does the list run in circles?
+bool has_circle(node *list)
+{
+    node *slow = list;
+    node *fast = list;
+    while (fast != NULL && fast->next != NULL)
+    {
+        slow = slow->next;       // one step
+        fast = fast->next->next; // two steps
+        if (slow == fast)
+        {
+            return true;
+        }
+    }
+    return false; // fast has found the end
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/linked-list-cycle/"><span class="src">LeetCode 141</span> Linked List Cycle</a>
+          <a class="chip ext" href="https://leetcode.com/problems/middle-of-the-linked-list/"><span class="src">LeetCode 876</span> Middle of the Linked List</a>
+        </div>
+      </article>
+
+      <!-- E10 -->
+      <article class="exercise" id="e10" data-level="easy" data-tags="trees, recursion">
+        <div class="exercise-head"><h3><span class="id">E10</span>Count the leaves</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">recursion</span><span class="ex-tag">base case</span></div>
+        <p>A <b>leaf</b> is a node without children. Write <code>leaves</code>, which counts them. It's a lot like <code>count</code> from the notes, but it needs one more case.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">leaves: 3</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Recursion: take care of one node, and leave the rest to the function. <a href="index.html#trees">Notes §13</a></p></div>
+        </div>
+<script type="text/x-c" data-file="leaves.c" data-run>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+int leaves(node *root);
+
+int main(void)
+{
+    /*       4
+           /   \
+          2     6
+         / \     \
+        1   3     7    */
+    node one = {1, NULL, NULL};
+    node three = {3, NULL, NULL};
+    node seven = {7, NULL, NULL};
+    node two = {2, &one, &three};
+    node six = {6, NULL, &seven};
+    node four = {4, &two, &six};
+
+    printf("leaves: %i\n", leaves(&four));
+}
+
+// Counts the nodes that don't have any children
+int leaves(node *root)
+{
+    // TODO
+    return 0;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">three cases</span></summary><div class="reveal-body"><p>An empty tree has no leaves. A node without children <b>is</b> one. And in every other tree, the leaves are in the left and in the right subtree.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">half a family</span></summary><div class="reveal-body"><p>The 6 in the example has only one child. Your function still calls itself for the other side, so it has to be able to deal with <code>NULL</code>.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="leaves.c" data-run>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+int leaves(node *root);
+
+int main(void)
+{
+    /*       4
+           /   \
+          2     6
+         / \     \
+        1   3     7    */
+    node one = {1, NULL, NULL};
+    node three = {3, NULL, NULL};
+    node seven = {7, NULL, NULL};
+    node two = {2, &one, &three};
+    node six = {6, NULL, &seven};
+    node four = {4, &two, &six};
+
+    printf("leaves: %i\n", leaves(&four));
+}
+
+// Counts the nodes that don't have any children
+int leaves(node *root)
+{
+    if (root == NULL)
+    {
+        return 0;
+    }
+    if (root->left == NULL && root->right == NULL)
+    {
+        return 1;
+    }
+    return leaves(root->left) + leaves(root->right);
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/maximum-depth-of-binary-tree/"><span class="src">LeetCode 104</span> Maximum Depth of Binary Tree</a>
+          <a class="chip ext" href="https://leetcode.com/problems/sum-of-left-leaves/"><span class="src">LeetCode 404</span> Sum of Left Leaves</a>
+        </div>
+      </article>
+
+      <!-- E11 -->
+      <article class="exercise" id="e11" data-level="medium" data-tags="trees, recursion">
+        <div class="exercise-head"><h3><span class="id">E11</span>Is it a search tree?</h3></div>
+        <div class="ex-tags"><span class="lvl medium">medium</span><span class="ex-tag">search tree</span><span class="ex-tag">recursion</span></div>
+        <p>Somebody gives you a tree. Is it really a binary search tree? For <b>every</b> node, everything in the left subtree has to be smaller and everything in the right subtree has to be larger. Equal numbers aren't allowed, and an empty tree is fine.</p><p>Careful: it's not enough to compare each node with its two children. The second tree in <code>main</code> shows why.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">first tree: yes
+second tree: no</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>What the rule of a search tree really says. You may add a second function with more parameters. <a href="index.html#bst">Notes §15</a></p></div>
+        </div>
+<script type="text/x-c" data-file="check.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+bool is_search_tree(node *root);
+
+int main(void)
+{
+    node five = {5, NULL, NULL};
+    node two = {2, NULL, NULL};
+    node six = {6, NULL, NULL};
+    node four = {4, &two, &six};
+    printf("first tree: %s\n", is_search_tree(&four) ? "yes" : "no");
+
+    two.right = &five; // it's larger than 2, but it's also larger than 4
+    printf("second tree: %s\n", is_search_tree(&four) ? "yes" : "no");
+}
+
+bool is_search_tree(node *root)
+{
+    // TODO
+    return true;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">what may be there?</span></summary><div class="reveal-body"><p>At the root, every number is allowed. Left of the 4, only numbers below 4 are. And right of the 2 that's over there, only numbers <b>between 2 and 4</b>. So each subtree has a lower and an upper limit, and they get tighter on the way down.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">as a function</span></summary><div class="reveal-body"><p>Write a second function that also gets the two limits. For the left subtree, the node itself is the new upper limit, and for the right subtree the new lower one.</p></div></details>
+        <details class="reveal"><summary>Hint 3 <span class="sub">another way</span></summary><div class="reveal-body"><p>In-order visits the nodes of a search tree in ascending order. So you could walk through the tree like that and check that each number is larger than the one before.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="check.c" data-run>
+#include <stdbool.h>
+#include <stdio.h>
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+bool is_search_tree(node *root);
+
+int main(void)
+{
+    node five = {5, NULL, NULL};
+    node two = {2, NULL, NULL};
+    node six = {6, NULL, NULL};
+    node four = {4, &two, &six};
+    printf("first tree: %s\n", is_search_tree(&four) ? "yes" : "no");
+
+    two.right = &five; // it's larger than 2, but it's also larger than 4
+    printf("second tree: %s\n", is_search_tree(&four) ? "yes" : "no");
+}
+
+// Is everything in this tree larger than min and smaller than max?
+// NULL means that there's no limit on this side
+bool between(node *root, node *min, node *max)
+{
+    if (root == NULL)
+    {
+        return true;
+    }
+    if (min != NULL && root->number <= min->number)
+    {
+        return false;
+    }
+    if (max != NULL && root->number >= max->number)
+    {
+        return false;
+    }
+    return between(root->left, min, root) && between(root->right, root, max);
+}
+
+bool is_search_tree(node *root)
+{
+    return between(root, NULL, NULL);
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/validate-binary-search-tree/"><span class="src">LeetCode 98</span> Validate Binary Search Tree</a>
+        </div>
+      </article>
+
+      <!-- E12 -->
+      <article class="exercise" id="e12" data-level="hard" data-tags="trees, queues">
+        <div class="exercise-head"><h3><span class="id">E12</span>Level by level</h3></div>
+        <div class="ex-tags"><span class="lvl hard">hard</span><span class="ex-tag">queue</span><span class="ex-tag">level-order</span></div>
+        <p>Print a tree from top to bottom, with one line for each level. Recursion always goes down first, so it doesn't help much here. What you need is a <b>queue</b> of nodes.</p><p><code>main</code> builds a search tree out of up to 100 numbers and frees it at the end.</p><p class="muted">This one runs with AddressSanitizer, so it tells you if you leave your array.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 4
+Number: 2
+Number: 6
+Number: 1
+Number: 3
+Number: 7
+Number: 0
+4
+2 6
+1 3 7</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Two data structures that work together. <a href="index.html#traversals">Notes §14</a></p></div>
+        </div>
+<script type="text/x-c" data-file="levels.c" data-run data-stdin="4\n2\n6\n1\n3\n7\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+void print_levels(node *root);
+node *insert(node *root, int number);
+void free_tree(node *root);
+
+int main(void)
+{
+    node *tree = NULL;
+    int n = get_int("Number: ");
+    for (int i = 0; i < MAX && n != 0; i++)
+    {
+        tree = insert(tree, n);
+        n = get_int("Number: ");
+    }
+    print_levels(tree);
+    free_tree(tree);
+}
+
+// Prints one line for each level
+void print_levels(node *root)
+{
+    node *queue[MAX]; // pointers to the nodes that are waiting
+    int front = 0;    // where the next one leaves
+    int end = 0;      // where the next one joins
+
+    // TODO
+}
+
+node *insert(node *root, int number)
+{
+    if (root == NULL)
+    {
+        node *n = malloc(sizeof(node));
+        if (n == NULL)
+        {
+            exit(1);
+        }
+        n->number = number;
+        n->left = NULL;
+        n->right = NULL;
+        return n;
+    }
+    if (number < root->number)
+    {
+        root->left = insert(root->left, number);
+    }
+    else if (number > root->number)
+    {
+        root->right = insert(root->right, number);
+    }
+    return root;
+}
+
+void free_tree(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    free_tree(root->left);
+    free_tree(root->right);
+    free(root);
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">one long line first</span></summary><div class="reveal-body"><p>Forget the line breaks for now. Put the root into the queue. As long as the queue isn't empty: take a node out, print it, and put its children in. That prints 4 2 6 1 3 7.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">where does a level end?</span></summary><div class="reveal-body"><p>When you start with a new level, the queue contains exactly the nodes of this level. So count them <b>before</b> you take the first one out: <code>end - front</code>.</p></div></details>
+        <details class="reveal"><summary>Hint 3 <span class="sub">is the queue big enough?</span></summary><div class="reveal-body"><p>Every node joins it exactly once, and there are 100 at most. So you don't even have to go in circles this time.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="levels.c" data-run data-stdin="4\n2\n6\n1\n3\n7\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+typedef struct node
+{
+    int number;
+    struct node *left;
+    struct node *right;
+} node;
+
+void print_levels(node *root);
+node *insert(node *root, int number);
+void free_tree(node *root);
+
+int main(void)
+{
+    node *tree = NULL;
+    int n = get_int("Number: ");
+    for (int i = 0; i < MAX && n != 0; i++)
+    {
+        tree = insert(tree, n);
+        n = get_int("Number: ");
+    }
+    print_levels(tree);
+    free_tree(tree);
+}
+
+// Prints one line for each level
+void print_levels(node *root)
+{
+    node *queue[MAX]; // pointers to the nodes that are waiting
+    int front = 0;    // where the next one leaves
+    int end = 0;      // where the next one joins
+    if (root != NULL)
+    {
+        queue[end] = root;
+        end++;
+    }
+
+    while (front < end)
+    {
+        // Right now, exactly one level is waiting
+        int nodes = end - front;
+        for (int i = 0; i < nodes; i++)
+        {
+            node *n = queue[front];
+            front++;
+            printf("%i ", n->number);
+
+            // Its children join the end of the line
+            if (n->left != NULL)
+            {
+                queue[end] = n->left;
+                end++;
+            }
+            if (n->right != NULL)
+            {
+                queue[end] = n->right;
+                end++;
+            }
+        }
+        printf("\n");
+    }
+}
+
+node *insert(node *root, int number)
+{
+    if (root == NULL)
+    {
+        node *n = malloc(sizeof(node));
+        if (n == NULL)
+        {
+            exit(1);
+        }
+        n->number = number;
+        n->left = NULL;
+        n->right = NULL;
+        return n;
+    }
+    if (number < root->number)
+    {
+        root->left = insert(root->left, number);
+    }
+    else if (number > root->number)
+    {
+        root->right = insert(root->right, number);
+    }
+    return root;
+}
+
+void free_tree(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    free_tree(root->left);
+    free_tree(root->right);
+    free(root);
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/binary-tree-level-order-traversal/"><span class="src">LeetCode 102</span> Binary Tree Level Order Traversal</a>
+          <a class="chip ext" href="https://leetcode.com/problems/binary-tree-right-side-view/"><span class="src">LeetCode 199</span> Binary Tree Right Side View</a>
+        </div>
+      </article>
+
+      <!-- E13 -->
+      <article class="exercise" id="e13" data-level="easy" data-tags="hash tables">
+        <div class="exercise-head"><h3><span class="id">E13</span>52 cards, 52 buckets</h3></div>
+        <div class="ex-tags"><span class="lvl easy">easy</span><span class="ex-tag">hash function</span></div>
+        <p>In the notes, four buckets were enough to sort a deck of cards by suit. Now there are 52 buckets. Write a <b>perfect</b> hash function: every card gets a number from 0 to 51, and no two cards get the same one.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Cards in the wrong place: 0
+Collisions: 0</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Turning a key into a number, without wasting any. <a href="index.html#hashing">Notes §17</a></p></div>
+        </div>
+<script type="text/x-c" data-file="cards.c" data-run>
+#include <stdio.h>
+
+#define BUCKETS 52
+
+typedef struct
+{
+    int value; // 1 (ace) to 13 (king)
+    char suit; // 'C', 'D', 'H' or 'S': clubs, diamonds, hearts, spades
+} card;
+
+int hash(card c);
+
+int main(void)
+{
+    int cards[BUCKETS] = {0}; // how many cards are in each bucket
+    int wrong = 0;
+    int collisions = 0;
+    const char *suits = "CDHS";
+
+    for (int i = 0; i < 4; i++)
+    {
+        for (int value = 1; value <= 13; value++)
+        {
+            card c = {value, suits[i]};
+            int bucket = hash(c);
+            if (bucket < 0 || bucket >= BUCKETS)
+            {
+                wrong++; // there's no such bucket
+                continue;
+            }
+            if (cards[bucket] > 0)
+            {
+                collisions++;
+            }
+            cards[bucket]++;
+        }
+    }
+    printf("Cards in the wrong place: %i\n", wrong);
+    printf("Collisions: %i\n", collisions);
+}
+
+// Returns a number from 0 to 51, a different one for each card
+int hash(card c)
+{
+    // TODO
+    return 0;
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">like rows and columns</span></summary><div class="reveal-body"><p>Put the cards on a table, one row per suit: 4 rows with 13 cards each. If you count from the top left, what's the number of a card?</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">start at 0</span></summary><div class="reveal-body"><p>An ace has the value 1, but the first bucket is 0. And the letters have to become the numbers 0 to 3 somehow: with <code>if</code>, or with <code>switch</code>.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="cards.c" data-run>
+#include <stdio.h>
+
+#define BUCKETS 52
+
+typedef struct
+{
+    int value; // 1 (ace) to 13 (king)
+    char suit; // 'C', 'D', 'H' or 'S': clubs, diamonds, hearts, spades
+} card;
+
+int hash(card c);
+
+int main(void)
+{
+    int cards[BUCKETS] = {0}; // how many cards are in each bucket
+    int wrong = 0;
+    int collisions = 0;
+    const char *suits = "CDHS";
+
+    for (int i = 0; i < 4; i++)
+    {
+        for (int value = 1; value <= 13; value++)
+        {
+            card c = {value, suits[i]};
+            int bucket = hash(c);
+            if (bucket < 0 || bucket >= BUCKETS)
+            {
+                wrong++; // there's no such bucket
+                continue;
+            }
+            if (cards[bucket] > 0)
+            {
+                collisions++;
+            }
+            cards[bucket]++;
+        }
+    }
+    printf("Cards in the wrong place: %i\n", wrong);
+    printf("Collisions: %i\n", collisions);
+}
+
+// Returns a number from 0 to 51, a different one for each card
+int hash(card c)
+{
+    int suit = 0; // clubs
+    if (c.suit == 'D')
+    {
+        suit = 1;
+    }
+    else if (c.suit == 'H')
+    {
+        suit = 2;
+    }
+    else if (c.suit == 'S')
+    {
+        suit = 3;
+    }
+    return suit * 13 + (c.value - 1); // 13 places for each suit
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/design-hashset/"><span class="src">LeetCode 705</span> Design HashSet</a>
+        </div>
+      </article>
+
+      <!-- E14 -->
+      <article class="exercise" id="e14" data-level="hard" data-tags="hash tables, malloc">
+        <div class="exercise-head"><h3><span class="id">E14</span>How often?</h3></div>
+        <div class="ex-tags"><span class="lvl hard">hard</span><span class="ex-tag">hash table</span><span class="ex-tag">negative numbers</span></div>
+        <p>After each number, say how many times it has been entered so far. It can be any int, positive or negative. An array with one counter for each of them would need 16 GB, so build a <b>hash table</b>: an array of 1,000 linked lists.</p><p>You write all three functions. <code>add</code> counts a number and returns how often it has been there. And don't forget to give the memory back.</p><p class="muted">This one runs with AddressSanitizer, so it tells you if you forget <code>free</code>, or leave your array.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Number: 7
+1 time
+Number: -3
+1 time
+Number: 7
+2 times
+Number: 2000000000
+1 time
+Number: 7
+3 times
+Number: 0</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>The whole thing at once: buckets, linked lists and <code>malloc</code>. <a href="index.html#hash-tables">Notes §18</a></p></div>
+        </div>
+<script type="text/x-c" data-file="often.c" data-run data-stdin="7\n-3\n7\n2000000000\n7\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define BUCKETS 1000
+
+typedef struct node
+{
+    int number; // the key
+    int count;  // the value
+    struct node *next;
+} node;
+
+int hash(int number);
+int add(node *table[], int number);
+void free_table(node *table[]);
+
+int main(void)
+{
+    node *table[BUCKETS] = {NULL}; // 1,000 empty linked lists
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        int times = add(table, n);
+        printf("%i %s\n", times, times == 1 ? "time" : "times");
+        n = get_int("Number: ");
+    }
+    free_table(table);
+}
+
+// Returns a bucket from 0 to 999
+int hash(int number)
+{
+    // TODO
+    return 0;
+}
+
+// Counts a number and returns how often it has been there
+int add(node *table[], int number)
+{
+    // TODO
+    return 0;
+}
+
+void free_table(node *table[])
+{
+    // TODO
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">the bucket</span></summary><div class="reveal-body"><p><code>number % 1000</code> is between 0 and 999, as long as the number is positive. But in C, <code>-3 % 1000</code> is <code>-3</code>, and there's no <code>table[-3]</code>. What could you add? (<code>abs(number)</code> nearly works. Only the smallest int of all, −2,147,483,648, has no positive partner.)</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">add</span></summary><div class="reveal-body"><p>There are two cases. Walk through the list in the right bucket: if the number is there, its counter goes up. If you get to <code>NULL</code>, prepend a new node with <code>count</code> 1.</p></div></details>
+        <details class="reveal"><summary>Hint 3 <span class="sub">free_table</span></summary><div class="reveal-body"><p>It's <code>free_list</code> from the notes, once for each bucket. Most of the lists are empty, and that's fine.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="often.c" data-run data-stdin="7\n-3\n7\n2000000000\n7\n0" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define BUCKETS 1000
+
+typedef struct node
+{
+    int number; // the key
+    int count;  // the value
+    struct node *next;
+} node;
+
+int hash(int number);
+int add(node *table[], int number);
+void free_table(node *table[]);
+
+int main(void)
+{
+    node *table[BUCKETS] = {NULL}; // 1,000 empty linked lists
+    int n = get_int("Number: ");
+    while (n != 0)
+    {
+        int times = add(table, n);
+        printf("%i %s\n", times, times == 1 ? "time" : "times");
+        n = get_int("Number: ");
+    }
+    free_table(table);
+}
+
+// Returns a bucket from 0 to 999
+int hash(int number)
+{
+    int bucket = number % BUCKETS; // from -999 to 999
+    return bucket < 0 ? bucket + BUCKETS : bucket;
+}
+
+// Counts a number and returns how often it has been there
+int add(node *table[], int number)
+{
+    int bucket = hash(number);
+
+    // Is it there already?
+    for (node *ptr = table[bucket]; ptr != NULL; ptr = ptr->next)
+    {
+        if (ptr->number == number)
+        {
+            ptr->count++;
+            return ptr->count;
+        }
+    }
+
+    // No, so it gets a new node at the beginning of this list
+    node *n = malloc(sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    n->number = number;
+    n->count = 1;
+    n->next = table[bucket];
+    table[bucket] = n;
+    return 1;
+}
+
+void free_table(node *table[])
+{
+    for (int i = 0; i < BUCKETS; i++)
+    {
+        node *ptr = table[i];
+        while (ptr != NULL)
+        {
+            node *next = ptr->next;
+            free(ptr);
+            ptr = next;
+        }
+    }
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/two-sum/"><span class="src">LeetCode 1</span> Two Sum</a>
+          <a class="chip ext" href="https://leetcode.com/problems/contains-duplicate/"><span class="src">LeetCode 217</span> Contains Duplicate</a>
+        </div>
+      </article>
+
+      <!-- E15 -->
+      <article class="exercise" id="e15" data-level="hard" data-tags="tries, recursion, strings">
+        <div class="exercise-head"><h3><span class="id">E15</span>Autocomplete</h3></div>
+        <div class="ex-tags"><span class="lvl hard">hard</span><span class="ex-tag">trie</span><span class="ex-tag">recursion</span></div>
+        <p>You type <code>to</code>, and your phone suggests <i>toad</i>, <i>toadette</i> and <i>tom</i>. Write <code>complete</code>: it prints all the words in the trie that begin with certain letters, one per line and in alphabetical order.</p><p>To keep it simple, there are only lowercase letters, and no word has more than 45 of them. <code>main</code> fills the trie until you enter nothing. If you don't enter a beginning either, all words are printed.</p><p class="muted">This one runs with AddressSanitizer, so it tells you if you leave your array.</p>
+        <div class="sample">
+          <div><p class="sample-label">Example run</p><pre class="terminal">Word: toad
+Word: tom
+Word: mario
+Word: toadette
+Word: 
+Beginning: to
+toad
+toadette
+tom</pre></div>
+          <div><p class="sample-label">You'll practise</p><p>Walking down a path first, and then through a whole subtree. <a href="index.html#tries">Notes §20</a></p></div>
+        </div>
+<script type="text/x-c" data-file="complete.c" data-run data-stdin="toad\ntom\nmario\ntoadette\n\nto" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define LONGEST 45
+
+typedef struct node
+{
+    bool is_word;
+    struct node *children[26];
+} node;
+
+void complete(node *root, const char *beginning);
+node *create(void);
+void insert(node *root, const char *word);
+void free_trie(node *root);
+
+int main(void)
+{
+    node *root = create();
+    char *word = get_string("Word: ");
+    while (word != NULL && strlen(word) > 0)
+    {
+        insert(root, word);
+        word = get_string("Word: ");
+    }
+
+    char *beginning = get_string("Beginning: ");
+    complete(root, beginning != NULL ? beginning : "");
+    free_trie(root);
+}
+
+// Prints all words that begin like this, in alphabetical order
+void complete(node *root, const char *beginning)
+{
+    // TODO
+}
+
+// Returns a node without children
+node *create(void)
+{
+    node *n = calloc(1, sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    return n;
+}
+
+void insert(node *root, const char *word)
+{
+    node *n = root;
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        int letter = word[i] - 'a';
+        if (n->children[letter] == NULL)
+        {
+            n->children[letter] = create();
+        }
+        n = n->children[letter];
+    }
+    n->is_word = true;
+}
+
+void free_trie(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    for (int i = 0; i < 26; i++)
+    {
+        free_trie(root->children[i]);
+    }
+    free(root);
+}
+</script>
+        <details class="reveal"><summary>Hint 1 <span class="sub">the path</span></summary><div class="reveal-body"><p>First follow the letters of the beginning, as in <code>search</code>. If there's no child for one of them, there are no suggestions. Otherwise you're now at the node where all of them start.</p></div></details>
+        <details class="reveal"><summary>Hint 2 <span class="sub">the rest</span></summary><div class="reveal-body"><p>Everything below this node is a suggestion. Use recursion: if the node is the end of a word, print it. Then visit its children from a to z.</p></div></details>
+        <details class="reveal"><summary>Hint 3 <span class="sub">which word is it?</span></summary><div class="reveal-body"><p>A node doesn't know its own word. So keep the letters of the path in an array, and pass that along together with its length. Every call writes its letter to <code>word[length]</code> and passes <code>length + 1</code> on.</p></div></details>
+        <details class="reveal"><summary>Solution</summary><div class="reveal-body">
+<script type="text/x-c" data-file="complete.c" data-run data-stdin="toad\ntom\nmario\ntoadette\n\nto" data-flags="-g -fsanitize=address">
+#include <cs50.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define LONGEST 45
+
+typedef struct node
+{
+    bool is_word;
+    struct node *children[26];
+} node;
+
+void complete(node *root, const char *beginning);
+void print_all(node *n, char *word, int length);
+node *create(void);
+void insert(node *root, const char *word);
+void free_trie(node *root);
+
+int main(void)
+{
+    node *root = create();
+    char *word = get_string("Word: ");
+    while (word != NULL && strlen(word) > 0)
+    {
+        insert(root, word);
+        word = get_string("Word: ");
+    }
+
+    char *beginning = get_string("Beginning: ");
+    complete(root, beginning != NULL ? beginning : "");
+    free_trie(root);
+}
+
+// Prints all words that begin like this, in alphabetical order
+void complete(node *root, const char *beginning)
+{
+    // 1. Follow the letters of the beginning
+    node *n = root;
+    for (int i = 0; beginning[i] != '\0'; i++)
+    {
+        n = n->children[beginning[i] - 'a'];
+        if (n == NULL)
+        {
+            return; // no word begins like this
+        }
+    }
+
+    // 2. Print everything that's below
+    char word[LONGEST + 1];
+    strcpy(word, beginning);
+    print_all(n, word, strlen(beginning));
+}
+
+// The path to n spells the first length letters of word
+void print_all(node *n, char *word, int length)
+{
+    if (n->is_word)
+    {
+        word[length] = '\0';
+        printf("%s\n", word);
+    }
+    for (int i = 0; i < 26; i++)
+    {
+        if (n->children[i] != NULL)
+        {
+            word[length] = 'a' + i; // overwrites the letter of the last round
+            print_all(n->children[i], word, length + 1);
+        }
+    }
+}
+
+// Returns a node without children
+node *create(void)
+{
+    node *n = calloc(1, sizeof(node));
+    if (n == NULL)
+    {
+        exit(1);
+    }
+    return n;
+}
+
+void insert(node *root, const char *word)
+{
+    node *n = root;
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        int letter = word[i] - 'a';
+        if (n->children[letter] == NULL)
+        {
+            n->children[letter] = create();
+        }
+        n = n->children[letter];
+    }
+    n->is_word = true;
+}
+
+void free_trie(node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    for (int i = 0; i < 26; i++)
+    {
+        free_trie(root->children[i]);
+    }
+    free(root);
+}
+</script>
+        </div></details>
+        <div class="practice"><span class="practice-label">Similar</span>
+          <a class="chip ext" href="https://leetcode.com/problems/search-suggestions-system/"><span class="src">LeetCode 1268</span> Search Suggestions System</a>
+          <a class="chip ext" href="https://leetcode.com/problems/implement-trie-prefix-tree/"><span class="src">LeetCode 208</span> Implement Trie</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ═════════════════════════════ C. problem set ═════════════════════════════ -->
+    <section class="lesson" id="pset" data-toc-title="CS50 Problem Set 5">
+      <h2><span class="num">C</span>CS50 Problem Set 5</h2>
+      <p>The official assignments. Submit them through CS50. Solutions aren't included here: working them out yourself is the point (and CS50's academic honesty policy asks you not to look up or share solutions). This time you need <b>both</b>.</p>
+      <div class="ext-list">
+        <a class="ext-item" href="https://cs50.harvard.edu/x/psets/5/inheritance/"><span class="site">CS50</span><span class="name">Inheritance<span class="why">A family tree with three generations and their blood types. Warm up with E10 and the sections about trees.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://cs50.harvard.edu/x/psets/5/speller/"><span class="site">CS50</span><span class="name">Speller<span class="why">A spell checker with 143,091 words, as fast as you can make it. Warm up with E14.</span></span><span class="go">↗</span></a>
+      </div>
+      <div class="callout pitfall">
+        <div class="callout-title">For Speller, write your own hash function</div>
+        <p>The assignment says: "The hash function you write should ultimately be your own, not one you search for online." So don't copy one from the notes either. They show you what makes a hash function good or bad, and the demo in <a href="index.html#hashing">section 17</a> lets you see it. The idea has to be yours.</p>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════ D. more practice ═════════════════════════════ -->
+    <section class="lesson" id="more" data-toc-title="More practice elsewhere">
+      <h2><span class="num">D</span>More practice elsewhere</h2>
+      <div class="callout note">
+        <div class="callout-title">Nodes on LeetCode</div>
+        <p>There, a node of a list is a <code>struct ListNode</code> with <code>val</code> and <code>next</code>, and a node of a tree is a <code>struct TreeNode</code> with <code>val</code>, <code>left</code> and <code>right</code>. Their definition is in a comment above the code. You only write the function: LeetCode builds the list, calls you, and looks at the pointer you return. And since C has no hash table of its own, you can use the one from E14.</p>
+      </div>
+
+      <h3>Stacks and queues</h3>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/implement-queue-using-stacks/"><span class="site">LeetCode · easy</span><span class="name">232. Implement Queue using Stacks<span class="why">Turn a stack upside down, and last becomes first.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/implement-stack-using-queues/"><span class="site">LeetCode · easy</span><span class="name">225. Implement Stack using Queues<span class="why">The other way round. It's trickier.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/evaluate-reverse-polish-notation/"><span class="site">LeetCode · medium</span><span class="name">150. Evaluate Reverse Polish Notation<span class="why">A pocket calculator made of a stack: 2 1 + 3 * is 9.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/daily-temperatures/"><span class="site">LeetCode · medium</span><span class="name">739. Daily Temperatures<span class="why">How long until it gets warmer? One stack, one loop.</span></span><span class="go">↗</span></a>
+      </div>
+
+      <h3>Linked lists</h3>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/intersection-of-two-linked-lists/"><span class="site">LeetCode · easy</span><span class="name">160. Intersection of Two Linked Lists<span class="why">Two lists that end in the same nodes. Where do they meet?</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/"><span class="site">LeetCode · medium</span><span class="name">19. Remove Nth Node From End of List<span class="why">Two pointers that keep their distance.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/add-two-numbers/"><span class="site">LeetCode · medium</span><span class="name">2. Add Two Numbers<span class="why">One digit per node: numbers as long as you like.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/design-linked-list/"><span class="site">LeetCode · medium</span><span class="name">707. Design Linked List<span class="why">Everything from sections 08 to 11 in one program.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://exercism.org/tracks/c/exercises/linked-list"><span class="site">Exercism</span><span class="name">Linked List<span class="why">A doubly linked one, with push and pop at both ends.</span></span><span class="go">↗</span></a>
+      </div>
+
+      <h3>Trees</h3>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/invert-binary-tree/"><span class="site">LeetCode · easy</span><span class="name">226. Invert Binary Tree<span class="why">A mirror image. Famous, and only a few lines long.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/same-tree/"><span class="site">LeetCode · easy</span><span class="name">100. Same Tree<span class="why">Recursion through two trees at once.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/insert-into-a-binary-search-tree/"><span class="site">LeetCode · medium</span><span class="name">701. Insert into a Binary Search Tree<span class="why">Like in the notes. Try it with a loop, too.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/delete-node-in-a-bst/"><span class="site">LeetCode · medium</span><span class="name">450. Delete Node in a BST<span class="why">All three cases from section 15.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/"><span class="site">LeetCode · medium</span><span class="name">230. Kth Smallest Element in a BST<span class="why">In-order, and stop at the right moment.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://exercism.org/tracks/c/exercises/binary-search-tree"><span class="site">Exercism</span><span class="name">Binary Search Tree<span class="why">Build one, free it, and get the numbers in order.</span></span><span class="go">↗</span></a>
+      </div>
+
+      <h3>Hash tables and tries</h3>
+      <div class="ext-list">
+        <a class="ext-item" href="https://leetcode.com/problems/ransom-note/"><span class="site">LeetCode · easy</span><span class="name">383. Ransom Note<span class="why">26 counters, one per letter: the simplest hash table there is.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/first-unique-character-in-a-string/"><span class="site">LeetCode · easy</span><span class="name">387. First Unique Character in a String<span class="why">Count first, then look a second time.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://exercism.org/tracks/c/exercises/word-count"><span class="site">Exercism</span><span class="name">Word Count<span class="why">How often does each word occur in a text?</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/replace-words/"><span class="site">LeetCode · medium</span><span class="name">648. Replace Words<span class="why">Find the shortest beginning with a trie.</span></span><span class="go">↗</span></a>
+        <a class="ext-item" href="https://leetcode.com/problems/lru-cache/"><span class="site">LeetCode · medium</span><span class="name">146. LRU Cache<span class="why">A hash table <b>and</b> a doubly linked list. The best one on this page, but take your time.</span></span><span class="go">↗</span></a>
+      </div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="index.html"><small>← Back</small>Week 5 notes</a>
+        <a class="next" href="../index.html"><small>Home →</small>All weeks</a>
+      </nav>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Personal study notes based on <a href="https://cs50.harvard.edu/x/">CS50x</a> by Harvard University, whose materials are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Not affiliated with CS50 or Harvard.</p>
+    <p>Examples run on <a href="https://godbolt.org/">Compiler Explorer</a> · <a href="https://github.com/MaksymSakundiak/CS50">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

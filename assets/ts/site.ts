@@ -70,6 +70,18 @@ function initTheme(): void {
   });
 }
 
+// ───────── menu ─────────
+
+/** On small screens the menu scrolls sideways, so show the link of this page. */
+function initMenu(): void {
+  const nav = $(".nav");
+  const here = nav?.querySelector('[aria-current="page"]');
+  if (!nav || !here) return;
+  const a = here.getBoundingClientRect();
+  const n = nav.getBoundingClientRect();
+  nav.scrollLeft += a.left + a.width / 2 - (n.left + n.width / 2);
+}
+
 // ───────── reading progress ─────────
 
 function initReadingBar(): void {
@@ -171,8 +183,9 @@ function initExercises(): void {
     });
     // chips that point at exercises (on the lecture page too)
     $$('a.chip[href*="#e"]').forEach((a) => {
-      const id = a.getAttribute("href")!.split("#")[1];
-      a.classList.toggle("done", done.has(id));
+      const [page, id] = a.getAttribute("href")!.split("#");
+      const other = /Week(\d+)git\//.exec(page); // an exercise of another week
+      a.classList.toggle("done", (other ? getDone(Number(other[1])) : done).has(id));
     });
     $$("[data-progress-summary]").forEach((box) => {
       const total = Number(box.dataset.total ?? exercises.length);
@@ -193,6 +206,7 @@ export function boot(): void {
   if (booted) return;
   booted = true;
   initTheme();
+  initMenu();
   initReadingBar();
   initRunner();
   initQuizzes();

@@ -1,13 +1,13 @@
 /*
  * Week 4 (Memory): interactive widgets for the lecture page.
  * Each widget is mounted on <div data-widget="name"> in index.html.
- * memory.ts draws stack, heap and arrows. stories.ts holds the step-by-step stories.
+ * assets/ts/memory.ts draws stack, heap and arrows. stories.ts holds the step-by-step stories.
  */
 import { mountWidgets } from "../assets/ts/site.js";
 import { el, segmented } from "../assets/ts/dom.js";
+import { memoryDemo, MemoryView } from "../assets/ts/memory.js";
+import type { Cell } from "../assets/ts/memory.js";
 import { button, CodeView, hint, memCell, panel, Player, term } from "../assets/ts/widgets.js";
-import { MemoryView, storyDemo } from "./memory.js";
-import type { Cell } from "./memory.js";
 import { BINKY, COPY, POINTER, SWAP } from "./stories.js";
 
 const hx = (n: number, width = 2) => n.toString(16).padStart(width, "0");
@@ -728,15 +728,15 @@ mountWidgets({
   color: { title: "Mix a colour", build: colorDemo },
   hex: { title: "Count in hexadecimal", build: hexDemo },
   address: { title: "Where does a variable live?", build: addressDemo },
-  pointer: { title: "A pointer, step by step", build: storyDemo(POINTER) },
+  pointer: { title: "A pointer, step by step", build: memoryDemo(POINTER) },
   string: { title: "What a string really is", build: stringDemo },
   arithmetic: { title: "p + k", build: arithmeticDemo },
   compare: { title: "Same or different?", build: compareDemo },
-  copy: { title: "Copy a string", build: storyDemo(COPY) },
+  copy: { title: "Copy a string", build: memoryDemo(COPY) },
   bugs: { title: "Find the memory bug", build: bugsDemo },
-  binky: { title: "Pointer fun: x and y", build: storyDemo(BINKY) },
+  binky: { title: "Pointer fun: x and y", build: memoryDemo(BINKY) },
   layout: { title: "Where everything lives", build: layoutDemo },
-  swap: { title: "Swap two variables", build: storyDemo(SWAP) },
+  swap: { title: "Swap two variables", build: memoryDemo(SWAP) },
   overflow: { title: "Type too much", build: overflowDemo },
   files: { title: "Write, append or read?", build: filesDemo },
   copyfile: { title: "Copy a file through a buffer", build: copyFileDemo },

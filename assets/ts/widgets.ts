@@ -84,10 +84,12 @@ export class Player {
   get position(): number {
     return this.k;
   }
-  load(count: number): void {
+  /** autoplay: for demos where a click on "insert" should show what happens right away */
+  load(count: number, autoplay = false): void {
     this.count = count;
     this.range.max = String(count - 1);
     this.stopAt(0);
+    if (autoplay && count > 1) this.play();
   }
   private stopAt(k: number): void {
     this.stop();
