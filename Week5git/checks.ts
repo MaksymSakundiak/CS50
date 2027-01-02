@@ -98,6 +98,13 @@ function often(name: string, numbers: number[]): Case {
   return { name, stdin: typed(numbers), expect: expect.map((k) => `${k} ${k === 1 ? "time" : "times"}`).join("\n") };
 }
 
+/** E15: fills the trie and completes a beginning. */
+const complete = (name: string, words: string[], beginning: string): Case => ({
+  name,
+  stdin: [...words, "", beginning].join("\n"),
+  expect: [...new Set(words)].filter((w) => w.startsWith(beginning)).sort().join("\n"),
+});
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -359,6 +366,21 @@ export const checks: Checks = {
       },
     ],
     functions: ["int add(node *table[], int number)", "void free_table(node *table[])"],
+    tools: "memory",
+  },
+  // Autocomplete
+  e15: {
+    cases: [
+      complete("", ["toad", "tom", "mario", "toadette"], "to"),
+      complete("the beginning is a word itself", ["car", "cart", "cat", "dog"], "car"),
+      complete("the same word twice", ["tom", "tom"], "t"),
+      complete("a short word after a long one", ["abcdef", "abz", "abd"], "ab"),
+      complete("no word begins like this", ["mario", "luigi"], "x"),
+      complete("longer than all the words", ["toad"], "toads"),
+      complete("no beginning: all the words", ["zelda", "banana", "apple", "a"], ""),
+      complete("no words", [], "a"),
+      complete("the longest word, 45 letters", ["pneumonoultramicroscopicsilicovolcanoconiosis", "pneu"], "pn"),
+    ],
     tools: "memory",
   },
 };
