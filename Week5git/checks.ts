@@ -2,7 +2,10 @@
  * Tests for the Week 5 exercises (Data Structures). They run when you press "Check my program" on exercises.html.
  * How to describe a test: see the top of assets/ts/check.ts.
  */
-import { type Checks } from "../assets/ts/check.js";
+import { type Case, type Checks } from "../assets/ts/check.js";
+
+/** E2: one text. */
+const brackets = (name: string, stdin: string, balanced: boolean, show?: string): Case => ({ name, stdin, show, expect: balanced ? "Balanced" : "Not balanced" });
 
 export const checks: Checks = {
   // Stack of plates
@@ -31,6 +34,22 @@ export const checks: Checks = {
       },
     ],
     functions: ["bool push(stack *s, int plate)", "int pop(stack *s)"],
+    tools: "address",
+  },
+  // Balanced brackets
+  e2: {
+    cases: [
+      brackets("", "{[a + b] * (c - d)}", true),
+      brackets("one is never closed", "((1 + 2) * 3", false),
+      brackets("one was never opened", "1 + 2) * 3", false),
+      brackets("the wrong partner", "(a]", false),
+      brackets("crossed", "([)]", false),
+      brackets("as many as needed, but the wrong way round", ")(", false),
+      brackets("next to each other and inside each other", "[]{}(){[()()]}", true),
+      brackets("no brackets at all", "hello", true),
+      brackets("nothing typed", "", true),
+      brackets("300 brackets inside each other", `${"(".repeat(300)}${")".repeat(300)}`, true, "((( … )))"),
+    ],
     tools: "address",
   },
 };
