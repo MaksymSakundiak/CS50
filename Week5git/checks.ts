@@ -4,6 +4,10 @@
  */
 import { type Case, type Checks } from "../assets/ts/check.js";
 
+/** For `call`: follows the arrows from `list` and prints which of the nodes a, b and c it meets. */
+const follow = (list: string): string =>
+  `node *p = ${list}; for (int i = 0; i < 4 && p; i++, p = p->next) say("%s -> ", p == &a ? "a" : p == &b ? "b" : p == &c ? "c" : "a new node"); say("%s", p ? "..." : "NULL");`;
+
 /** E2: one text. */
 const brackets = (name: string, stdin: string, balanced: boolean, show?: string): Case => ({ name, stdin, show, expect: balanced ? "Balanced" : "Not balanced" });
 
@@ -81,6 +85,27 @@ export const checks: Checks = {
       },
     ],
     functions: ["bool enqueue(queue *q, const char *person)", "const char *dequeue(queue *q)"],
+    tools: "address",
+  },
+  // Wire it up
+  e4: {
+    cases: [
+      { show: "the output of main", expect: "1 2 3\n3 1 2" },
+      {
+        name: "the arrows pointed somewhere else before",
+        show: "connect(&a, &b, &c)",
+        call: `node a = {7, 0}, b = {8, 0}, c = {9, 0}; a.next = &c; b.next = &b; c.next = &a; ${follow("connect(&a, &b, &c)")}`,
+        expect: "a -> b -> c -> NULL",
+      },
+      {
+        name: "the numbers stay as they are",
+        show: "connect(&a, &b, &c)",
+        call: 'node a = {7, 0}, b = {8, 0}, c = {9, 0}; connect(&a, &b, &c); say("%i %i %i", a.number, b.number, c.number);',
+        expect: "7 8 9",
+      },
+    ],
+    functions: ["node *connect(node *a, node *b, node *c)"],
+    rules: [{ name: "no new nodes", never: /\b(malloc|calloc)\b/ }],
     tools: "address",
   },
 };
