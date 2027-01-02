@@ -70,6 +70,14 @@ function tree(levels: Levels): string {
 /** E10 */
 const leaves = (name: string, levels: Levels, expect: number): Case => ({ name, show: showTree(levels), call: `${tree(levels)} say("%i", leaves(&t[0]));`, expect: String(expect) });
 
+/** E11 */
+const searchTree = (name: string, levels: Levels, yes: boolean): Case => ({
+  name,
+  show: showTree(levels),
+  call: `${tree(levels)} say("%s", is_search_tree(&t[0]) ? "true" : "false");`,
+  expect: String(yes),
+});
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -257,6 +265,23 @@ export const checks: Checks = {
       leaves("a node with one child isn't a leaf", [[5], [3, 8], [1, null, null, 9], [null, 2, null, null, null, null, 7, 10]], 3),
     ],
     functions: ["int leaves(node *root)"],
+    tools: "address",
+  },
+  // Is it a search tree?
+  e11: {
+    cases: [
+      { show: "the output of main", expect: "first tree: yes\nsecond tree: no" },
+      { name: "an empty tree", show: "is_search_tree(NULL)", call: 'say("%s", is_search_tree(0) ? "true" : "false");', expect: "true" },
+      searchTree("only a root", [[5]], true),
+      searchTree("three full levels", [[4], [2, 6], [1, 3, 5, 7]], true),
+      searchTree("negative numbers and gaps", [[0], [-5, 8], [null, -2, 3, null]], true),
+      searchTree("the two children are swapped", [[4], [6, 2]], false),
+      searchTree("3 is right of the 4", [[4], [2, 6], [null, null, 3, 7]], false),
+      searchTree("9 is left of the 8", [[8], [4, 12], [2, 6, 10, 14], [1, 3, 5, 9]], false),
+      searchTree("an equal number on the left", [[4], [4, 6]], false),
+      searchTree("an equal number on the right", [[4], [2, 4]], false),
+    ],
+    functions: ["bool is_search_tree(node *root)"],
     tools: "address",
   },
 };
