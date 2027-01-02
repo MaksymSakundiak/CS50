@@ -4,6 +4,9 @@
  */
 import { type Case, type Checks } from "../assets/ts/check.js";
 
+/** What you type for a list of numbers: the 0 at the end stops. */
+const typed = (numbers: number[]): string => [...numbers, 0].join("\n");
+
 /** For `call`: follows the arrows from `list` and prints which of the nodes a, b and c it meets. */
 const follow = (list: string): string =>
   `node *p = ${list}; for (int i = 0; i < 4 && p; i++, p = p->next) say("%s -> ", p == &a ? "a" : p == &b ? "b" : p == &c ? "c" : "a new node"); say("%s", p ? "..." : "NULL");`;
@@ -22,6 +25,13 @@ function room(name: string, ...lines: string[]): Case {
   }
   return { name, stdin: [...lines, ""].join("\n"), expect: expect.join("\n") };
 }
+
+/** E5: a list and the number to count. */
+const count = (name: string, numbers: number[], n: number): Case => ({
+  name,
+  stdin: `${typed(numbers)}\n${n}`,
+  expect: `sum: ${numbers.reduce((a, b) => a + b, 0)}\n${n} is there ${numbers.filter((x) => x === n).length} times`,
+});
 
 export const checks: Checks = {
   // Stack of plates
@@ -106,6 +116,18 @@ export const checks: Checks = {
     ],
     functions: ["node *connect(node *a, node *b, node *c)"],
     rules: [{ name: "no new nodes", never: /\b(malloc|calloc)\b/ }],
+    tools: "address",
+  },
+  // Count and add up
+  e5: {
+    cases: [
+      count("", [7, 3, 7], 7),
+      count("an empty list", [], 5),
+      count("only one node", [5], 5),
+      count("a number that isn't there", [1, 2, 3], 4),
+      count("negative numbers", [-4, 10, -4, -4], -4),
+      count("all of them", [2, 2, 2, 2, 2, 2], 2),
+    ],
     tools: "address",
   },
 };
