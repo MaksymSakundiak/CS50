@@ -38,7 +38,7 @@ export interface Case {
   stdin?: string;
   /** Command-line arguments. */
   args?: string[];
-  /** C code to run instead of main. It calls the student's function and prints with say(), which is printf. */
+  /** C code to run instead of main. It calls the student's function and prints with say(), which is printf. It can use the types of the program, such as node. */
   call?: string;
   /** How to show the test when the input doesn't explain it, e.g. "max(2, {4, 9})". */
   show?: string;
@@ -393,6 +393,9 @@ function unusable(buildOutput: string, functions: string[]): string[] {
   });
 }
 
+/** Errors only in the test code, not in the program: then a struct that the tests use must have changed. */
+const typesDiffer = (buildOutput: string): boolean => /^checker\.c:\d+:\d+: error:/m.test(buildOutput) && !/^(?!checker\.c:)[^\s:]+:\d+:\d+: (?:fatal )?error:/m.test(buildOutput);
+
 /** The two errors that say the least about what's really missing. */
 function compilerHelp(buildOutput: string): string[] {
   if (/undefined reference to [`'‘]main['’]/.test(buildOutput)) return ["There's no main. Send the whole program, not just one function."];
@@ -403,7 +406,7 @@ function compilerHelp(buildOutput: string): string[] {
 /** Compile a program and run all the tests. Throws if Compiler Explorer can't be reached. */
 export async function runCheck(check: Check, source: string, file: string): Promise<CheckResult> {
   const attempt: Attempt = { calls: check.cases.some((c) => c.call !== undefined), vary: Boolean(check.vary ?? check.varyText) };
-  let blamed: string[] = [];
+  let blamed = "";
   let r: RunResult;
   for (;;) {
     let request = buildCheck(check, source, file, attempt);
@@ -414,8 +417,8 @@ export async function runCheck(check: Check, source: string, file: string): Prom
     r = await send(request, 40000);
     if (r.compiled) break;
     const bad = attempt.calls ? unusable(r.buildOutput, check.functions ?? []) : [];
-    if (bad.length) {
-      blamed = bad;
+    if (bad.length || (attempt.calls && typesDiffer(r.buildOutput))) {
+      blamed = bad.length ? bad.join(" and ") : `${(check.functions ?? []).join(" and ")}, with the same struct as in the example`;
       attempt.calls = false;
     } else if (attempt.vary) attempt.vary = false; // e.g. the data is static, so it can't change from test to test
     else break;
@@ -436,7 +439,7 @@ export async function runCheck(check: Check, source: string, file: string): Prom
     const run = runs.get(i);
     const base = { title: titleOf(c, file), note: c.name ?? "", want: typeof c.expect === "string" ? c.expect : c.expect.want };
     if (c.call !== undefined && !attempt.calls) {
-      return { ...base, state: "failed", problem: `The checker can't call your function. It has to look exactly like this: ${blamed.join(" and ")}` };
+      return { ...base, state: "failed", problem: `The checker can't call your function. It has to look exactly like this: ${blamed}` };
     }
     if ((c.values || c.text !== undefined) && !attempt.vary) return { ...base, state: "skipped", problem: "Not tested: the checker didn't find the original data in your program." };
     if (!run) return { ...base, state: "failed", problem: "Not run, because two other tests already took too long." };
