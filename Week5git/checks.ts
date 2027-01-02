@@ -56,6 +56,20 @@ const reverse = (name: string, numbers: number[]): Case => ({
 /** E9: how many nodes there are, and where the last one points to. */
 const circle = (name: string, nodes: number, back: number): Case => ({ name, stdin: `${nodes}\n${back}`, expect: back ? "It goes in circles" : "It has an end" });
 
+/** A tree, one array per level, from left to right. null: there's no node. */
+type Levels = (number | null)[][];
+const showTree = (levels: Levels): string => levels.map((l) => l.map((n) => n ?? "·").join(" ")).join(" | ");
+
+/** For `call`: the same tree in C. Its root is &t[0], and the children of t[i] are t[2i + 1] and t[2i + 2]. */
+function tree(levels: Levels): string {
+  const nodes = levels.flat();
+  const at = (i: number) => ((nodes[i] ?? null) === null ? "0" : `&t[${i}]`);
+  return `node t[${nodes.length}] = {${nodes.map((n, i) => `{.number = ${n ?? 0}, .left = ${at(2 * i + 1)}, .right = ${at(2 * i + 2)}}`).join(", ")}};`;
+}
+
+/** E10 */
+const leaves = (name: string, levels: Levels, expect: number): Case => ({ name, show: showTree(levels), call: `${tree(levels)} say("%i", leaves(&t[0]));`, expect: String(expect) });
+
 export const checks: Checks = {
   // Stack of plates
   e1: {
@@ -229,6 +243,20 @@ export const checks: Checks = {
       },
     ],
     functions: ["bool has_circle(node *list)"],
+    tools: "address",
+  },
+  // Count the leaves
+  e10: {
+    cases: [
+      { show: "the output of main", expect: "leaves: 3" },
+      { name: "an empty tree", show: "leaves(NULL)", call: 'say("%i", leaves(0));', expect: "0" },
+      leaves("only a root", [[5]], 1),
+      leaves("all three levels are full", [[4], [2, 6], [1, 3, 5, 7]], 4),
+      leaves("only left children", [[3], [2, null], [1, null]], 1),
+      leaves("only right children", [[1], [null, 2], [null, null, null, 3]], 1),
+      leaves("a node with one child isn't a leaf", [[5], [3, 8], [1, null, null, 9], [null, 2, null, null, null, null, 7, 10]], 3),
+    ],
+    functions: ["int leaves(node *root)"],
     tools: "address",
   },
 };
